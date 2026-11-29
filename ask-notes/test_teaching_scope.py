@@ -84,6 +84,37 @@ class TeachingScope(unittest.TestCase):
         self.assertEqual(key, foreign)
         self.assertEqual(prompt["recent_exchange"], [old])
 
+    def test_request_for_a_chart_is_delivered_within_the_requested_scope(self):
+        key, prompt, instructions, limit = self.ask("Can you show a sign chart for 8(b)?")
+        self.assertEqual((key, instructions, limit), (self.box, app.INSTRUCTIONS, app.MAX_OUTPUT))
+        self.assertTrue(prompt["requested_part"].startswith("(b)"))
+        self.assertIn("give the labeled entries", prompt["visual_guidance"])
+        _, prompt, instructions, _ = self.ask("Just a hint for 8(b): can I use a sign chart?")
+        self.assertEqual(instructions, app.HINT_INSTRUCTIONS)
+        self.assertIn("visual_guidance", prompt)
+
+    def test_worked_notation_is_separate_from_the_statement_and_student_labels(self):
+        question = "I marked the height h on my sketch. What length should I label next?"
+        statement = "A ladder leans against a wall. Figure from the notes: A right triangle."
+        solution = "Let x be the height and y be the distance from the wall."
+        for marker in ("Show solution", "Worked solution"):
+            with self.subTest(marker=marker):
+                book = {"lad": {"title": "Exercise 1", "text": f"{statement} {marker} {solution}",
+                                "href": self.box}}
+                app.generate(question, "lad", ["lad"], book=book)
+                call = self.model.converse.call_args.kwargs
+                prompt = json.loads(call["messages"][0]["content"][0]["text"])
+                self.assertEqual(prompt["passages"][0]["text"], statement)
+                self.assertEqual(prompt["passages"][0]["worked_solution"], solution)
+                self.assertEqual(prompt["question"], question)
+                self.assertIn("student's own labels", prompt["visual_guidance"])
+        merged = f"{statement} Show solution {solution} Example 2. Worked solution Use another variable."
+        book["lad"]["text"] = merged
+        app.generate(question, "lad", ["lad"], book=book)
+        prompt = json.loads(self.model.converse.call_args.kwargs["messages"][0]["content"][0]["text"])
+        self.assertNotIn("worked_solution", prompt["passages"][0])
+        self.assertEqual(prompt["passages"][0]["text"], merged)
+
 
 if __name__ == "__main__":
     unittest.main()

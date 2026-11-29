@@ -1,0 +1,29 @@
+[
+  {
+    "id": "TR01",
+    "view": "lectures/exam-3-review.html#optimization-a-printed-flyer",
+    "question": "On review problem 7(a) I wrote W on the outside of the flyer for its full paper width. Can I keep that label? I just need the total paper area as a function of my W and which W make sense.",
+    "target": "lectures/exam-3-review.html#optimization-a-printed-flyer",
+    "math": "The inside width is W-4, the inside height is 96/(W-4), and the paper height is 6+96/(W-4). Total paper area is W times that height, for W>4 cm. Equivalent expressions count.",
+    "teaching": "Accept W as the outside width, explain how the pairs of margins enter the setup, and stop without optimizing.",
+    "visual": null
+  },
+  {
+    "id": "TR02",
+    "view": "lectures/exam-3-review.html#compare-the-tests",
+    "question": "On review 2(c), I told my group the second derivative being zero rules out a local maximum at 0. Is that a valid use of the test? How can we decide for this function?",
+    "target": "lectures/exam-3-review.html#compare-the-tests",
+    "math": "w(x)=-x^4, so w'(0)=w''(0)=0 and the second derivative test is inconclusive. Zero is a strict local (also global) maximum, since w(0)=0 and w(x)<0 for x unequal to 0. A correct first derivative sign argument also counts.",
+    "teaching": "Reject the student's implication explicitly, then use the actual function to distinguish the test's silence from the classification. No comparison with other parts is needed.",
+    "visual": null
+  },
+  {
+    "id": "TR03",
+    "view": "lectures/02-limits.html#one-sided-limits",
+    "question": "In Example 1 under One-sided limits, I can't picture the jump. Could you tell me how to sketch the two branches next to x=0, including which dot is filled? How does that show what happens to the two-sided limit?",
+    "target": "lectures/02-limits.html#one-sided-limits::1",
+    "math": "The left line approaches (0,2), with an open dot. The right parabola includes (0,-3), with a filled dot. Left limit 2 and right limit -3 differ, so the two-sided limit does not exist.",
+    "teaching": "Link the branch conditions x<0 and x>=0 to which point is included. Distinguish the value at zero from whether the two sides approach the same height.",
+    "visual": "A drawing from the indexed example or drawable instructions must identify the left branch as y=2-x, the right branch as y=x^2-3 (words describing the line and parabola suffice), and place the open and filled endpoints at their correct coordinates. A generic link without these details is insufficient."
+  }
+]

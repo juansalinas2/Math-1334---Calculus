@@ -11,18 +11,19 @@ import sys
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
-FIXTURE = HERE / "student-acceptance.json"
-FROZEN_SHA = "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984"
+SUITES = {"student-acceptance": "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984",
+          "transfer-nov29": "e73842dd35dac6a48431bdbc8d0c69d7c2f3f0e0fbb482f706464920cd39bade"}
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_cases():
-    if digest(FIXTURE) != FROZEN_SHA:
+def load_cases(suite):
+    path = HERE / (suite + ".json")
+    if digest(path) != SUITES[suite]:
         raise ValueError("Frozen student acceptance fixture has changed.")
-    return json.loads(FIXTURE.read_text())
+    return json.loads(path.read_text())
 
 
 def request(row):
@@ -112,7 +113,7 @@ def replay(args, cases):
                       file=out, flush=True)
     print(f"Primary passage: {hits}/{len(cases)}")
     if args.live:
-        metadata = {"fixture": FROZEN_SHA, "corpus": digest(book_path), "model": app.MODEL,
+        metadata = {"fixture": SUITES[args.suite], "corpus": digest(book_path), "model": app.MODEL,
                     "code": {p.name: digest(p) for p in sorted(args.app_dir.glob("*.py"))},
                     "model_microdollars": used}
         (args.live / "manifest.json").write_text(json.dumps(metadata, indent=2))
@@ -125,7 +126,7 @@ def mask(args, cases):
     for directory in args.blind:
         meta = json.loads((directory / "manifest.json").read_text())
         rows = [json.loads(line) for line in (directory / "answers.jsonl").read_text().splitlines()]
-        if meta["fixture"] != FROZEN_SHA or [r["id"] for r in rows] != [r["id"] for r in cases]:
+        if meta["fixture"] != SUITES[args.suite] or [r["id"] for r in rows] != [r["id"] for r in cases]:
             raise ValueError(f"Incompatible or partial capture in {directory}")
         results.append(rows)
     if args.blind[0].resolve() == args.blind[1].resolve():
@@ -144,6 +145,7 @@ def mask(args, cases):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--suite", choices=sorted(SUITES), default="student-acceptance")
     p.add_argument("--app-dir", type=Path, default=HERE.parent)
     p.add_argument("--corpus", type=Path, help="Override the selected app's course.json with JSON or gzip.")
     group = p.add_mutually_exclusive_group()
@@ -153,7 +155,7 @@ if __name__ == "__main__":
     args = p.parse_args()
     if bool(args.blind) != bool(args.out):
         p.error("--blind requires --out; otherwise omit --out")
-    cases = load_cases()
+    cases = load_cases(args.suite)
     if args.blind:
         mask(args, cases)
     else:

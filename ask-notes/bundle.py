@@ -32,7 +32,7 @@ def bundle(site=ROOT / "_site"):
     files.extend(benchmark / name for name in ("README.md", "run.py", "cases.csv", "corpus.json.gz",
                  "dialogues.json", "report.tex", "context_trial.py", "teaching_trial.py",
                  "teaching-cases.json", "teaching-trial.md", "student_acceptance.py",
-                 "student-acceptance.json", "student-acceptance.md"))
+                 "student-acceptance.json", "student-acceptance.md", "transfer-nov29.json"))
     files.extend(sorted((benchmark / "results").glob("*.json")))
     files.extend(sorted((benchmark / "results").glob("*.csv")))
     files.append(build_guide())

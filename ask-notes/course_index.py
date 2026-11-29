@@ -2,6 +2,7 @@
 import json
 import math
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -221,6 +222,12 @@ def tokens(text):
     return [w for w in re.findall(r"[a-z]{2,}|\d+", text) if w not in STOP]
 
 
+def name_phrase(text):
+    text = text.casefold().replace("’", "").replace("'", "")
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return " " + " ".join(re.findall(r"[a-z0-9]+", text)) + " "
+
+
 class Index:
     def __init__(self, book):
         self.book = book
@@ -228,8 +235,14 @@ class Index:
         self.numbered = defaultdict(list)
         self.examples_by_heading = defaultdict(list)
         self.worked = defaultdict(list)
+        self.named_rules = []
         counts = Counter()
         for key, row in book.items():
+            if (key.startswith("supplements/theorems.html#") and key == row["href"] and row["text"]
+                    and re.search(r"\b(?:theorem|rule|test)\b", row["title"], re.I)):
+                name = name_phrase(row["title"])
+                if len(name.split()) >= 2:
+                    self.named_rules.append((name, key))
             # Some lectures put a worked equation in the heading and show the algebra
             # directly below it, without a collapsible solution.
             if (re.match(r"^(?:Example|Practice)\b", row["title"], re.I)
@@ -255,6 +268,15 @@ class Index:
             self.docs[key] = (words, sum(words.values()), title, page)
             counts.update(set(words) | title | page)
         self.idf = {w: math.log1p((len(self.docs) - n + .5) / (n + .5)) for w, n in counts.items()}
+
+    def named_rule(self, question, exercise=""):
+        """Use a full published rule name. Ambiguous requests select no extra passage."""
+        for text in (question, exercise):
+            phrase = name_phrase(text)
+            matches = [key for name, key in self.named_rules if name in phrase]
+            if matches:
+                return matches[0] if len(matches) == 1 else ""
+        return ""
 
     def worked_example(self, section, statement):
         """Find a published worked exercise with the same displayed expression."""

@@ -22,17 +22,21 @@ MONTHLY_MICRODOLLARS = 2_000_000
 MODEL = "us.amazon.nova-2-lite-v1:0"
 ASK_FOR_EXAMPLE = "Which example or step do you mean? Give its heading or paste the line you're working on."
 NO_EVIDENCE = "I couldn’t find enough in the course notes to answer that. Try naming the topic or including the problem."
-TEACHING = r"""You are the calculus TA. Use passage 1's givens and notation. student_view is the student's
-position in the book. A related example can guide the method. Its assumptions may differ.
+TEACHING = r"""You are the calculus TA. Take the givens from passage 1. A worked solution may choose different
+variables. When the student defines a symbol or direction, start with their definition and keep it
+throughout. Map it to the notes by what it measures. Otherwise use the notes' notation.
+student_view is the student's position in the book. A related example may have different assumptions.
 Answer the latest question at the level of help requested:
 * Hint: give one concrete move with these givens. Leave the student something to do.
 * Checking work: follow their lines in order. Confirm what holds. Identify the first unsupported
 move, show the decisive calculation or missing condition, and state what follows for their claim.
+If a theorem's sufficient condition fails, test the conclusion on the actual function. For global
+extrema compare attainable values and boundary behavior. Check that the verdict agrees with the calculation.
 * Alternative method: try the student's method on this problem. Verify its conditions, including
 any change of domain or limit direction. Show enough computation to justify your verdict.
 * Stuck again: demonstrate the step where they stopped, using a different representation.
-* Notation or why: answer the specific question directly. For a visual question, connect a relevant
-course figure's labels to the math. Otherwise tell them what to sketch and label. Never invent image links.
+* Notation or why: answer the specific question directly. Connect an available course figure to the
+student's labels. Where a sketch must be drawn by hand, specify its shape and labeled quantities.
 * Worked answer: give the essential equations and conclusion for the requested part or parts.
 Ask at most one question, only if it moves the student's work forward. Cite the passages used as [1] or [2].
 Write math with \( ... \) or \[ ... \]. Return NO_EVIDENCE for unrelated requests and CLARIFY for
@@ -45,8 +49,8 @@ DETAIL: Why is [specific step] valid?
 A short explanation. Omit this block for hints, definitions and straightforward checks."""
 
 HINT_INSTRUCTIONS = TEACHING + """
-This turn asks for a hint. Start one step BEFORE the expression the student is asked to produce.
-If a previous hint failed, make that step concrete. Keep the reply to two short sentences. Omit DETAIL."""
+This turn asks for a hint. Give one useful step and leave the target quantity to the student.
+Supply a requested representation within that boundary. Keep the prose to two short sentences. Omit DETAIL."""
 
 WORKED_REQUEST = re.compile(r"\b(?:full|complete|whole|worked) (?:calculation|solution|answer|problem)|"
                             r"\bwalk(?:through| (?:me |us )?through)|\bstep[ -]by[ -]step|"
@@ -57,6 +61,8 @@ LIMITED_HELP = re.compile(r"\b(?:just|only) (?:a |one )?hint\b|\bno spoilers?\b|
                           r"(?:(?:want|give|giving|show|showing|tell|telling|reveal|revealing) (?:me |away )?)?"
                           r"(?:the |a |me )?(?:full |final |complete )?(?:answer|solution)\b|"
                           r"\b(?:don.t|do not) solve\b", re.I)
+VISUAL = re.compile(r"\b(?:sign chart|chart|diagram|drawing|graph|picture|plot|sketch|table)\b", re.I)
+SOLUTION_MARKER = re.compile(r"\b(?:Show solution|Worked solution)\b")
 
 
 @lru_cache()
@@ -210,10 +216,9 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
         row = book[key]
         excerpt = {"id": i, "page": row.get("page", ""), "title": row["title"], "text": row["text"]}
         # A heading can contain several examples. Only split a single worked passage.
-        if row["text"].count("Show solution") == 1:
-            statement, _, solution = row["text"].partition("Show solution")
-            if statement.strip() and solution.strip():
-                excerpt.update(text=statement.strip(), worked_solution=solution.strip())
+        parts = SOLUTION_MARKER.split(row["text"])
+        if len(parts) == 2 and all(piece.strip() for piece in parts):
+            excerpt.update(text=parts[0].strip(), worked_solution=parts[1].strip())
         excerpts.append(excerpt)
     prompt = {"reading": book[section]["title"] if section else None,
               "recent_exchange": list(history), "question": question, "passages": excerpts}
@@ -223,6 +228,12 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
         statement = course_index.part_text(excerpts[0]["text"], part)
         if statement:
             prompt["requested_part"] = statement
+    if VISUAL.search(question):
+        prompt["visual_guidance"] = ("If asked to show a chart or table, give the labeled entries in this reply. "
+                                     "For a sign chart use intervals and factor signs to determine each sign. "
+                                     "Skip unnecessary numerical products. For a labeled sketch, identify each "
+                                     "quantity using the student's own labels before writing an equation. "
+                                     "Use a course figure when available. Never invent an image link.")
     instructions = INSTRUCTIONS
     wants_hint = re.search(r"\b(?:hint|how (?:do|should) I start)\b", question, re.I) and not re.search(
         r"\b(?:no|without|not (?:just )?a|don.t (?:want|need)(?: a)?) hints?\b", question, re.I)
@@ -353,15 +364,20 @@ def course_reply(question, payload):
     if ref or part or viewing or simple_help or use_new_view:
         history = [turn for turn in history if turn["section"] == primary]
     exercise = book[primary]
-    if course_index.NUMBERED_HEADING.match(exercise["title"]) and "Show solution" not in exercise["text"]:
-        body = exercise["text"]
+    supporting = ""
+    exercise_context = ""
+    if course_index.NUMBERED_HEADING.match(exercise["title"]):
+        body = SOLUTION_MARKER.split(exercise["text"], maxsplit=1)[0]
         # Match the requested part first, then a shared equation in the stem.
         # Never borrow the formula of an unrelated subpart.
         stem = body[:course_index.part_labels(body).get("a", len(body))]
         statement = course_index.part_text(body, part) if part else ""
-        example = index.worked_example(primary, statement) or index.worked_example(primary, stem)
-        if example:
-            keys = [primary, example]
+        exercise_context = " ".join((exercise["title"], stem, statement))
+        if body == exercise["text"]:
+            supporting = index.worked_example(primary, statement) or index.worked_example(primary, stem)
+    supporting = supporting or index.named_rule(question, exercise_context)
+    if supporting and supporting != primary:
+        keys = [primary, supporting]
     location = {"page": book[page]["title"], "heading": book[visible]["title"]}
     starter = simple_help or bool(ref and course_index.wants_exercise_start(question))
     focus = part or ("a" if starter and "a" in course_index.part_labels(book[primary]["text"]) else "")
@@ -369,7 +385,7 @@ def course_reply(question, payload):
     if (ref or starter) and result["answer"] in (NO_EVIDENCE, ASK_FOR_EXAMPLE):
         # The verified location survives even when the model cannot finish an answer.
         source = source_links([primary], book)
-        statement = book[primary]["text"].partition("Show solution")[0].strip()
+        statement = SOLUTION_MARKER.split(book[primary]["text"], maxsplit=1)[0].strip()
         first = part or "a"
         start = course_index.part_text(statement, first)
         excerpt = start or statement
@@ -425,9 +441,12 @@ def handler(event, _context):
             section = section or "the-three-steps"
             prior = [turn for turn in history if turn["section"] == section]
             result = generate(question, section, [section], prior)
-        if payload.get("mode") == "course" and result.get("sources") and not course_index.LOCATION.fullmatch(question):
+        if payload.get("mode") == "course" and not course_index.LOCATION.fullmatch(question):
             row = course_index.corpus().get(section, {})
-            if row.get("figures") and any(s["id"] == 1 and s["href"] == row["href"] for s in result["sources"]):
+            # A verified course figure can accompany its passage even when the model omits a citation.
+            # It remains labeled as the instructor's figure, and the reply's citations stay unchanged.
+            readings = [*result.get("sources", []), result.get("suggestedReading") or {}]
+            if row.get("figures") and any(s.get("id") == 1 and s.get("href") == row["href"] for s in readings):
                 reference = course_index.problem_reference(question)
                 part = course_index.requested_part(question, reference)
                 # "Could you draw that?" can follow an explicit request for 9(e).

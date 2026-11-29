@@ -99,6 +99,11 @@ class CourseFigures(unittest.TestCase):
         self.assertEqual(reply["statusCode"], 200)
         self.assertEqual(json.loads(reply["body"])["figure"]["src"], "lectures/assets/exam-3-sketch-grid.png")
         self.assertEqual(model.call_count, 4)
+        model.side_effect = lambda *a, **kw: {"answer": "Here is the course figure.", "sources": [],
+                                               "suggestedReading": app.source_links([section], book)[0]}
+        uncited = json.loads(app.handler(event, None)["body"])
+        self.assertEqual(uncited["sources"], [])
+        self.assertEqual(uncited["figure"]["src"], "lectures/assets/exam-3-sketch-grid.png")
 
     def test_lecture_display_delimiters(self):
         for source in (ROOT / "lectures").glob("*.qmd"):
