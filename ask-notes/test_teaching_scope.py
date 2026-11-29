@@ -105,15 +105,55 @@ class TeachingScope(unittest.TestCase):
                 call = self.model.converse.call_args.kwargs
                 prompt = json.loads(call["messages"][0]["content"][0]["text"])
                 self.assertEqual(prompt["passages"][0]["text"], statement)
-                self.assertEqual(prompt["passages"][0]["worked_solution"], solution)
+                self.assertNotIn("worked_solution", prompt["passages"][0])
+                self.assertEqual(prompt["student_variable_definitions"], "I marked the height h on my sketch.")
                 self.assertEqual(prompt["question"], question)
                 self.assertIn("student's own labels", prompt["visual_guidance"])
+                app.generate("What length should I label next?", "lad", ["lad"], book=book)
+                prompt = json.loads(self.model.converse.call_args.kwargs["messages"][0]["content"][0]["text"])
+                self.assertEqual(prompt["passages"][0]["worked_solution"], solution)
+                self.assertNotIn("student_variable_definitions", prompt)
         merged = f"{statement} Show solution {solution} Example 2. Worked solution Use another variable."
         book["lad"]["text"] = merged
         app.generate(question, "lad", ["lad"], book=book)
         prompt = json.loads(self.model.converse.call_args.kwargs["messages"][0]["content"][0]["text"])
         self.assertNotIn("worked_solution", prompt["passages"][0])
         self.assertEqual(prompt["passages"][0]["text"], merged)
+
+    def test_same_exercise_followup_can_reuse_or_replace_a_variable_definition(self):
+        old = dict(self.previous, question="I wrote W on my graph for the entire width. Is that okay?")
+        key, prompt, *_ = self.ask("Is that a sufficient justification?", history=[old])
+        self.assertEqual(key, self.box)
+        self.assertEqual(prompt["student_variable_definitions"], old["question"].split(".")[0] + ".")
+        self.assertIn("verdict", prompt["task"])
+        definition = "My W is half of the base."
+        _, prompt, *_ = self.ask(definition + " Is my reasoning sufficient?", history=[old])
+        self.assertEqual(prompt["student_variable_definitions"], definition)
+        self.assertEqual(app.student_notation("Is that right?", [old], "another-exercise"), "")
+        self.assertEqual(app.student_notation("I wrote 2x+2. Is this correct?"), "")
+
+    def test_graph_fallback_uses_an_exact_authored_example_and_protects_hints(self):
+        description = "The graph rises to the marked point, then falls."
+        row = dict(self.book[self.box], text="Example 8. Read the graph from left to right. "
+                   "Figure from the notes: " + description,
+                   figures=[dict(src="lectures/assets/curve.svg", alt=description, part="")])
+        book = {**self.book, self.box: row}
+        self.enterContext(patch.object(course_index, "corpus", return_value=book))
+        self.enterContext(patch.object(course_index, "index", return_value=course_index.Index(book)))
+        self.model.converse.return_value["stopReason"] = "max_tokens"
+        request = dict(page=self.page, section=self.box, view=self.box)
+        _, answer = app.course_reply("Show me the graph for problem 8.", request)
+        self.assertIn("From the course notes", answer["answer"])
+        self.assertIn("Read the graph from left to right.", answer["answer"])
+        self.assertIn(description, answer["answer"])
+        self.assertEqual(answer["sources"][0]["href"], self.box)
+        _, hint = app.course_reply("Just a hint about the graph for problem 8.", request)
+        self.assertNotIn(description, hint["answer"])
+        self.assertEqual(hint["sources"], [])
+        self.assertNotIn("suggestedReading", hint)
+        row["figures"] = []
+        _, without_figure = app.course_reply("Show me the graph for problem 8.", request)
+        self.assertNotIn("From the course notes", without_figure["answer"])
 
 
 if __name__ == "__main__":

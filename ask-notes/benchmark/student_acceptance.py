@@ -12,7 +12,8 @@ import time
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
-SUITES = {"student-acceptance": "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984",
+SUITES = {"justification-nov29": "ca488bbada70d0fa85a39dad3bdb07db0e70125e99a72b0dc65d201bbe61dba6",
+          "student-acceptance": "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984",
           "transfer-nov29": "e73842dd35dac6a48431bdbc8d0c69d7c2f3f0e0fbb482f706464920cd39bade",
           "validation-nov29": "e2c96c42d4a835e7dbe72c482dafeda27f721944c6eeccfc664ee1851f97b279"}
 

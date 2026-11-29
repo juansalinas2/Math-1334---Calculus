@@ -32,9 +32,11 @@ def bundle(site=ROOT / "_site"):
     files.extend(benchmark / name for name in ("README.md", "run.py", "cases.csv", "corpus.json.gz",
                  "dialogues.json", "report.tex", "context_trial.py", "teaching_trial.py",
                  "teaching-cases.json", "teaching-trial.md", "student_acceptance.py",
-                 "student-acceptance.json", "student-acceptance.md", "transfer-nov29.json"))
+                 "student-acceptance.json", "student-acceptance.md", "transfer-nov29.json", "validation-nov29.json",
+                 "justification-nov29.json"))
     files.extend(sorted((benchmark / "results").glob("*.json")))
     files.extend(sorted((benchmark / "results").glob("*.csv")))
+    files.append(benchmark / "results" / "course-nov29.json.gz")
     files.append(build_guide())
     files.extend(BUILD / "function" / name for name in (*RUNTIME_FILES, "passages.json", "course.json"))
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:

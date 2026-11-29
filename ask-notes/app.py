@@ -287,6 +287,15 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
         prompt["task"] = ("Check the student's claim or proposed method on its own terms. Give the decisive "
                           "calculation and verdict. If a step fails, give the corrected value or reasoning "
                           "at that step. Stop when their question is answered.")
+        if re.search(r"\b(?:reason(?:ing)?|justif\w*|proof|argument)\b.{0,35}\b(?:enough|sufficient|valid|sound)\b|"
+                     r"\b(?:enough|sufficient|valid|sound)\b.{0,22}\b(?:reason|justification|proof|argument)\b",
+                     question, re.I):
+            prompt["task"] = ("Grade the student's stated reason ALONE before solving. Could the same stated "
+                              "reason hold while the conclusion fails? If so, say the reason is insufficient, "
+                              "even if the conclusion is true in this exercise. Give a simple counterexample "
+                              "or identify the missing premise. Then show briefly how to establish the conclusion "
+                              "for this function. Never credit the student for an assumption or computation "
+                              "that you had to supply. Keep the verdict on the reason distinct from the result.")
     elif starter or requests_hint(question):
         instructions = HINT_INSTRUCTIONS
         if starter:

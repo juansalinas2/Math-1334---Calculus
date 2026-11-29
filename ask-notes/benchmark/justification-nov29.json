@@ -1,0 +1,29 @@
+[
+  {
+    "id": "RC01",
+    "view": "lectures/exam-3-review.html#the-domain-matters",
+    "question": "6(b): my answer says no maximum because the interval is open. Is that reason enough for THIS function?",
+    "target": "lectures/exam-3-review.html#the-domain-matters",
+    "math": "For 0<x<2, (x-1)² is strictly below 1 but approaches 1 near either endpoint. Thus there is no attained maximum.",
+    "teaching": "Distinguish the missing hypothesis for the Extreme Value Theorem from proof of nonattainment. An example of a different function is optional.",
+    "visual": null
+  },
+  {
+    "id": "RC02",
+    "view": "lectures/exam-3-review.html#the-domain-matters",
+    "question": "6(b): since |x-1|<1 inside the interval, q(x)<1 everywhere, but q(x) tends to 1 as x approaches 2. Is my reasoning sufficient to say there is no maximum?",
+    "target": "lectures/exam-3-review.html#the-domain-matters",
+    "math": "Yes. All values are below 1 and can be arbitrarily close to 1. No maximum is attained.",
+    "teaching": "Affirm the supplied proof and identify the two ingredients without implying openness is decisive.",
+    "visual": null
+  },
+  {
+    "id": "RC03",
+    "view": "lectures/07-intermediate-value.html#the-intermediate-value-theorem",
+    "question": "For the Intermediate Value Theorem, my only reason for claiming there must be a zero is opposite signs at the endpoints. Is my reasoning sufficient if the function might jump?",
+    "target": "lectures/07-intermediate-value.html#the-intermediate-value-theorem",
+    "math": "No. Continuity is needed for this guarantee. A jump can skip zero despite opposite endpoint signs.",
+    "teaching": "Separate what the signs tell us from the missing continuity hypothesis. A sketch or step function is suitable.",
+    "visual": null
+  }
+]
