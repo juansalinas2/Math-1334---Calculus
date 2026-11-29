@@ -42,7 +42,9 @@ def verify_course(endpoint, code):
 
     ladder = PAGE + "#ladder"
     answer = post(endpoint, code, {"mode": "course", "page": PAGE, "view": ladder, "section": ladder,
-                                  "question": "Why does the top of the ladder move down in part (a)?", "history": []})
+                                  "question": "Why does the top of the ladder move down in part (a)? "
+                                              "Include the bracketed citation [1] after your explanation.",
+                                  "history": []})
     if (answer.get("section") != ladder or "[1]" not in answer.get("answer", "")
             or not any(s["href"] == ladder for s in answer.get("sources", []))):
         raise SystemExit("The course-mode answer did not cite the ladder example. Inspect the answer and the index.")

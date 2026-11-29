@@ -71,7 +71,7 @@ Explain cost and quality&\jump{evidence}{A budget and an evaluation}\hfill\pager
 
 \textbf{2. Resolve the exercise.} Lambda verifies the code and checks the supplied page against its book. On Exam 3 review it finds the folding-box exercise. A missing number prompts for the heading or first line. For a concept question, the search ranks passages using word rarity, titles and reading context.
 
-\textbf{3. Return the answer.} When generation is needed, the model receives the selected exercise, up to one supporting passage, and teaching instructions. Lambda returns the answer and links from the course index. The browser displays the math. If the model allowance is exhausted, students can still read the notes.
+\textbf{3. Return the answer.} When generation is needed, the model receives the exercise, teaching instructions and up to one supporting passage. If the question identifies a course rule, Ask can trace it to \lnk{\book/supplements/theorems.html}{Theorems and rules}. Lambda returns the answer and links from the course index. The browser displays the math. If the model allowance is exhausted, students can still read the notes.
 
 \hd{Locate the diagram in AWS}
 In the AWS console, choose Oregon, open \emph{CloudFormation}, choose \file{math1334-ask-notes}, then open \emph{Resources}. \emph{Api} is the gateway, \emph{Answer} is the function that runs your Python code, and \emph{Quota} and \emph{Responses} are the two tables. \emph{Outputs} lists the public endpoint that the website calls.
@@ -179,15 +179,16 @@ Each generated reply travels through AWS. The application’s feedback table ini
 
 \partpage{evidence}{Cost and evaluation}{Costs, evidence and tradeoffs}
 \hd{What does a month cost?}
-The tutor reserves part of its \textbf{\$2 UTC-month model allowance} before calling Bedrock. DynamoDB prevents concurrent requests from claiming the same funds. Reported token counts release unused funds. If usage is uncertain, the whole reservation stays. Ordinary replies allow 350 output tokens and explicit walkthroughs allow 850.
+Before each Bedrock call, DynamoDB reserves part of the tutor’s \textbf{\$2 UTC-month model allowance}. Concurrent calls cannot claim the same funds. Reported usage releases the unused portion. An uncertain call keeps its reservation.
 
-\textbf{Worked estimate.} Assume 50 generated replies per week across the class, each using 2,000 input and 150 output tokens. At the rates configured in the code, a month averages
+Nova uses low reasoning effort within that one call. The output allowance is 1,536 tokens for an ordinary answer and 2,048 for an explicit walkthrough. Both include billed reasoning tokens. Students see only the final answer. \lnk{https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html}{AWS guide to Nova reasoning}.
+
+\textbf{Worked estimate.} Fourteen live answers used \$0.034389 of model inference at the configured rates. At that sample mean, 50 generated questions a week across the class would cost about
 \[
-  50\cdot\frac{52}{12}
-  \left(\frac{2{,}000\cdot\$0.40+150\cdot\$3.00}{1{,}000{,}000}\right)
-  \approx \$0.27 \quad\text{for model usage.}
+  \frac{\$0.034389}{14}\cdot 50\cdot\frac{52}{12}
+  \approx \$0.53 \quad\text{per month for model inference.}
 \]
-In \emph{Billing and Cost Management}, open \emph{Bills}, choose the month, and expand the service lines. Bedrock, Lambda, API Gateway, logging and storage appear separately from subscriptions and credits. The stack’s \textbf{\$5 AWS Budget} tracks account costs before credits and refunds. Billing alerts can arrive after spending crosses a threshold. The application cutoff covers this tutor’s modeled inference costs. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets}.
+Open \emph{Billing and Cost Management}, then \emph{Bills}, to check actual charges. API Gateway, Lambda, logs and storage accrue separately. The \textbf{\$5 AWS Budget} tracks account costs before credits and refunds. Spending can pass the threshold before an alert arrives. The app cutoff covers its modeled inference costs. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets}.
 \hd{What has been tested?}
 From the checkout root, rerun the fixed retrieval benchmark locally.
 {\small\begin{verbatim}
@@ -196,7 +197,7 @@ python3 ask-notes/benchmark/run.py score --split test \
 \end{verbatim}}
 On November 27, the tutor routed \textbf{31 of 35} fixed questions correctly. The first two results contained an accepted passage for 25 of 29 answerable questions. It clarified all six ambiguous or unsupported cases. These previously examined questions now test for regressions.
 
-\textbf{Assess teaching separately.} Run the default \file{student_acceptance.py} in \file{ask-notes/benchmark/} for eight student turns. Its free check grades routing. Score actual replies against the exercise, math and requested help using the accompanying rubric. To measure learning, give students a similar problem afterward without help.
+\textbf{Assess teaching separately.} The free \file{student_acceptance.py} check tests routing for eight student turns. A correct citation is the first check. Test the mathematical claim, the theorem’s hypotheses and what the student’s variables mean. To measure learning, give a similar problem later without help. \lnk{\repo/blob/main/ask-notes/benchmark/student-acceptance.md}{Read the rubric and results}.
 \hd{Explain it in an interview}
 \emph{Why one index?} The page disambiguates repeated numbers. One small index travels with the function and avoids an always-on search bill. Conceptual paraphrases with little shared vocabulary are harder to match.
 

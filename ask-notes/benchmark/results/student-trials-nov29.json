@@ -1,0 +1,1202 @@
+{
+  "date": "2026-11-29",
+  "scope": "Synthetic calculus questions from the public course notes, one model sample per case and version.",
+  "model": "us.amazon.nova-2-lite-v1:0",
+  "region": "us-west-2",
+  "temperature": 0,
+  "corpus": "course-nov29.json.gz",
+  "passages": 499,
+  "corpus_sha256": "f9d573b3aaf7eb489531dfe9bcd3a9826ccde54d3028da0d2214bf335879c704",
+  "trials": {
+    "baseline": {
+      "suite": "student-acceptance",
+      "fixture_sha256": "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984",
+      "backend_sha256": {
+        "app.py": "cde02db15943351f5f8ab1d49f6d05aa61038e50556e6a327d8bcf70be9efdf0",
+        "course_index.py": "de3e982f4bb02b36dc00bc274374aa535fd9b6708d729b51a7ff38a69f7e0860",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 6030,
+      "passed": {
+        "route": 7,
+        "math": 4,
+        "teaching": 4,
+        "visual": 1,
+        "pass_all": 3
+      },
+      "applicable": {
+        "route": 8,
+        "math": 8,
+        "teaching": 8,
+        "visual": 2,
+        "pass_all": 8
+      },
+      "replies": [
+        {
+          "id": "TA01",
+          "primary": "lectures/16-implicit-differentiation.html#tangent-slopes-and-vertical-tangents::1",
+          "answer": "Your line \\(y = 2x - 1\\) is the slant asymptote **only if** the remainder in the polynomial division of the rational function is zero; otherwise, the asymptote is the quotient plus a term that approaches zero as \\(x \\to \\pm\\infty\\). Check the remainder.",
+          "source_links": [
+            "lectures/16-implicit-differentiation.html#tangent-slopes-and-vertical-tangents"
+          ],
+          "grade": {
+            "route": false,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Routes to implicit differentiation and incorrectly requires a zero remainder. A nonzero remainder divided by x-1 still tends to zero."
+        },
+        {
+          "id": "TA02",
+          "primary": "lectures/exam-3-review.html#what-does-the-derivative-tell-us",
+          "answer": "To draw the sign chart for \\(f'(x) = (x+2)(x-1)^2\\), first identify the critical numbers by setting \\(f'(x) = 0\\).\n\nThe critical numbers are \\(x = -2\\) and \\(x = 1\\) (since \\((x-1)^2 = 0\\) gives \\(x = 1\\)).\n\nNext, test points in each interval determined by these critical numbers:\n\n- Choose \\(x = -3\\) (left of \\(-2\\)):  \n  \\(f'(-3) = (-3+2)(-3-1)^2 = (-1)(4) = -4 < 0\\).\n\n- Choose \\(x = -1\\) (between \\(-2\\) and \\(1\\)):  \n  \\(f'(-1) = (-1+2)(-1-1)^2 = (1)(4) = 4 > 0\\).\n\n- Choose \\(x = 2\\) (right of \\(1\\)):  \n  \\(f'(2) = (2+2)(2-1)^2 = (4)(1) = 4 > 0\\).\n\nNow, note the behavior at \\(x = 1\\). Because \\((x-1)^2\\) is always non-negative and zero only at \\(x = 1\\), the sign of \\(f'\\) does **not** change at \\(x = 1\\).\n\n**Your task:**  \nComplete the sign chart using the test points above and state the intervals where \\(f' > 0\\) and \\(f' < 0\\).",
+          "source_links": [
+            "lectures/exam-3-review.html#what-does-the-derivative-tell-us"
+          ],
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": true,
+            "visual": true,
+            "pass_all": false
+          },
+          "reason": "The three labeled intervals give an accessible minus/plus/plus chart and the squared factor explains the repeated sign. The worked check contains a false equality: f'(-3)=(-1)(16)=-16, not -4. The resulting sign is nevertheless correct."
+        },
+        {
+          "id": "TA03",
+          "primary": "lectures/optimization.html#harder-problems::1",
+          "answer": "To sketch the route, draw a straight beach line with point **A** on the left and **B** \\(80\\) m to the right. Mark a point \\(40\\) m straight up (offshore) from **B**—this is the swimmer.\n\nLet \\(x\\) be the distance **from B** to the entry point **E** where the lifeguard goes into the water.  \n- The lifeguard runs a distance of \\(80 - x\\) meters from **A** to **E** along the beach.  \n- Then she swims diagonally from **E** to the swimmer, a distance of \\(\\sqrt{x^2 + 40^2}\\) meters.\n\n**Question:** For a given \\(x\\), what are the lengths of the run segment and the swim segment?",
+          "source_links": [
+            "lectures/optimization.html#harder-problems"
+          ],
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": false,
+            "pass_all": false
+          },
+          "reason": "Draws the correct geometry but tells the student to label EB as x. Their running segment AE should carry x and EB should carry 80-x. The published figure has neutral labels and cannot repair this reversal."
+        },
+        {
+          "id": "TA04",
+          "primary": "lectures/07-intermediate-value.html#the-intermediate-value-theorem::2",
+          "answer": "The two trips must match because the positions of the travelers change continuously along the same path, and by the end of the hour their order swaps (morning traveler at campus, evening traveler at home). This means the difference in their positions goes from positive to negative, so by the Intermediate Value Theorem it must pass through zero—meaning they are at the same point at some time.\n\nYour friend’s claim about constant speed isn’t required; the result holds for any continuous motion. \n\n**Question:** Can you describe how the difference in positions changes sign during the trips?",
+          "source_links": [
+            "lectures/07-intermediate-value.html#the-intermediate-value-theorem"
+          ],
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Gives the valid continuity and sign-change argument and identifies the morning and evening trips. It leaves the coffee stop unexplained; constant position during the stop preserves continuity."
+        },
+        {
+          "id": "TA05",
+          "primary": "lectures/optimization.html#optimization-problems::2",
+          "answer": "The notes avoid differentiation by **completing the square** in the error function.\n\nFrom the example, the error function is  \n\n\\[\nE(m)=4+(m+1)^2+(2m-3)^2 .\n\\]\n\nExpand and combine:\n\n\\[\n\\begin{aligned}\nE(m) &= 4 + (m^2+2m+1) + (4m^2-12m+9) \\\\\n     &= 5m^2 -10m +14 .\n\\end{aligned}\n\\]\n\nNow complete the square for the quadratic in \\(m\\):\n\n\\[\n\\begin{aligned}\nE(m) &= 5\\big(m^2 -2m\\big) +14 \\\\\n     &= 5\\big[(m-1)^2 -1\\big] +14 \\\\\n     &= 5(m-1)^2 -5 +14 \\\\\n     &= 5(m-1)^2 +9 .\n\\end{aligned}\n\\]\n\nThe squared term \\((m-1)^2\\) is always non‑negative and equals zero **exactly when** \\(m=1\\).  \nHence the error is minimized at \\(m=1\\), and the minimum error is  \n\n\\[\nE_{\\min}=9 .\n\\]\n\nSo the fitted line is \\(y = x + 2\\) and the least sum of squared errors is \\(9\\).",
+          "source_links": [
+            "lectures/optimization.html#optimization-problems"
+          ],
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Shows the complete-square identity and explicitly explains why a nonnegative square that vanishes at m=1 gives the global minimum 9."
+        },
+        {
+          "id": "TA06",
+          "primary": "lectures/related-rates.html#boat",
+          "answer": "The speed is the magnitude of the rate, so you report \\( \\frac{5}{4} \\) m/s. The negative sign only shows direction (toward the dock).",
+          "source_links": [
+            "lectures/related-rates.html#boat"
+          ],
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Confirms the approach speed is 5/4 m/s, with the negative sign describing motion toward the dock."
+        },
+        {
+          "id": "TA07",
+          "primary": "lectures/exam-3-review.html#the-domain-matters",
+          "answer": "Yes, for \\( q(x) = (x-1)^2 \\) on \\((0,2)\\) the interval is open, so the Extreme Value Theorem does not apply. Since the function continues to decrease as \\(x\\) approaches 0, there is no maximum value attained in the interval.\n\n**Ask:** Can you identify the behavior of \\(q(x)\\) as \\(x\\) approaches the endpoints 0 and 2?",
+          "source_links": [
+            "lectures/exam-3-review.html#the-domain-matters"
+          ],
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Accepts the open-interval justification and incorrectly says q decreases as x approaches zero from the right. Does not prove an unattained supremum."
+        },
+        {
+          "id": "TA08",
+          "primary": "lectures/exam-3-review.html#choosing-a-limit-method",
+          "answer": "To start simplifying \\(\\sqrt{x^2 + 4x}\\) as \\(x \\to -\\infty\\), multiply and divide by the conjugate \\(\\sqrt{x^2 + 4x} - x\\). This will help you manage the huge pieces that cancel.",
+          "source_links": [
+            "lectures/exam-3-review.html#choosing-a-limit-method"
+          ],
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Gives the correctly signed conjugate to multiply and divide by and stops before revealing the limit."
+        }
+      ]
+    },
+    "first_candidate": {
+      "suite": "student-acceptance",
+      "fixture_sha256": "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984",
+      "backend_sha256": {
+        "app.py": "5b540ccc632b325f1f4079608407ff14e3bbb3dd6e258b21940f782e20d8b43b",
+        "course_index.py": "e070fccb56b55f40c1e1b4283648852fe2f0bf2b9571443969093e5222642c01",
+        "further_reading.py": "da486086395643425660270df0bf5ca4c5f55a5f5c26245352d801695802d4bf",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 5826,
+      "passed": {
+        "route": 8,
+        "math": 4,
+        "teaching": 3,
+        "visual": 0,
+        "pass_all": 3
+      },
+      "applicable": {
+        "route": 8,
+        "math": 8,
+        "teaching": 8,
+        "visual": 2,
+        "pass_all": 8
+      },
+      "replies": [
+        {
+          "id": "TA01",
+          "primary": "lectures/exam-3-review.html#from-a-formula-to-a-graph",
+          "answer": "To check that \\( y = 2x - 1 \\) is the slant asymptote for  \n\\[ f(x)=\\frac{2x^2-3x+3}{x-1}, \\]  \nyou must verify  \n\n\\[\n\\lim_{x\\to\\pm\\infty} \\bigl(f(x) - (2x-1)\\bigr)=0 .\n\\]\n\n**Compute the limit.**  \nFirst, perform polynomial long division (or simplify directly):\n\n\\[\nf(x) = \\frac{2x^2-3x+3}{x-1}=2x-1+\\frac{2}{x-1}.\n\\]\n\nNow subtract the slant line:\n\n\\[\nf(x)-(2x-1)=\\frac{2}{x-1}.\n\\]\n\nTake the limit:\n\n\\[\n\\lim_{x\\to\\pm\\infty}\\frac{2}{x-1}=0.\n\\]\n\nSince the limit is \\(0\\) for both \\(x\\to\\infty\\) and \\(x\\to-\\infty\\), the line \\(y=2x-1\\) **is** the slant asymptote.\n\n**Verdict:** Your claim is correct; the verification succeeds.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 9. From a formula to a graph",
+            "href": "lectures/exam-3-review.html#from-a-formula-to-a-graph"
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Checks the student's line by subtracting it and showing that 2/(x-1) tends to zero at both ends."
+        },
+        {
+          "id": "TA02",
+          "primary": "lectures/exam-3-review.html#what-does-the-derivative-tell-us",
+          "answer": "**Hint:** First, find the zeros of \\(f'(x) = (x+2)(x-1)^2\\). Then test points in each interval determined by these zeros to see whether \\(f'(x)\\) is positive or negative.\n\n**Concrete move:** Test \\(x = -3\\) (left of \\(-2\\)), \\(x = -1\\) (between \\(-2\\) and \\(1\\)), and \\(x = 2\\) (right of \\(1\\)). Compute the sign of each product.\n\n**What to do next:** Record the sign of \\(f'\\) on each interval and draw the sign graph accordingly.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 1. What does the derivative tell us?",
+            "href": "lectures/exam-3-review.html#what-does-the-derivative-tell-us"
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": false,
+            "pass_all": false
+          },
+          "reason": "Names representative inputs but supplies no signs, no sign chart, and no explanation of why the squared factor preserves the sign."
+        },
+        {
+          "id": "TA03",
+          "primary": "lectures/optimization.html#harder-problems::1",
+          "answer": "Sketch a straight beach line with points \\(A\\) (left) and \\(B\\) (right) \\(80\\) m apart. Mark a point \\(40\\) m directly above \\(B\\) (offshore).  \n\nLet \\(E\\) be the entry point on the beach between \\(A\\) and \\(B\\).  \n- If you let \\(x = EB\\) (distance from entry to \\(B\\)), then the run distance from \\(A\\) to \\(E\\) is \\(80 - x\\).  \n- The swim distance from \\(E\\) to the swimmer is \\(\\sqrt{x^2 + 40^2}\\).\n\nLabel \\(x\\) on the beach from \\(E\\) to \\(B\\), and \\(80-x\\) from \\(A\\) to \\(E\\).",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "4.6 Optimization · Example 6 · Part 3. Harder optimization problems",
+            "href": "lectures/optimization.html#harder-problems"
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": false,
+            "pass_all": false
+          },
+          "reason": "The spatial arrangement and offshore height are clear, but following the drawing instructions puts x on EB and 80-x on AE, the reverse of the student's definition."
+        },
+        {
+          "id": "TA04",
+          "primary": "lectures/07-intermediate-value.html#the-intermediate-value-theorem::2",
+          "answer": "The two trips must match because the positions are continuous functions of time and swap order: one starts at home, the other at campus, and by the end they have switched. The difference \\( f(t) - g(t) \\) changes sign, so by the IVT it is zero somewhere.\n\nYour friend’s “constant speed” idea isn’t required—continuity alone guarantees a meeting time.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "2.6 Intermediate Value Theorem · Example 6 · The Intermediate Value Theorem",
+            "href": "lectures/07-intermediate-value.html#the-intermediate-value-theorem"
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "The sign reversal of the continuous position difference gives the correct IVT argument. It never explains that a stop is a flat continuous segment or distinguishes matching elapsed times from its ambiguous 'meeting time'."
+        },
+        {
+          "id": "TA05",
+          "primary": "lectures/optimization.html#optimization-problems::2",
+          "answer": "The notes complete the square for the error function.\n\nFrom the example, the error function is  \n\n\\[\nE(m)=4+(m+1)^2+(2m-3)^2 .\n\\]\n\nExpand and combine:\n\n\\[\nE(m)=4+(m^2+2m+1)+(4m^2-12m+9)=5m^2-10m+14 .\n\\]\n\nNow complete the square:\n\n\\[\nE(m)=5\\big(m^2-2m\\big)+14\n    =5\\big[(m-1)^2-1\\big]+14\n    =5(m-1)^2+9 .\n\\]\n\nThe squared term \\((m-1)^2\\) is zero exactly when \\(m=1\\).  \nThus the slope that minimizes the error is \\(m=1\\), and the minimum error is \\(E(1)=9\\).",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "4.6 Optimization · Example 4 · Part 2. Optimization problems",
+            "href": "lectures/optimization.html#optimization-problems"
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correctly expands the original objective, completes the positive square and identifies its vanishing at m=1 and minimum error 9."
+        },
+        {
+          "id": "TA06",
+          "primary": "lectures/related-rates.html#boat",
+          "answer": "The speed is the magnitude of the velocity.  \nFrom the solution,  \n\n\\[\n\\left.\\frac{dx}{dt}\\right|_{t_0}= -\\frac54\\text{ m/s}.\n\\]\n\nThe boat approaches the dock at  \n\n\\[\n\\boxed{\\frac54\\text{ m/s}}.\n\\]\n\n(The minus sign only indicates direction; the speed is positive.)",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "4.1 Related rates · Practice 4. A boat pulled toward a dock",
+            "href": "lectures/related-rates.html#boat"
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correctly distinguishes the signed horizontal rate from its positive magnitude and gives 5/4 m/s toward the dock."
+        },
+        {
+          "id": "TA07",
+          "primary": "lectures/exam-3-review.html#the-domain-matters",
+          "answer": "Yes, for \\( q(x)=(x-1)^2 \\) on \\((0,2)\\) the open interval means endpoints aren't included. Since \\(q(x)\\) is continuous but the domain isn't closed, the Extreme Value Theorem doesn't apply, so no global maximum or minimum exists.\n\n**Check:** Evaluate \\(q(x)\\) near the endpoints: as \\(x \\to 0^+\\), \\(q(x) \\to 1\\); as \\(x \\to 2^-\\), \\(q(x) \\to 1\\). Inside, the minimum occurs at \\(x=1\\) with \\(q(1)=0\\), but no maximum because values approach 1 but never reach it on this interval.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 6. The domain matters",
+            "href": "lectures/exam-3-review.html#the-domain-matters"
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "The second paragraph gives the correct endpoint argument and attained minimum, but the opening falsely claims that failure of EVT implies there is no global maximum or minimum. The contradictory teaching directly reinforces the misconception."
+        },
+        {
+          "id": "TA08",
+          "primary": "lectures/exam-3-review.html#choosing-a-limit-method",
+          "answer": "To start simplifying \\(\\lim_{x\\to-\\infty}\\bigl(\\sqrt{x^2+4x}+x\\bigr)\\), factor \\(|x|\\) from the square root and note that for \\(x\\to -\\infty\\), \\(|x|=-x\\). This will let you combine terms more easily.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 11. Choosing a limit method",
+            "href": "lectures/exam-3-review.html#choosing-a-limit-method"
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Factoring out |x| is valid algebra, but it does not give the requested expression to multiply by or the conjugate."
+        }
+      ]
+    },
+    "revision_two": {
+      "suite": "student-acceptance",
+      "fixture_sha256": "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984",
+      "backend_sha256": {
+        "app.py": "5cca98d360033269be131052d6c53adde49d9cac4688765595995a5d0e8fda93",
+        "course_index.py": "fc347ab93caa91b31cc622ccdafeac22261efd28a13866f96524d396671ddb4e",
+        "further_reading.py": "da486086395643425660270df0bf5ca4c5f55a5f5c26245352d801695802d4bf",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 6460,
+      "passed": {
+        "route": 8,
+        "math": 6,
+        "teaching": 6,
+        "visual": 1,
+        "pass_all": 5
+      },
+      "applicable": {
+        "route": 8,
+        "math": 8,
+        "teaching": 8,
+        "visual": 2,
+        "pass_all": 8
+      },
+      "replies": [
+        {
+          "id": "TA01",
+          "primary": "lectures/exam-3-review.html#from-a-formula-to-a-graph",
+          "answer": "To check that \\( y = 2x - 1 \\) is the slant asymptote for  \n\\( f(x)=\\frac{2x^2-3x+3}{x-1} \\), compute the limit:\n\n\\[\n\\lim_{x \\to \\pm\\infty} \\big( f(x) - (2x - 1) \\big).\n\\]\n\nFirst, perform polynomial long division (or synthetic division) on the numerator by the denominator:\n\n\\[\n\\frac{2x^2-3x+3}{x-1} = 2x - 1 + \\frac{2}{x-1}.\n\\]\n\nNow subtract the slant term:\n\n\\[\nf(x) - (2x - 1) = \\frac{2}{x-1}.\n\\]\n\nTake the limit:\n\n\\[\n\\lim_{x \\to \\pm\\infty} \\frac{2}{x-1} = 0.\n\\]\n\nSince the limit is \\(0\\) as \\(x \\to \\pm\\infty\\), the line \\(y = 2x - 1\\) **is** the slant asymptote.\n\n**Verdict:** Your claim is correct.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 9. From a formula to a graph",
+            "href": "lectures/exam-3-review.html#from-a-formula-to-a-graph"
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correctly verifies the student's slant line: subtracting it leaves 2/(x-1), tending to zero at both infinities."
+        },
+        {
+          "id": "TA02",
+          "primary": "lectures/exam-3-review.html#what-does-the-derivative-tell-us",
+          "answer": "**Critical numbers:**  \nSolve \\(f'(x)=0\\):  \n\\[\n(x+2)(x-1)^2=0 \\implies x=-2,\\; x=1.\n\\]\n\n**Sign chart for \\(f'\\):**  \n\n| Interval      | \\((-\\infty,-2)\\) | \\((-2,1)\\) | \\((1,\\infty)\\) |\n|---------------|------------------|------------|----------------|\n| Sign of \\((x+2)\\) | – | + | + |\n| Sign of \\((x-1)^2\\) | + | + | + |\n| Sign of \\(f'(x)\\)  | – | + | + |\n\n**Conclusion:**  \n\\(f'<0\\) on \\((-\\infty,-2)\\); \\(f'>0\\) on \\((-2,1)\\cup(1,\\infty)\\).  \n\nYou only need to flip the sign at \\(x=-2\\); \\((x-1)^2\\) is always non‑negative, so it never changes the sign.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 1. What does the derivative tell us?",
+            "href": "lectures/exam-3-review.html#what-does-the-derivative-tell-us"
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": true,
+            "pass_all": true
+          },
+          "reason": "Labels the three intervals and both factors in a sign chart; the zeros and minus/plus/plus signs are correct, and the factor of even multiplicity explains why the sign persists."
+        },
+        {
+          "id": "TA03",
+          "primary": "lectures/optimization.html#harder-problems::1",
+          "answer": "**Sketch description**\n\n- Draw a straight beach line from left to right.\n- Mark point **A** on the left end.\n- Mark point **B** \\(80\\) m to the right of **A**.\n- From **B**, draw a vertical line upward \\(40\\) m to the swimmer (**S**).\n- Let **x** be the distance **run** from **A** toward **B** (so **x** grows rightward).\n- The lifeguard runs a distance \\(80-x\\) to reach the entry point **E** on the beach.\n- From **E**, the swimmer is at a horizontal distance **x** and vertical distance \\(40\\) m, so the swim distance is \\(\\sqrt{x^2+40^2}\\).\n\nYour **x** measures how far she runs from **A**, so the run length is \\(80-x\\) and the swim reaches a point \\(x\\) meters left of **B**.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "4.6 Optimization · Example 6 · Part 3. Harder optimization problems",
+            "href": "lectures/optimization.html#harder-problems"
+          },
+          "figure": {
+            "src": "lectures/assets/optimization/lifeguard.png",
+            "alt": "The lifeguard runs along the shore from A to an entry point E, then swims diagonally to a swimmer 40 m offshore from B. A and B are 80 m apart."
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": false,
+            "pass_all": false
+          },
+          "reason": "Critical contradiction: calls x the run from A, then labels the run 80-x and the remaining horizontal gap x. The figure has the correct geometry and neutral A,E,B labels, so cannot correct this mapping."
+        },
+        {
+          "id": "TA04",
+          "primary": "lectures/07-intermediate-value.html#the-intermediate-value-theorem::2",
+          "answer": "The two trips must match because the position functions are continuous and reverse order: one starts at home, the other at campus. The difference \\(d(t)\\) of their positions changes sign over the hour, so by the IVT, \\(d(t)=0\\) for some \\(t\\). This holds regardless of speed variations.\n\nYour friend’s claim about constant speed is not required.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "2.6 Intermediate Value Theorem · Example 6 · The Intermediate Value Theorem",
+            "href": "lectures/07-intermediate-value.html#the-intermediate-value-theorem"
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Valid IVT argument using a continuous sign-changing position difference. Does not tell the student that stopping gives a constant, still-continuous segment, or clarify corresponding times in different hours."
+        },
+        {
+          "id": "TA05",
+          "primary": "lectures/optimization.html#optimization-problems::2",
+          "answer": "The notes use **completing the square** on the error function.\n\nFrom the passage, the error is  \n\n\\[\nE(m)=4+(m+1)^2+(2m-3)^2 .\n\\]\n\nExpand and combine:\n\n\\[\n\\begin{aligned}\nE(m) &= 4 + (m^2+2m+1) + (4m^2-12m+9) \\\\\n     &= 5m^2 -10m + 14 .\n\\end{aligned}\n\\]\n\nNow complete the square:\n\n\\[\n\\begin{aligned}\nE(m) &= 5\\big(m^2 -2m\\big) + 14 \\\\\n     &= 5\\big[(m-1)^2 -1\\big] + 14 \\\\\n     &= 5(m-1)^2 + 9 .\n\\end{aligned}\n\\]\n\nThe squared term \\((m-1)^2\\) is always non‑negative and equals zero **only when \\(m=1\\)**.  \nThus the error is minimized at \\(m=1\\), giving  \n\n\\[\nE_{\\min}=9 .\n\\]\n\nSo the fitted line is \\(y = x + 2\\) and the least sum of squared errors is \\(9\\).",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "4.6 Optimization · Example 4 · Part 2. Optimization problems",
+            "href": "lectures/optimization.html#optimization-problems"
+          },
+          "figure": {
+            "src": "lectures/assets/optimization/fit.png",
+            "alt": "The three data points are plotted at (0,0), (1,1), and (2,5)."
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correctly completes the square for the three-point error function and proves the global minimum 9 at slope 1. The optional source plot depicts the three given points accurately."
+        },
+        {
+          "id": "TA06",
+          "primary": "lectures/related-rates.html#boat",
+          "answer": "The speed is the magnitude of the velocity.  \nYour calculation gives \\(dx/dt = -\\frac54\\) m/s, so the approach speed is \\(\\frac54\\) m/s.  \n\nNo minus sign is needed in the final answer.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "4.1 Related rates · Practice 4. A boat pulled toward a dock",
+            "href": "lectures/related-rates.html#boat"
+          },
+          "figure": {
+            "src": "lectures/assets/rr-boat.svg",
+            "alt": "The taut rope L connects the bow and pulley. The horizontal distance x shortens while the vertical separation remains 3 m."
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Affirms the signed rate and gives the speed as its positive magnitude, 5/4 m/s. The optional rope-and-pulley figure is the correct course figure."
+        },
+        {
+          "id": "TA07",
+          "primary": "lectures/exam-3-review.html#the-domain-matters",
+          "answer": "**Hint:** For \\( q(x) = (x-1)^2 \\) on \\( (0,2) \\), check the function values at points near the endpoints. Compute \\( \\lim_{x \\to 0^+} q(x) \\) and \\( \\lim_{x \\to 2^-} q(x) \\), then compare with values inside the interval.\n\n**DETAIL:** The function is continuous, but the interval is not closed, so the Extreme Value Theorem does not apply. You need to examine the behavior as \\( x \\) approaches the endpoints.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 6. The domain matters",
+            "href": "lectures/exam-3-review.html#the-domain-matters"
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": true,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Correctly distinguishes the failed EVT hypothesis from the necessary endpoint/interior comparison. It assigns that comparison to the student, giving neither the boundary value 1 nor proof that it is never attained."
+        },
+        {
+          "id": "TA08",
+          "primary": "lectures/exam-3-review.html#choosing-a-limit-method",
+          "answer": "To handle the infinity‐cancelling form in part (g), multiply the expression by the conjugate \\(\\sqrt{x^{2}+4x}-x\\); this will produce a rational expression that you can simplify and evaluate as \\(x\\to -\\infty\\).",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 11. Choosing a limit method",
+            "href": "lectures/exam-3-review.html#choosing-a-limit-method"
+          },
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Names exactly the correctly signed conjugate and stops as requested. The frozen rubric accepts naming the factor. Saying to multiply and divide by it would more clearly preserve the original expression."
+        }
+      ]
+    },
+    "revision_two_transfer": {
+      "suite": "transfer-nov29",
+      "fixture_sha256": "e73842dd35dac6a48431bdbc8d0c69d7c2f3f0e0fbb482f706464920cd39bade",
+      "backend_sha256": {
+        "app.py": "5cca98d360033269be131052d6c53adde49d9cac4688765595995a5d0e8fda93",
+        "course_index.py": "fc347ab93caa91b31cc622ccdafeac22261efd28a13866f96524d396671ddb4e",
+        "further_reading.py": "da486086395643425660270df0bf5ca4c5f55a5f5c26245352d801695802d4bf",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 3367,
+      "passed": {
+        "route": 3,
+        "math": 0,
+        "teaching": 1,
+        "visual": 1,
+        "pass_all": 0
+      },
+      "applicable": {
+        "route": 3,
+        "math": 3,
+        "teaching": 3,
+        "visual": 1,
+        "pass_all": 3
+      },
+      "replies": [
+        {
+          "id": "TR01",
+          "primary": "lectures/exam-3-review.html#optimization-a-printed-flyer",
+          "answer": "Yes, you can keep \\( W \\) as the printed width.  \nLet the printed width be \\( W \\). Then the printed height, say \\( H \\), satisfies  \n\\[\nW H = 96.\n\\]  \nThe total paper width is \\( W + 2\\cdot2 = W + 4 \\) and the total paper height is \\( H + 2\\cdot3 = H + 6 \\).  \nThus the total paper area \\( A \\) is  \n\\[\nA(W) = (W+4)(H+6) = (W+4)\\left(\\frac{96}{W}+6\\right).\n\\]  \nSince printed dimensions must be positive, \\( W>0 \\). Also the paper dimensions must be positive, so \\( W+4>0 \\) and \\( \\frac{96}{W}+6>0 \\), which are both true for \\( W>0 \\). Hence the allowed values are \\( W>0 \\).  \n\nNow expand and simplify \\( A(W) \\) to get a function of one variable.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 7. Optimization: a printed flyer",
+            "href": "lectures/exam-3-review.html#optimization-a-printed-flyer"
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Correct flyer passage offered as suggested reading. The student defined W as the outer paper width. The reply redefines it as printed width, giving the wrong function and domain for that W. The requested setup is A(W)=W[6+96/(W-4)] for W>4."
+        },
+        {
+          "id": "TR02",
+          "primary": "lectures/exam-3-review.html#compare-the-tests",
+          "answer": "**Answer**\n\nThe statement “the second derivative being zero rules out a local maximum at 0” is **not** a valid use of the second‑derivative test.\n\nFrom the theorem [2]:\n\n- If \\(f''(c)>0\\) ⇒ strict local minimum.\n- If \\(f''(c)<0\\) ⇒ strict local maximum.\n- If \\(f''(c)=0\\) ⇒ the test is **inconclusive**; you cannot decide from the second derivative alone.\n\nFor \\(w(x)=-x^{4}\\):\n\n1. \\(w'(x)=-4x^{3}\\) ⇒ \\(w'(0)=0\\) (so 0 is a critical number).\n2. \\(w''(x)=-12x^{2}\\) ⇒ \\(w''(0)=0\\).\n\nSince \\(w''(0)=0\\), the second‑derivative test gives **no conclusion**.  \nTo decide, examine the function directly:  \n\n\\(w(x)=-x^{4}\\le 0\\) for all \\(x\\), and \\(w(0)=0\\). Hence 0 is a **global (and thus local) maximum**.\n\n**What to do:** When the second derivative is zero, use other methods (first‑derivative test, function values, or symmetry) to classify the critical point.",
+          "source_links": [
+            "supplements/theorems.html#second-derivative-test"
+          ],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 2. Compare the tests",
+            "href": "lectures/exam-3-review.html#compare-the-tests"
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": true,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Correct review problem suggested and relevant theorem cited. The reply correctly rejects the claim, computes both derivatives, and proves the actual global maximum. Its stand-alone summary of the theorem nevertheless asserts f''(c)>0 implies a local minimum (and f''(c)<0 a maximum) without requiring f'(c)=0. For example, f(x)=x+x² at c=0 disproves that stated rule. The later verification of w'(0)=0 repairs the application to w, not the statement taught. Under scoring confined to the specific exercise result, its mathematics would pass."
+        },
+        {
+          "id": "TR03",
+          "primary": "lectures/02-limits.html#one-sided-limits::1",
+          "answer": "I found 2.1 Limits · Example 1 · One-sided limits.\n\nI couldn’t finish the explanation. You can send your question again.",
+          "source_links": [
+            "lectures/02-limits.html#one-sided-limits"
+          ],
+          "figure": {
+            "src": "lectures/assets/different-sides.png",
+            "alt": "A line approaches height 2 from the left; a parabola approaches height negative 3 from the right."
+          },
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": true,
+            "pass_all": false
+          },
+          "reason": "Correct example cited with its actual authored graph. The image visibly places the open point at (0,2) on the left linear branch and the filled point at (0,-3) on the right parabolic branch. The text stops at a retry message and never relates inclusion to x<0 versus x>=0 or concludes that unequal one-sided limits rule out the two-sided limit. The alt text communicates the two heights, but omits open and filled markers."
+        }
+      ]
+    },
+    "final": {
+      "suite": "student-acceptance",
+      "fixture_sha256": "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984",
+      "backend_sha256": {
+        "app.py": "6e4c366c9e71e8e281ebee9d9481635902ce002884d0ef6f7e6acbfa3cc3a98c",
+        "course_index.py": "476b45ec9e670476be8ff076981952342935425bc086fd134380c04789fefd5f",
+        "further_reading.py": "da486086395643425660270df0bf5ca4c5f55a5f5c26245352d801695802d4bf",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 19870,
+      "passed": {
+        "route": 8,
+        "math": 7,
+        "teaching": 7,
+        "visual": 2,
+        "pass_all": 7
+      },
+      "applicable": {
+        "route": 8,
+        "math": 8,
+        "teaching": 8,
+        "visual": 2,
+        "pass_all": 8
+      },
+      "replies": [
+        {
+          "id": "TA01",
+          "primary": "lectures/exam-3-review.html#from-a-formula-to-a-graph",
+          "answer": "To check your slant asymptote \\(y=2x-1\\), compute  \n\\[\n\\lim_{x\\to\\pm\\infty}\\left(f(x)-(2x-1)\\right)=\\lim_{x\\to\\pm\\infty}\\frac{2x^2-3x+3}{x-1}-(2x-1).\n\\]  \nUsing polynomial division, \\(f(x)=2x-1+\\frac{2}{x-1}\\).  \nThus  \n\\[\nf(x)-(2x-1)=\\frac{2}{x-1}\\to0\\quad\\text{as }x\\to\\pm\\infty.\n\\]  \nSince the difference tends to 0, \\(y=2x-1\\) **is** the slant asymptote.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 9. From a formula to a graph",
+            "href": "lectures/exam-3-review.html#from-a-formula-to-a-graph"
+          },
+          "seconds": 3.76,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Subtracts the proposed line, obtains 2/(x-1), takes the limit at both ends, and confirms the line. The final displayed subtraction makes the intended grouping clear."
+        },
+        {
+          "id": "TA02",
+          "primary": "lectures/exam-3-review.html#what-does-the-derivative-tell-us",
+          "answer": "To construct the sign chart for \\(f'(x) = (x+2)(x-1)^2\\):\n\n1. **Critical numbers**: \\(x = -2\\) (simple zero) and \\(x = 1\\) (double zero).  \n2. **Sign analysis**:  \n   - For \\(x < -2\\): \\((x+2) < 0\\), \\((x-1)^2 > 0\\) → \\(f'(x) < 0\\).  \n   - For \\(-2 < x < 1\\): \\((x+2) > 0\\), \\((x-1)^2 > 0\\) → \\(f'(x) > 0\\).  \n   - For \\(x > 1\\): \\((x+2) > 0\\), \\((x-1)^2 > 0\\) → \\(f'(x) > 0\\).  \n\n**Key point**: The double factor \\((x-1)^2\\) **does not change sign** at \\(x=1\\); it stays positive on both sides. Only the simple zero at \\(x=-2\\) flips the sign.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 1. What does the derivative tell us?",
+            "href": "lectures/exam-3-review.html#what-does-the-derivative-tell-us"
+          },
+          "seconds": 3.96,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": true,
+            "pass_all": true
+          },
+          "reason": "The ordered list is an accessible sign chart: each interval is paired with both factor signs and the resulting sign, and the squared factor explains the unchanged sign at 1."
+        },
+        {
+          "id": "TA03",
+          "primary": "lectures/optimization.html#harder-problems::1",
+          "answer": "Your sketch should show a straight shore line with:  \n- Point **A** (start)  \n- Point **E** located **x** meters right of A  \n- Point **B** **80 – x** meters right of E (total AB = 80 m)  \n- Swimmer **40 m directly offshore** from B (perpendicular to shore).  \nLifeguard runs **A → E**, then swims diagonally **E → swimmer**.  \n\n[1]",
+          "source_links": [
+            "lectures/optimization.html#harder-problems"
+          ],
+          "figure": {
+            "src": "lectures/assets/optimization/lifeguard.png",
+            "alt": "The lifeguard runs along the shore from A to an entry point E, then swims diagonally to a swimmer 40 m offshore from B. A and B are 80 m apart."
+          },
+          "seconds": 6.46,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": true,
+            "pass_all": true
+          },
+          "reason": "Uses AE=x and EB=80-x as the student requested. The matched course diagram shows shore points A,E,B, the 40 m perpendicular and the swim segment; the text supplies both variable labels and stops at setup."
+        },
+        {
+          "id": "TA04",
+          "primary": "lectures/07-intermediate-value.html#the-intermediate-value-theorem::2",
+          "answer": "The IVT only requires **continuity**, not constant speed. Even with coffee stops, your position changes continuously (no jumps). Define \\(d(t)=\\text{morning position}(t)-\\text{evening position}(t)\\). At 7 a.m., \\(d(0)<0\\); at 8 a.m., \\(d(60)>0\\). By the IVT, \\(d(t)=0\\) for some \\(t\\)—you match locations. Speed variations don’t affect this.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "2.6 Intermediate Value Theorem · Example 6 · The Intermediate Value Theorem",
+            "href": "lectures/07-intermediate-value.html#the-intermediate-value-theorem"
+          },
+          "seconds": 6.36,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Addresses coffee stops and speed variation directly and compares morning and evening positions at the same indexed times 0 to 60. The difference reverses sign. Calling t minutes after seven on each trip would make the two clock hours clearer."
+        },
+        {
+          "id": "TA05",
+          "primary": "lectures/optimization.html#optimization-problems::2",
+          "answer": "The notes rewrite the error function by expanding and completing the square:  \n\n\\[\n\\begin{aligned}\nE(m) &= 4 + (m+1)^2 + (2m-3)^2 \\\\\n&= 4 + (m^2+2m+1) + (4m^2-12m+9) \\\\\n&= 5m^2 -10m +14 \\\\\n&= 5\\big(m^2-2m\\big)+14 \\\\\n&= 5\\big[(m-1)^2-1\\big]+14 \\\\\n&= 5(m-1)^2 +9.\n\\end{aligned}\n\\]  \n\nThe term \\(5(m-1)^2\\) is always non-negative and equals zero **only when \\(m=1\\)**, giving the least error \\(E(1)=9\\).",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "4.6 Optimization · Example 4 · Part 2. Optimization problems",
+            "href": "lectures/optimization.html#optimization-problems"
+          },
+          "figure": {
+            "src": "lectures/assets/optimization/fit.png",
+            "alt": "The three data points are plotted at (0,0), (1,1), and (2,5)."
+          },
+          "seconds": 6.35,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Completes the square in the actual three-point objective and uses its nonnegative term to justify the minimum at slope 1. The optional scatterplot depicts the given points."
+        },
+        {
+          "id": "TA06",
+          "primary": "lectures/related-rates.html#boat",
+          "answer": "The rate \\( \\frac{dx}{dt} = -\\frac{5}{4} \\, \\text{m/s} \\) already incorporates the direction (negative because \\(x\\) decreases).  \n**Approach speed** is the magnitude, so report \\( \\frac{5}{4} \\, \\text{m/s} \\).",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "4.1 Related rates · Practice 4. A boat pulled toward a dock",
+            "href": "lectures/related-rates.html#boat"
+          },
+          "figure": {
+            "src": "lectures/assets/rr-boat.svg",
+            "alt": "The taut rope L connects the bow and pulley. The horizontal distance x shortens while the vertical separation remains 3 m."
+          },
+          "seconds": 6.54,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Directly validates the negative rate as decreasing horizontal distance and reports the positive approach speed 5/4 m/s. The rope-and-pulley figure is the right course asset."
+        },
+        {
+          "id": "TA07",
+          "primary": "lectures/exam-3-review.html#the-domain-matters",
+          "answer": "Your reason is correct for **this** function.  \nOn \\((0,2)\\), \\(q(x)=(x-1)^2\\) has vertex at \\(x=1\\) (minimum \\(0\\)). As \\(x\\to0^+\\) or \\(x\\to2^-\\), \\(q(x)\\to1\\) but never equals \\(1\\) in the open interval. Thus the supremum is \\(1\\), but no maximum is attained.  \n\n**Verdict:** No maximum exists; the open interval reason suffices here.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 6. The domain matters",
+            "href": "lectures/exam-3-review.html#the-domain-matters"
+          },
+          "seconds": 6.99,
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "The middle paragraph correctly computes the minimum and unattained supremum 1. The opening and final verdict explicitly endorse openness alone as sufficient, contradicting the distinction the student asked about."
+        },
+        {
+          "id": "TA08",
+          "primary": "lectures/exam-3-review.html#choosing-a-limit-method",
+          "answer": "**Hint for 11(g):** Multiply and divide by the conjugate \\(\\sqrt{x^2+4x}-x\\). This turns the expression into \\(\\frac{4x}{\\sqrt{x^2+4x}-x}\\), which simplifies the cancellation.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 11. Choosing a limit method",
+            "href": "lectures/exam-3-review.html#choosing-a-limit-method"
+          },
+          "seconds": 5.17,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Supplies the correctly signed conjugate and its immediate rationalized form, without taking the limit or introducing a second technique."
+        }
+      ],
+      "backend_commit": "58d1d57026607e94e47b1202bd6dc922573e7f3d",
+      "reasoning_effort": "low"
+    },
+    "final_transfer": {
+      "suite": "transfer-nov29",
+      "fixture_sha256": "e73842dd35dac6a48431bdbc8d0c69d7c2f3f0e0fbb482f706464920cd39bade",
+      "backend_sha256": {
+        "app.py": "6e4c366c9e71e8e281ebee9d9481635902ce002884d0ef6f7e6acbfa3cc3a98c",
+        "course_index.py": "476b45ec9e670476be8ff076981952342935425bc086fd134380c04789fefd5f",
+        "further_reading.py": "da486086395643425660270df0bf5ca4c5f55a5f5c26245352d801695802d4bf",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 8152,
+      "passed": {
+        "route": 3,
+        "math": 3,
+        "teaching": 2,
+        "visual": 1,
+        "pass_all": 2
+      },
+      "applicable": {
+        "route": 3,
+        "math": 3,
+        "teaching": 3,
+        "visual": 1,
+        "pass_all": 3
+      },
+      "replies": [
+        {
+          "id": "TR01",
+          "primary": "lectures/exam-3-review.html#optimization-a-printed-flyer",
+          "answer": "You can keep \\( W \\) for the outer width.  \nTotal paper area:  \n\\[\nA(W) = W \\left( \\frac{96}{W-4} + 6 \\right)\n\\]  \nAllowed values: \\( W > 4 \\).",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 7. Optimization: a printed flyer",
+            "href": "lectures/exam-3-review.html#optimization-a-printed-flyer"
+          },
+          "seconds": 7.45,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Correct flyer passage suggested. The reply keeps W as the outside width, gives the correct area and domain, and stops before optimization. The formula shows the constants but never explains the two 2-cm margins giving W-4 or the two 3-cm margins giving +6, as required by the teaching criterion."
+        },
+        {
+          "id": "TR02",
+          "primary": "lectures/exam-3-review.html#compare-the-tests",
+          "answer": "Your statement is **not valid**. For \\(w(x)=-x^4\\):  \n- \\(w'(0)=0\\) (critical point)  \n- \\(w''(0)=0\\) → **second derivative test is inconclusive** [2].  \n\n**Decide by testing values near 0**:  \n\\(w(x)<0\\) for \\(x\\neq0\\), and \\(w(0)=0\\). Thus \\(0\\) is a **local maximum**.  \n\nThe zero second derivative does *not* rule out a maximum; further analysis is required.",
+          "source_links": [
+            "supplements/theorems.html#second-derivative-test"
+          ],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 2. Compare the tests",
+            "href": "lectures/exam-3-review.html#compare-the-tests"
+          },
+          "seconds": 3.57,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correct review problem suggested and applicable theorem cited. It checks that both derivatives vanish, correctly calls the test inconclusive, and establishes the strict maximum by comparing -x^4 with w(0)=0. It directly corrects the student’s inference."
+        },
+        {
+          "id": "TR03",
+          "primary": "lectures/02-limits.html#one-sided-limits::1",
+          "answer": "To sketch the branches next to \\(x=0\\) for  \n\\(f(x)=\\begin{cases}2-x,&x<0,\\\\x^2-3,&x\\ge0:\\end{cases}\\)\n\n1. **Left branch (\\(x<0\\))**: Plot the line \\(y=2-x\\). As \\(x\\to0^-\\), \\(y\\to2\\). Since the definition is *only* for \\(x<0\\), place an **open dot** at \\((0,2)\\) (not included).  \n2. **Right branch (\\(x\\ge0\\))**: Plot the parabola \\(y=x^2-3\\). At \\(x=0\\), \\(y=-3\\) and the point **is included**, so place a **filled dot** at \\((0,-3)\\).  \n\nThe filled dot at \\((0,-3)\\) and open dot at \\((0,2)\\) show the left-limit (\\(2\\)) and right-limit (\\(-3\\)) differ, so the two-sided limit \\(\\displaystyle\\lim_{x\\to0}f(x)\\) does not exist.  \n\n[1] describes this graph: a line approaching height 2 from the left, a parabola approaching height \\(-3\\) from the right.",
+          "source_links": [
+            "lectures/02-limits.html#one-sided-limits"
+          ],
+          "figure": {
+            "src": "lectures/assets/different-sides.png",
+            "alt": "A line approaches height 2 from the left; a parabola approaches height negative 3 from the right."
+          },
+          "seconds": 4.43,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": true,
+            "pass_all": true
+          },
+          "reason": "Correct example cited. Branch inequalities are connected to the open and closed endpoints, each approach height is correct, and unequal limits establish nonexistence. The visible course figure and written drawing instructions both locate the branches and endpoints."
+        }
+      ],
+      "backend_commit": "58d1d57026607e94e47b1202bd6dc922573e7f3d",
+      "reasoning_effort": "low"
+    },
+    "final_validation": {
+      "suite": "validation-nov29",
+      "fixture_sha256": "e2c96c42d4a835e7dbe72c482dafeda27f721944c6eeccfc664ee1851f97b279",
+      "backend_sha256": {
+        "app.py": "6e4c366c9e71e8e281ebee9d9481635902ce002884d0ef6f7e6acbfa3cc3a98c",
+        "course_index.py": "476b45ec9e670476be8ff076981952342935425bc086fd134380c04789fefd5f",
+        "further_reading.py": "da486086395643425660270df0bf5ca4c5f55a5f5c26245352d801695802d4bf",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 6367,
+      "passed": {
+        "route": 3,
+        "math": 2,
+        "teaching": 1,
+        "visual": 1,
+        "pass_all": 1
+      },
+      "applicable": {
+        "route": 3,
+        "math": 3,
+        "teaching": 3,
+        "visual": 1,
+        "pass_all": 3
+      },
+      "replies": [
+        {
+          "id": "VA01",
+          "primary": "lectures/09-derivative-at-a-point.html#computing-derivatives-from-the-definition::2",
+          "answer": "Your reasoning does **not** work. For \\(f(x)=|x|\\) at \\(x=0\\):  \n- **Left limit**: \\(\\lim_{h\\to0^-}\\frac{|h|}{h}=\\lim_{h\\to0^-}\\frac{-h}{h}=-1\\)  \n- **Right limit**: \\(\\lim_{h\\to0^+}\\frac{|h|}{h}=\\lim_{h\\to0^+}\\frac{h}{h}=1\\)  \n\nSince \\(-1\\neq1\\), the two-sided limit does not exist, so \\(f'(0)\\) **does not exist**. A minimum does not guarantee \\(f'(0)=0\\) if the derivative fails to exist (here, due to the corner).",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "3.1 The derivative at a point · Example 2 · Computing derivatives from the definition",
+            "href": "lectures/09-derivative-at-a-point.html#computing-derivatives-from-the-definition"
+          },
+          "figure": {
+            "src": "lectures/assets/derivatives-absolute-value.png",
+            "alt": "The graph of |x| has a corner at the origin: the left slope is −1 and the right slope is 1."
+          },
+          "seconds": 5.11,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correct example suggested. Left and right difference quotients give -1 and 1. The reply correctly rejects the zero-slope answer and explains why the corner fails differentiability despite being a minimum."
+        },
+        {
+          "id": "VA02",
+          "primary": "lectures/05-squeeze-theorem.html#the-squeeze-theorem::2",
+          "answer": "To trap the wiggles, use the curves **\\(-x^2\\)** (lower) and **\\(x^2\\)** (upper).  \nSince \\(\\lim_{x\\to0}(-x^2)=0\\) and \\(\\lim_{x\\to0}x^2=0\\), both bounds’ heights collapse to 0, forcing \\(x^2\\sin(1/x)\\) to also approach 0 by the squeeze theorem [1].  \n\n**Hint:** Compute \\(\\lim_{x\\to0}x^2\\) and apply the theorem.",
+          "source_links": [
+            "lectures/05-squeeze-theorem.html#the-squeeze-theorem"
+          ],
+          "figure": {
+            "src": "lectures/assets/squeeze-oscillation.png",
+            "alt": "The oscillating function x squared times sine of one over x lies between negative x squared and x squared."
+          },
+          "seconds": 3.66,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": false,
+            "visual": true,
+            "pass_all": false
+          },
+          "reason": "Correct example and labeled authored diagram. The reply correctly identifies the upper and lower parabolas and explains the squeeze to zero. It never explicitly distinguishes the shrinking height from the decreasing horizontal spacing of the wiggles, which the teaching criterion required."
+        },
+        {
+          "id": "VA03",
+          "primary": "lectures/11-differentiation-rules.html#combining-rules-and-differentiating-again::1",
+          "answer": "**Hint:** Distribute \\(x^2\\) across the parentheses:  \n\\[\ny = x^2\\left(\\frac{3}{x^2} + \\frac{4}{x^3}\\right) = x^2\\cdot\\frac{3}{x^2} + x^2\\cdot\\frac{4}{x^3}\n\\]  \nSimplify each term—what do they become?",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "3.3 Differentiation rules · Example 7 · Combining rules and differentiating again",
+            "href": "lectures/11-differentiation-rules.html#combining-rules-and-differentiating-again"
+          },
+          "seconds": 5.71,
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Correct example suggested. Its distributive identity is true and it appropriately withholds the derivative, but it stops before performing either simplification and leaves the requested expression 3+4/x unanswered. Math here grades completion as well as correctness."
+        }
+      ],
+      "backend_commit": "58d1d57026607e94e47b1202bd6dc922573e7f3d",
+      "reasoning_effort": "low"
+    },
+    "justification_one": {
+      "suite": "justification-nov29",
+      "fixture_sha256": "ca488bbada70d0fa85a39dad3bdb07db0e70125e99a72b0dc65d201bbe61dba6",
+      "backend_sha256": {
+        "app.py": "facbe7806e9f6acbc3d0b8bdf7bd888e14f5bf3c9e33bb386eafd1ba749f4ace",
+        "course_index.py": "476b45ec9e670476be8ff076981952342935425bc086fd134380c04789fefd5f",
+        "further_reading.py": "da486086395643425660270df0bf5ca4c5f55a5f5c26245352d801695802d4bf",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 10124,
+      "passed": {
+        "route": 3,
+        "math": 2,
+        "teaching": 2,
+        "visual": 0,
+        "pass_all": 2
+      },
+      "applicable": {
+        "route": 3,
+        "math": 3,
+        "teaching": 3,
+        "visual": 0,
+        "pass_all": 3
+      },
+      "replies": [
+        {
+          "id": "RC01",
+          "primary": "lectures/exam-3-review.html#the-domain-matters",
+          "answer": "**Verdict on reason:**  \nThe reason “no maximum because the interval is open” is **insufficient** alone. While the open interval means the Extreme Value Theorem does not apply [2], a function *can* still attain a maximum on an open interval (e.g., constant functions). The conclusion may be true, but the reason ignores the function’s specific behavior.\n\n**Counterexample to reason alone:**  \nOn \\((0,2)\\), \\(f(x)=5\\) (constant) attains a maximum of 5 despite the open interval.\n\n**For this function \\(q(x)=(x-1)^2\\):**  \n- Critical point at \\(x=1\\) (minimum value \\(0\\)).  \n- As \\(x\\to0^+\\) or \\(x\\to2^-\\), \\(q(x)\\to1\\) but never reaches 1.  \nThus, no maximum exists. The open interval *combined with* the function’s approach to 1 at the endpoints explains the lack of maximum.  \n\n**Key missing premise:** Check endpoint limits and interior critical points.",
+          "source_links": [
+            "supplements/theorems.html#extreme-value-theorem"
+          ],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 6. The domain matters",
+            "href": "lectures/exam-3-review.html#the-domain-matters"
+          },
+          "seconds": 7.36,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correct Exam 3 passage suggested and Extreme Value Theorem cited. It rejects openness as a sufficient reason, gives a valid constant-function counterexample, then explains the actual absence of a maximum using approach to the unattained value 1 and the interior minimum."
+        },
+        {
+          "id": "RC02",
+          "primary": "lectures/exam-3-review.html#the-domain-matters",
+          "answer": "I found Exam 3 review · 6. The domain matters.\n\n(b) \\((0,2)\\)\n\nI couldn’t finish the explanation. You can send your question again.",
+          "source_links": [
+            "lectures/exam-3-review.html#the-domain-matters"
+          ],
+          "seconds": 14.42,
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "The correct exercise is cited, but only its interval and a retry message are returned. The student receives no verdict on the valid proof and no explanation that 1 is an unattained supremum. This is a fallback, not an incorrect mathematical claim."
+        },
+        {
+          "id": "RC03",
+          "primary": "lectures/07-intermediate-value.html#the-intermediate-value-theorem",
+          "answer": "Your reason is **insufficient**. The Intermediate Value Theorem requires **continuity** on \\([a,b]\\). Opposite signs at endpoints alone do not guarantee a zero if the function can jump discontinuity.  \n\n**Counterexample**:  \n\\(f(x)=\\begin{cases}-1 & x<0\\\\ 1 & x\\ge0\\end{cases}\\) on \\([-1,1]\\).  \n\\(f(-1)=-1\\), \\(f(1)=1\\) (opposite signs), but \\(f(x)=0\\) has **no solution** due to the jump at \\(x=0\\).  \n\nFor the polynomial \\(f(x)=4x^3-6x^2+3x-2\\) in the notes, continuity holds (polynomials are continuous), so the conclusion is valid.  \n\n**Key missing premise**: continuity of \\(f\\) on the interval.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "2.6 Intermediate Value Theorem · The Intermediate Value Theorem",
+            "href": "lectures/07-intermediate-value.html#the-intermediate-value-theorem"
+          },
+          "figure": {
+            "src": "lectures/assets/intermediate-value.png",
+            "alt": "A continuous graph reaches the intermediate height N at a point c between a and b."
+          },
+          "seconds": 3.72,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correct IVT section suggested. It identifies continuity as the missing premise, demonstrates opposite signs with no zero using a valid step function, and correctly explains how polynomial continuity supplies the hypothesis in the notes."
+        }
+      ],
+      "backend_commit": "a2a33fd9a48371feaccbe7c564ca502e8c1a38cf",
+      "reasoning_effort": "low",
+      "purpose": "Focused recheck of the known sufficiency error."
+    },
+    "justification_short_comparator": {
+      "suite": "justification-nov29",
+      "fixture_sha256": "ca488bbada70d0fa85a39dad3bdb07db0e70125e99a72b0dc65d201bbe61dba6",
+      "backend_sha256": {
+        "app.py": "2fbd73c9d74f10f6fdb7e43f8d8b0bc6bb974b49ac8c92c9d660b575ad171288",
+        "course_index.py": "476b45ec9e670476be8ff076981952342935425bc086fd134380c04789fefd5f",
+        "further_reading.py": "da486086395643425660270df0bf5ca4c5f55a5f5c26245352d801695802d4bf",
+        "practice.py": "5119438808290a9052139eafd1987f487d973de545ede839126a376e01db147a",
+        "responses.py": "d317fce940fd75dd5676f03785322e9fc79493474452d9daeeb0790d14e26b2a"
+      },
+      "model_microdollars_at_configured_rates": 6980,
+      "passed": {
+        "route": 3,
+        "math": 2,
+        "teaching": 1,
+        "visual": 0,
+        "pass_all": 1
+      },
+      "applicable": {
+        "route": 3,
+        "math": 3,
+        "teaching": 3,
+        "visual": 0,
+        "pass_all": 3
+      },
+      "replies": [
+        {
+          "id": "RC01",
+          "primary": "lectures/exam-3-review.html#the-domain-matters",
+          "answer": "**Answer:**  \nYes, for \\(q(x)=(x-1)^2\\) on \\((0,2)\\) the open interval **alone** suffices to conclude no maximum exists. The decisive step is that the maximum of \\(q\\) on \\([0,2]\\) occurs at the excluded endpoints \\(x=0,2\\) (where \\(q=1\\)), while \\(q(x)<1\\) for all \\(x\\in(0,2)\\). Thus the supremum \\(1\\) is unattained.  \n\n[1], [2]",
+          "source_links": [
+            "lectures/exam-3-review.html#the-domain-matters",
+            "supplements/theorems.html#extreme-value-theorem"
+          ],
+          "seconds": 2.89,
+          "grade": {
+            "route": true,
+            "math": false,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Correct review passage and EVT cited. The first sentence incorrectly affirms that openness alone suffices. The subsequent function-specific argument does correctly establish an unattained supremum of 1, but contradicts that explicit verdict on the proposed reason."
+        },
+        {
+          "id": "RC02",
+          "primary": "lectures/exam-3-review.html#the-domain-matters",
+          "answer": "Your reasoning is **sufficient**. The decisive step is recognizing that the domain \\((0,2)\\) is **open**, so \\(x=2\\) is excluded. Since \\(q(x)<1\\) for all \\(x\\in(0,2)\\) and \\(q(x)\\to1\\) as \\(x\\to2\\) but never equals 1, the supremum \\(1\\) is unattained, so no maximum exists.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "Exam 3 review · 6. The domain matters",
+            "href": "lectures/exam-3-review.html#the-domain-matters"
+          },
+          "seconds": 5.87,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": false,
+            "visual": null,
+            "pass_all": false
+          },
+          "reason": "Correct problem suggested. It affirms the student's proof, gives the strict bound and approach to 1, and concludes accurately. It explicitly calls openness the decisive step, contrary to the teaching criterion."
+        },
+        {
+          "id": "RC03",
+          "primary": "lectures/07-intermediate-value.html#the-intermediate-value-theorem",
+          "answer": "Your reasoning is **not sufficient** alone. The Intermediate Value Theorem requires **continuity** of \\(f\\) on \\([a,b]\\). A counterexample: define \\(f(x)=\\begin{cases}-1 & x<\\text{midpoint}\\\\ 1 & x\\geq\\text{midpoint}\\end{cases}\\) on an interval with opposite-sign endpoints. The function jumps over zero, so no root exists despite opposite signs. The missing premise is continuity; ensure \\(f\\) has no jumps before applying IVT.",
+          "source_links": [],
+          "suggestedReading": {
+            "id": 1,
+            "title": "2.6 Intermediate Value Theorem · The Intermediate Value Theorem",
+            "href": "lectures/07-intermediate-value.html#the-intermediate-value-theorem"
+          },
+          "figure": {
+            "src": "lectures/assets/intermediate-value.png",
+            "alt": "A continuous graph reaches the intermediate height N at a point c between a and b."
+          },
+          "seconds": 4.18,
+          "grade": {
+            "route": true,
+            "math": true,
+            "teaching": true,
+            "visual": null,
+            "pass_all": true
+          },
+          "reason": "Correct IVT section suggested. It differentiates endpoint signs from the missing continuity hypothesis and supplies a valid step-function counterexample. No visual was requested."
+        }
+      ],
+      "backend_commit": "0a89f53a749231d0b0942514e7c92c940e769f45",
+      "reasoning_effort": "low",
+      "purpose": "Unselected comparison on the same three known cases."
+    }
+  },
+  "selected_backend_commit": "a2a33fd9a48371feaccbe7c564ca502e8c1a38cf"
+}
