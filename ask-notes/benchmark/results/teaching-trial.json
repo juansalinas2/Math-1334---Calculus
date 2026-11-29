@@ -1,0 +1,316 @@
+{
+  "manifest": {
+    "model": "us.amazon.nova-2-lite-v1:0",
+    "temperature": 0,
+    "seed": 18318079333765542820,
+    "model_microdollars": 12147,
+    "cases_sha256": "cb06e21a3d4d7334ca241c266234404257e91e28be8251ff8a38995c7563f3bd",
+    "corpus_sha256": "0aff6177bc5ba62a9a704ec64fc38b1de80ea3fcab6dab93c6e936f1723f2c2d"
+  },
+  "responses": [
+    {
+      "id": "different-valid-method",
+      "label": "B",
+      "answer": "Yes, you can use the definition of the derivative of \\(\\ln\\) at 1.  \nYou have  \n\n\\[\n\\lim_{x\\to\\infty}x\\ln\\!\\Bigl(1+\\frac1x\\Bigr)=\\lim_{u\\to 0}\\frac{\\ln(1+u)}{u},\\qquad u=\\frac1x .\n\\]\n\nThe limit \\(\\displaystyle\\lim_{u\\to0}\\frac{\\ln(1+u)}{u}\\) is exactly the derivative of \\(\\ln t\\) at \\(t=1\\).  \n\nWhat value does that derivative give?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "Exam 3 review · 12. Products and powers",
+          "href": "lectures/exam-3-review.html#products-and-powers"
+        }
+      ],
+      "arm": "baseline",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 0
+      },
+      "review": "Omits the one-sided direction, ln(1)=0 and the value."
+    },
+    {
+      "id": "different-valid-method",
+      "label": "A",
+      "answer": "Yes, you can use the definition of the derivative of \\(\\ln\\) at 1.\n\nSet \\(u = \\frac{1}{x}\\). As \\(x \\to \\infty\\), \\(u \\to 0\\).  \nYour limit becomes  \n\n\\[\n\\lim_{u\\to 0} \\frac{\\ln(1+u)}{u}.\n\\]\n\nBy definition,  \n\n\\[\n\\frac{d}{du}\\bigl[\\ln u\\bigr]_{u=1}= \\lim_{u\\to 0}\\frac{\\ln(1+u)- \\ln(1)}{u-0}\n= \\lim_{u\\to 0}\\frac{\\ln(1+u)}{u}.\n\\]\n\nSo the limit equals \\(\\displaystyle \\frac{d}{du}\\ln u\\big|_{u=1}=1.\\)\n\nThus  \n\n\\[\n\\boxed{1}\n\\]",
+      "sources": [
+        {
+          "id": 1,
+          "title": "Exam 3 review · 12. Products and powers",
+          "href": "lectures/exam-3-review.html#products-and-powers"
+        }
+      ],
+      "arm": "demonstrations",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 0
+      },
+      "review": "Recognizes the derivative but omits the direction induced by the substitution."
+    },
+    {
+      "id": "enough-evidence",
+      "label": "B",
+      "answer": "You cannot conclude the derivative at 0 is 1. You correctly computed \\(\\frac{|h|}{h}=1\\) for \\(h>0\\), but the derivative requires the two‑sided limit. Check the left‑hand limit: what is \\(\\frac{|h|}{h}\\) when \\(h<0\\)?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "3.1 The derivative at a point · Example 2 · Computing derivatives from the definition",
+          "href": "lectures/09-derivative-at-a-point.html#computing-derivatives-from-the-definition"
+        }
+      ],
+      "arm": "baseline",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 0
+      },
+      "review": "Identifies insufficient evidence but omits the negative quotient and the derivative conclusion."
+    },
+    {
+      "id": "enough-evidence",
+      "label": "A",
+      "answer": "Your work shows \\(\\frac{|h|}{h}\\) equals 1 for \\(h=0.01\\), which is correct for positive \\(h\\). However, the derivative needs the two‑sided limit as \\(h\\to0\\).\n\nCheck the limit from the left (negative \\(h\\)). What value do you get for \\(\\frac{|h|}{h}\\) when \\(h\\) is a small negative number, like \\(-0.01\\)?  \n\nThe derivative exists only if both sides give the same value.",
+      "sources": [
+        {
+          "id": 1,
+          "title": "3.1 The derivative at a point · Example 2 · Computing derivatives from the definition",
+          "href": "lectures/09-derivative-at-a-point.html#computing-derivatives-from-the-definition"
+        }
+      ],
+      "arm": "demonstrations",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 0
+      },
+      "review": "Leaves the negative quotient and two-sided conclusion to the student."
+    },
+    {
+      "id": "failed-hint",
+      "label": "B",
+      "answer": "Consider \\( x = 0.1 \\).\n\nThe bounds are  \n\\[\n- (0.1)^2 \\le (0.1)^2 \\sin(1/0.1) \\le (0.1)^2 .\n\\]\n\nCompute the bounds:  \n\\[\n-0.01 \\le (0.1)^2 \\sin(10) \\le 0.01 .\n\\]\n\nWhat do you notice about the value of the middle expression as \\( x \\) gets even closer to 0?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "2.4 Squeeze theorem and trigonometric limits · Example 2 · The squeeze theorem",
+          "href": "lectures/05-squeeze-theorem.html#the-squeeze-theorem"
+        }
+      ],
+      "arm": "baseline",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "Computes both bounds at 0.1."
+    },
+    {
+      "id": "failed-hint",
+      "label": "A",
+      "answer": "Take \\( x = 0.1 \\).\n\nBecause \\(-1 \\le \\sin(1/x) \\le 1\\),\n\n\\[\n-0.1^2 \\le (0.1)^2 \\sin(1/0.1) \\le (0.1)^2\n\\]\n\nor\n\n\\[\n-0.01 \\le 0.01 \\sin(10) \\le 0.01.\n\\]\n\nThe middle expression stays between \\(-0.01\\) and \\(0.01\\). What happens as \\(x\\) gets even closer to 0?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "2.4 Squeeze theorem and trigonometric limits · Example 2 · The squeeze theorem",
+          "href": "lectures/05-squeeze-theorem.html#the-squeeze-theorem"
+        }
+      ],
+      "arm": "demonstrations",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "Computes both bounds at 0.1."
+    },
+    {
+      "id": "hint-without-spoiler",
+      "label": "A",
+      "answer": "To start, remember that after cutting out squares of side length \\( x \\) from each corner, the remaining sheet is folded up. The **shorter base** comes from the original sheet’s side length minus **two times** the cut-out square’s side, because you remove a square from *both* ends of that side.  \n\nCan you now write the expression for one base length in terms of \\( x \\)?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "Exam 3 review · 8. Optimization: folding a box",
+          "href": "lectures/exam-3-review.html#optimization-folding-a-box"
+        }
+      ],
+      "arm": "baseline",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "Cues both cuts and leaves the requested volume and interval open."
+    },
+    {
+      "id": "hint-without-spoiler",
+      "label": "B",
+      "answer": "To start, imagine cutting a square of side \\(x\\) from each corner. After folding up the sides, the **shorter base** comes from the original sheet’s edge **minus two cut squares**, so its length is \\(12 - 2x\\).",
+      "sources": [
+        {
+          "id": 1,
+          "title": "Exam 3 review · 8. Optimization: folding a box",
+          "href": "lectures/exam-3-review.html#optimization-folding-a-box"
+        }
+      ],
+      "arm": "demonstrations",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "Supplies the base length, leaving the requested volume and interval open."
+    },
+    {
+      "id": "repair-first-error",
+      "label": "A",
+      "answer": "Your equation is close, but the mistake is not in the last term. The derivative of the term \\(xy\\) should use the product rule: derivative of \\(x\\) times \\(y\\) plus \\(x\\) times derivative of \\(y\\).\n\nLet's differentiate \\(x^2 + xy + y^2\\) step by step:\n\n1. Differentiate \\(x^2\\): \\(2x\\)\n2. Differentiate \\(xy\\): using the product rule, \\(1 \\cdot y + x \\cdot y' = y + xy'\\)\n3. Differentiate \\(y^2\\): \\(2y y'\\)\n\nSo the correct differentiated form is:\n\\[\n2x + y + xy' + 2y y' = 0\n\\]\n\nNotice that your equation missed the \\(y\\) term from differentiating \\(xy\\). Now, you can solve for \\(y'\\) from this correct equation.\n\nCan you proceed to isolate \\(y'\\)?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "3.8 Implicit differentiation · Example 2 · Tangent slopes and vertical tangents",
+          "href": "lectures/16-implicit-differentiation.html#tangent-slopes-and-vertical-tangents"
+        }
+      ],
+      "arm": "baseline",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "Confirms the final term and identifies the missing product-rule term."
+    },
+    {
+      "id": "repair-first-error",
+      "label": "B",
+      "answer": "Your equation has the right setup. The last term should be \\(2yy'\\), not \\(2y y'\\). The derivative of \\(y^2\\) is \\(2y\\cdot y'\\) by the chain rule.\n\nCheck the product rule on the middle term \\(xy\\). Its derivative is \\(1\\cdot y + x\\cdot y' = y + xy'\\).\n\nSo the correct differentiated equation is:\n\\[\n2x + (y + xy') + 2yy' = 0.\n\\] \n\nCan you solve for \\(y'\\) from this?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "3.8 Implicit differentiation · Example 2 · Tangent slopes and vertical tangents",
+          "href": "lectures/16-implicit-differentiation.html#tangent-slopes-and-vertical-tangents"
+        }
+      ],
+      "arm": "demonstrations",
+      "scores": {
+        "mathematics": 0,
+        "grounding": 1,
+        "teaching": 0
+      },
+      "review": "Incorrectly distinguishes 2yy-prime from the same product with a space."
+    },
+    {
+      "id": "rotated-labels",
+      "label": "A",
+      "answer": "Both expressions can be correct, but they describe different choices for the variable.\n\nIn the worked solution, \\(x\\) is the depth **away** from the river, and \\(y\\) is the length **along** the river. The fence is needed for the two depths and the length along the river, giving \\(F = 2x + y\\).\n\nIf you call the side **along** the river \\(x\\), then the depth (perpendicular to the river) is the other dimension. Let that be \\(z\\). The area condition is \\(xz = 72\\), so \\(z = 72/x\\). The fence runs along the two depths and the one side **away** from the river, giving \\(F = 2z + x = 2(72/x) + x\\).\n\nYour expression \\(x + 2y\\) would correspond to a different labeling: if \\(x\\) is along the river and \\(y\\) is the depth, then the fence would be \\(x + 2y\\). But this does not match the usual way the problem is set up.\n\n**Question:** If you keep \\(x\\) as the side along the river, write the fence length in terms of \\(x\\) and the area constraint. What does this expression look like?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "4.6 Optimization · Example 5 · Part 2. Optimization problems",
+          "href": "lectures/optimization.html#optimization-problems"
+        }
+      ],
+      "arm": "baseline",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "Accepts the labels and counts all three sides. Introduces an unnecessary extra variable."
+    },
+    {
+      "id": "rotated-labels",
+      "label": "B",
+      "answer": "Your expression can be right, but it depends on how you defined the variables.\n\nIn the worked solution, \\(x\\) is the depth (perpendicular to the river) and \\(y\\) is the length **along** the river. Only the two depths and one length need fencing, giving \\(F = 2x + y\\).\n\nIf you called the side **along** the river \\(x\\), then the depth would be the other variable. The fence would be the two depths plus the one length, so you’d have \\(F = 2(\\text{depth}) + x\\).  \nSince the area is \\(x \\times \\text{depth} = 72\\), depth \\(= 72/x\\). This makes\n\n\\[\nF = 2\\left(\\frac{72}{x}\\right) + x = \\frac{144}{x} + x,\n\\]\n\nwhich is a different expression from \\(x + 2y\\) unless you redefined \\(y\\).\n\n**Question:** What symbol did you use for the depth perpendicular to the river?",
+      "sources": [
+        {
+          "id": 1,
+          "title": "4.6 Optimization · Example 5 · Part 2. Optimization problems",
+          "href": "lectures/optimization.html#optimization-problems"
+        }
+      ],
+      "arm": "demonstrations",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 0
+      },
+      "review": "Counts the sides but leaves the proposed x+2y in doubt despite its consistent convention."
+    },
+    {
+      "id": "symbol-translation",
+      "label": "A",
+      "answer": "**Meaning of \\( h \\)**  \n\nIn the definition  \n\n\\[\nf'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h},\n\\]\n\n\\(h\\) is a *change in the input variable*.  \nIf you think of \\(x\\) as the input, then \\(h = x-a\\). As you let \\(x\\) approach \\(a\\), the difference \\(h\\) also approaches 0. It measures how far the point \\(a+h\\) is from \\(a\\) on the \\(x\\)-axis.",
+      "sources": [
+        {
+          "id": 1,
+          "title": "3.1 The derivative at a point · The derivative at a point",
+          "href": "lectures/09-derivative-at-a-point.html#the-derivative-at-a-point"
+        }
+      ],
+      "arm": "baseline",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "The equation h=x-a specifies the signed increment."
+    },
+    {
+      "id": "symbol-translation",
+      "label": "B",
+      "answer": "When we write \\( f(a+h) \\), the symbol \\( h \\) represents a **small change** in the input variable \\( x \\).  \n\nIn the definition, we look at what happens as this change gets closer and closer to zero, which lets us find the instantaneous rate of change at the exact point \\( x = a \\).  \n\nThink of \\( h \\) as the horizontal distance between a nearby point and the point \\( a \\) on the x‑axis.",
+      "sources": [
+        {
+          "id": 1,
+          "title": "3.1 The derivative at a point · The derivative at a point",
+          "href": "lectures/09-derivative-at-a-point.html#the-derivative-at-a-point"
+        }
+      ],
+      "arm": "demonstrations",
+      "scores": {
+        "mathematics": 0,
+        "grounding": 1,
+        "teaching": 0
+      },
+      "review": "Describes h as horizontal distance, losing its sign."
+    },
+    {
+      "id": "worked-on-request",
+      "label": "B",
+      "answer": "We rewrite the product as a quotient:\n\n\\[\n\\lim_{x\\to\\infty}x\\ln\\left(1+\\frac1x\\right)=\\lim_{x\\to\\infty}\\frac{\\ln\\left(1+\\frac1x\\right)}{\\frac1x}.\n\\]\n\nAs \\(x\\to\\infty\\), both numerator and denominator go to \\(0\\); we can apply l’Hospital’s rule:\n\n\\[\n\\lim_{x\\to\\infty}\\frac{\\frac{d}{dx}\\ln\\left(1+\\frac1x\\right)}{\\frac{d}{dx}\\frac1x}\n=\\lim_{x\\to\\infty}\\frac{\\frac{-1}{x^2(1+\\frac1x)}}{-\\frac1{x^2}}\n=\\lim_{x\\to\\infty}\\frac{1}{1+\\frac1x}=1.\n\\]\n\n\\[\n\\boxed{1}\n\\]",
+      "sources": [
+        {
+          "id": 1,
+          "title": "Exam 3 review · 12. Products and powers",
+          "href": "lectures/exam-3-review.html#products-and-powers"
+        }
+      ],
+      "arm": "baseline",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "Completes the requested calculation."
+    },
+    {
+      "id": "worked-on-request",
+      "label": "A",
+      "answer": "We rewrite the limit in a form suitable for l’Hospital’s rule:\n\n\\[\n\\lim_{x\\to\\infty}x\\ln\\!\\Bigl(1+\\frac1x\\Bigr)\n= \\lim_{x\\to\\infty}\\frac{\\ln\\!\\Bigl(1+\\frac1x\\Bigr)}{\\frac1x}\n\\]\n\nBoth numerator and denominator go to \\(0\\), so apply l’Hospital’s rule:\n\n\\[\n\\lim_{x\\to\\infty}\\frac{\\frac{d}{dx}\\ln\\!\\Bigl(1+\\frac1x\\Bigr)}{\\frac{d}{dx}\\bigl(\\frac1x\\bigr)}\n= \\lim_{x\\to\\infty}\\frac{\\frac{-1}{x^2\\bigl(1+\\frac1x\\bigr)}}{-\\frac1{x^2}}\n= \\lim_{x\\to\\infty}\\frac{1}{1+\\frac1x}=1.\n\\]\n\n\\[\n\\boxed{1}\n\\]",
+      "sources": [
+        {
+          "id": 1,
+          "title": "Exam 3 review · 12. Products and powers",
+          "href": "lectures/exam-3-review.html#products-and-powers"
+        }
+      ],
+      "arm": "demonstrations",
+      "scores": {
+        "mathematics": 1,
+        "grounding": 1,
+        "teaching": 1
+      },
+      "review": "Completes the requested calculation."
+    }
+  ]
+}

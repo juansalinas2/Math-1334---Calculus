@@ -11,9 +11,10 @@ def compact(parts):
 
 
 class BookPage(HTMLParser):
-    def __init__(self, href):
+    def __init__(self, href, site=None):
         super().__init__()
         self.href = href
+        self.site = site
         self.inside = False
         self.hidden = 0
         self.heading = None
@@ -42,6 +43,16 @@ class BookPage(HTMLParser):
             self.records.setdefault(dest, {"title": [], "text": [], "classes": attrs.get("class", "")})
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self.heading = tag
+        if tag == "img" and self.site is not None and not self.heading:
+            raw = attrs.get("src") or ""
+            description = " ".join((attrs.get("alt") or "").split())
+            # Restrict images to named, checked-in assets in the course book.
+            if description and re.fullmatch(r"(?:\.\./lectures/)?assets/(?:[\w-]+/)*[\w.-]+\.(?:svg|png|jpe?g|webp)", raw, re.I):
+                source = urljoin(self.href, raw)
+                if source.startswith(("lectures/assets/", "supplements/assets/")) and (self.site / source).is_file():
+                    record = self.records[self.sections[-1]]
+                    record.setdefault("figures", []).append({"src": source, "alt": description})
+                    self.handle_data(" Figure from the notes: " + description + " ")
         if tag in ("p", "li", "tr", "td", "br", "summary", "div"):
             self.handle_data(" ")
         if tag == "tr":
@@ -101,7 +112,10 @@ class BookPage(HTMLParser):
                     kind = "Review"
             else:
                 kind = "Course material"
-            yield dict(href=href, title=title, context=page, kind=kind, text=compact(record["text"]))
+            entry = dict(href=href, title=title, context=page, kind=kind, text=compact(record["text"]))
+            if record.get("figures"):
+                entry["figures"] = record["figures"]
+            yield entry
         for href, record in self.pdfs.items():
             yield dict(href=href, title=compact(record["title"]), context=page, kind="PDF",
                        text=compact(record["row"] or []) + " " + Path(href).stem.replace("-", " "))
@@ -115,7 +129,7 @@ def write_search_index(site):
     for page in pages:
         if page.name == "glossary.html":
             continue
-        parser = BookPage(page.relative_to(site).as_posix())
+        parser = BookPage(page.relative_to(site).as_posix(), site)
         parser.feed(page.read_text())
         if parser.records:
             entries.extend(parser.entries())

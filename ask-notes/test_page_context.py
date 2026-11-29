@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 import app
+import deploy
 from course_index import Index
 from export import ROOT, course_passages
 
@@ -17,6 +18,24 @@ class PageContext(unittest.TestCase):
         self.enterContext(patch("course_index.corpus", return_value=self.book))
         self.enterContext(patch("course_index.index", return_value=self.index))
         self.model = self.enterContext(patch("app.generate", return_value={"answer": "Test hint", "sources": []}))
+
+    def test_deployment_check_uses_the_real_student_route(self):
+        def post(_endpoint, _code, payload):
+            self.assertEqual(payload["mode"], "course")
+            section, result = app.course_reply(payload["question"], payload)
+            return {**result, "section": section}
+
+        probed = self.enterContext(patch("deploy.post", side_effect=post))
+        ladder = app.PAGE + "#ladder"
+        self.model.return_value = {"answer": "The ladder length stays fixed. [1]",
+                                   "sources": app.source_links([ladder], self.book)}
+        self.assertEqual(deploy.verify_course("offline", "synthetic")["section"], ladder)
+        self.assertEqual(probed.call_count, 2)
+        self.model.assert_called_once()
+        self.model.return_value = {"answer": "The ladder length stays fixed.", "sources": [],
+                                   "suggestedReading": self.model.return_value["sources"][0]}
+        with self.assertRaisesRegex(SystemExit, "did not cite"):
+            deploy.verify_course("offline", "synthetic")
 
     def test_numbered_exercises_and_ambiguities_across_the_book(self):
         for (page, number), entries in self.index.numbered.items():

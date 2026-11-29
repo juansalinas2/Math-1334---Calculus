@@ -17,20 +17,31 @@ CONTEXT = re.compile(r"\b(this|that|they|them|those|here|previous|above|next|my 
 FOLLOWUP = re.compile(r"^(?:and |so )?(?:why|how come|does|but|then|which|what if)\b", re.I)
 HELP = re.compile(r"\b(?:stuck|confused|hint|start|next step|walk me through|explain this|why)\b", re.I)
 DETAIL = re.compile(r"^(?:so\b|why\b|how (?:come|did)\b|where (?:did|does)\b|what stays\b|if (?:only|the|we)\b|would that\b|which of\b)", re.I)
-SWITCH = re.compile(r"\b(?:different|new|another) (?:topic|question|lecture)\b|\b(?:instead|switch to)\b", re.I)
+TOPIC_CHANGE = re.compile(r"\b(?:different|new|another) (?:topic|question|lecture)\b|\bswitch to\b", re.I)
+SWITCH = re.compile(TOPIC_CHANGE.pattern + r"|\binstead\b", re.I)
 
 # Worksheet headings can be "12. Products and powers" or "Problem 12".
 NUMBERED_HEADING = re.compile(r"^(?:(example|practice(?: problem)?|exercise|problem|question)\s+(\d+)\b|(\d+)[.)]\s+)", re.I)
 PART_LABEL = re.compile(r"(?<!\S)\(([a-z])\)(?=\s|$)", re.I)
-CHECK_WORK = re.compile(r"\b(?:is my .{1,35}?(?:right|correct|wrong)|am i (?:right|correct)|"
-                        r"is (?:that|this) (?:right|correct)|where did i go wrong)\b", re.I)
+CHECK_WORK = re.compile(r"\b(?:i got|i found|is my .{1,35}?(?:right|correct|wrong)|am i (?:right|correct)|"
+                        r"is (?:that|this) (?:right|correct|valid|enough)|does that (?:mean|make)|"
+                        r"where did i go wrong|what did i miss|can i conclude)\b", re.I)
+METHOD_CHECK = re.compile(r"(?:^|[?.!,]\s*)(?:(?:but|so|or|and)\s+)?(?:can|could|may) (?:i|we) "
+                          r"(?:instead\b|(?:(?:also|just) )?(?:use|try|apply|let|set)\b)|"
+                          r"\bwould (?:my|this|that) (?:approach|method|substitution) work\b", re.I)
+STILL_STUCK = re.compile(r"\b(?:still (?:stuck|lost|confused|don.t (?:get|understand|see))|"
+                         r"another hint|explain (?:that|it) (?:again|differently)|"
+                         r"(?:that|the|your) (?:hint|step|explanation) (?:didn.t|did not) help)\b", re.I)
+STEP_REQUEST = re.compile(r"\b(?:my|the|one) (?:first|next) step\b", re.I)
 # A stand-alone formula is often the student's reply to a tutor's question.
 MATH_REPLY = re.compile(r"(?:(?:[a-z]{1,2}|sin|cos|tan|exp|sqrt)(?![a-z])|"
                         r"[\d\s+*/=()^?!.−×÷²³π∞-])+", re.I)
 # Require a reference-shaped phrase. In particular, "I got 12", "12 cm",
 # "is 12 a critical number?" and "12a + 1" are mathematical content.
 SHORTHAND = re.compile(
-    r"(?:^\s*|\b(?:with|on|for|about|through|explain|solve|try|do)\s+)"
+    r"(?:^\s*|\b(?:with|in|on|at|for|about|through|explain|solve|try|do)\s+|"
+    # Embedded exercise label introducing the student's own work ("Attempting 8(b), I ...").
+    r"(?<![\w=+*/^-])(?=\d+\([a-z]\)\s*[,;:]?\s+(?:i|we|my|our)\b))"
     r"(\d+)\s*(?:"
     # A parenthesized part can be followed by a student's method or explanation.
     r"\(([a-z])\)(?=\s*(?:$|[?!,:;.](?:$|\s))|\s+(?!plus\b|minus\b|times\b|squared\b|cubed\b|(?:multiplied|divided) by\b)[a-z]+\b)"
@@ -140,6 +151,29 @@ def written_math(text):
     return re.sub(r"\s+|\\(?:left|right)\b", "", text).replace("′", "'").replace("−", "-")
 
 
+def passage_figures(text, figures):
+    """A figure before (a) belongs to the stem. A later one belongs to that part."""
+    parts = part_labels(text)
+    found = []
+    for figure in figures:
+        marker = "Figure from the notes: " + figure["alt"]
+        position = text.find(marker)
+        if position >= 0 and text.count(marker) == 1:
+            part = next((k for k in reversed(parts) if parts[k] < position), "")
+            found.append(dict(figure, part=part))
+    return {"figures": found} if found else {}
+
+
+def figure_for(row, part):
+    """Use one unambiguous figure from the requested part or the shared stem."""
+    figures = row.get("figures", ())
+    matches = [f for f in figures if f["part"] == part]
+    if part and not matches:
+        matches = [f for f in figures if not f["part"]]
+    if len(matches) == 1:
+        return {"src": matches[0]["src"], "alt": matches[0]["alt"]}
+
+
 def build(rows):
     book = {}
     for row in rows:
@@ -149,9 +183,14 @@ def build(rows):
         body = row["text"].strip()
         base = dict(title=row["title"], page=row["context"], href=href, text=body)
         book[href] = base
+        figures = row.get("figures", ())
         if re.match(r"^(Example|Practice|Problem|Exercise)\s+\d+\b", row["title"], re.I):
+            base.update(passage_figures(body, figures))
             continue
         marks = list(LABEL.finditer(body))
+        # A heading can contain many examples. Do not attach its last diagram
+        # to the heading itself or to a sibling example.
+        base.update(passage_figures(body[:marks[0].start()] if marks else body, figures))
         plain_count = 0
         for n, mark in enumerate(marks):
             label = f"{mark[1]} {mark[2]}"
@@ -162,7 +201,8 @@ def build(rows):
             else:
                 suffix = f"caption-{n + 1}"
             chunk = body[mark.start():marks[n + 1].start() if n + 1 < len(marks) else None].strip()
-            book[f"{href}::{suffix}"] = dict(base, title=f"{label} · {row['title']}", text=chunk)
+            passage = dict(title=f"{label} · {row['title']}", page=base["page"], href=href, text=chunk)
+            book[f"{href}::{suffix}"] = dict(passage, **passage_figures(chunk, figures))
     return book
 
 
@@ -328,8 +368,11 @@ class Index:
                 if example:
                     return [example], ""
             current_exercise = NUMBERED_HEADING.match(book[section]["title"])
-            if current_exercise and CHECK_WORK.search(question) and not SWITCH.search(question):
-                return [section], ""
+            if current_exercise and not TOPIC_CHANGE.search(question):
+                # A change of method ("can I instead ...?") still refers to this exercise.
+                if (CHECK_WORK.search(question) or METHOD_CHECK.search(question) or
+                        STILL_STUCK.search(question) or STEP_REQUEST.search(question)):
+                    return [section], ""
             if followup and (re.fullmatch(r"\s*\d+\s*[?.!]?\s*", question) or
                              (current_exercise and re.search(r"[\d=+*/^−²³-]", question)
                               and MATH_REPLY.fullmatch(question))):

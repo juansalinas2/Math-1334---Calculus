@@ -173,10 +173,20 @@ class PilotTests(unittest.TestCase):
         self.assertIn(r"15\,\mathrm{cm^2/s}", answer["answer"])
         self.cloud.converse.assert_not_called()
 
-    def test_server_attaches_the_single_grounding_source(self):
+    def test_uncited_passage_is_suggested_reading_only(self):
         self.cloud.converse.return_value = {"stopReason": "end_turn", "output": {"message":
             {"content": [{"text": "The units describe volume per second."}]}}}
-        self.assertTrue(app.generate("Which rate?", "cube", ["cube"])["sources"][0]["href"].endswith("#cube"))
+        result = app.generate("Which rate?", "cube", ["cube"])
+        self.assertEqual(result["suggestedReading"]["href"], app.PAGE + "#cube")
+        self.assertEqual(result["sources"], [])
+        self.assertEqual(responses.exchange("Which rate?", "cube", result)["sources"], [])
+
+    def test_subpart_cites_only_the_work_it_marked(self):
+        self.cloud.converse.return_value = {"stopReason": "end_turn", "output": {"message":
+            {"content": [{"text": r"Use the same method as [2]. In this notation \(v[1]\) denotes one entry."}]}}}
+        result = app.generate("What about part (a)?", "cube", ["cube", "cone"], part="a")
+        self.assertEqual([s["href"] for s in result["sources"]], [app.PAGE + "#cone"])
+        self.assertEqual(result["suggestedReading"]["href"], app.PAGE + "#cube")
 
     def test_optional_detail_is_separate_signed_and_grounded(self):
         main = r"The volume is \(V=s^3\). [1]"
@@ -195,7 +205,8 @@ class PilotTests(unittest.TestCase):
         self.cloud.converse.return_value = {"stopReason": "end_turn", "output": {"message":
             {"content": [{"text": "Which two dimensions determine the area?"}]}}}
         result = app.generate("Just a hint, please", "rectangle", ["rectangle", "cube"])
-        self.assertEqual([s["href"] for s in result["sources"]], [app.PAGE + "#rectangle"])
+        self.assertEqual(result["sources"], [])
+        self.assertEqual(result["suggestedReading"]["href"], app.PAGE + "#rectangle")
         self.assertEqual(self.cloud.converse.call_args.kwargs["system"][0]["text"], app.HINT_INSTRUCTIONS)
         app.generate("No hints please. Is my rate right?", "rectangle", ["rectangle"])
         self.assertEqual(self.cloud.converse.call_args.kwargs["system"][0]["text"], app.INSTRUCTIONS)

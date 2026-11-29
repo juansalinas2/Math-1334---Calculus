@@ -18,16 +18,17 @@
 \newcommand{\file}[1]{{\small\texttt{\detokenize{#1}}}}
 \newcommand{\lnk}[2]{\href{#1}{\underline{#2}}}
 \newcommand{\jump}[2]{\hyperlink{#1}{\underline{#2}}}
-\newcommand{\partpage}[3]{\newpage\hypertarget{#1}{}\pdfbookmark[0]{#3}{mark-#1}\topline{#2}\titleline{#3}}
+\newcommand{\partpage}[3]{\newpage\hypertarget{#1}{}\label{pg:#1}\pdfbookmark[0]{#3}{mark-#1}\topline{#2}\titleline{#3}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\grid}[2]{\par\smallskip{\renewcommand{\arraystretch}{1.23}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{#1}@{\hspace{13pt}}Y@{}}\toprule #2\bottomrule\end{tabularx}}\par}
+\newcommand{\pg}[1]{\hyperlink{#1}{page~\pageref*{pg:#1}}}
 \newcommand{\repo}{https://github.com/juansalinas2/Math-1334---Calculus}
 \newcommand{\book}{https://juansalinas2.github.io/Math-1334---Calculus}
 \begin{document}
 \pdfbookmark[0]{Try Ask}{mark-start}
-\topline{Instructor's practical guide \quad / \quad November 2026}
+\topline{Instructor's practical guide \quad / \quad 29 November 2026}
 \titleline{Ask the Notes}
-{\large How the calculus tutor finds a problem, teaches a step, and cites your notes.\par}
+{\large How a student’s question becomes a short, cited calculus explanation.\par}
 \hd{Try one conversation}
 Open \lnk{\book/lectures/exam-3-review.html\#products-and-powers}{Exam 3 review, problem 12}. Part (c) asks for \(\lim_{x\to\infty}x^{1/x}\). Open \textbf{Ask}, enter the class code if prompted, and try these two turns. Compare the mathematics and the source link. The tutor's wording can vary.
 \grid{.29\linewidth}{
@@ -36,45 +37,49 @@ Open \lnk{\book/lectures/exam-3-review.html\#products-and-powers}{Exam 3 review,
 \emph{I got zero for the logarithm. Does that make the original limit zero?}&Confirms what zero measures, then finishes the correction. If \(\ln y\to0\), then \(y=e^{\ln y}\to e^0=1\).\\}
 \textbf{Change the conditions.} Scroll to problem 9 and ask \emph{What page am I on?} The reply should name Exam 3 review and the current heading. Use \textbf{New question} to clear the conversation. A student can refer to an earlier answer while looking at another exercise.
 \hd{What you built}
-This is retrieval-augmented generation (RAG). Your course supplies the exercise, notation and worked examples at question time. A language model uses those passages and the student's recent work to compose a reply. Changing a lecture requires an index refresh. Changing how Ask gives a hint requires editing its teaching instructions.
+This is retrieval-augmented generation (RAG). Your course supplies the exercise, notation and worked examples at question time. A language model uses those passages and the student's recent work to compose a reply. Retrieval changes what the model can read for this question. Teaching instructions change how it uses that evidence. The model’s learned weights stay fixed.
 \hd{Use this guide}
-\grid{.37\linewidth}{
-Follow a question through AWS&\jump{path}{The route from browser to answer}\hfill 2\\
-Inspect the source Ask chose&\jump{lab}{A retrieval lab on your laptop}\hfill 3\\
-Publish revised notes or code&\jump{release}{Release a change}\hfill 4\\
-Investigate a student report&\jump{repair}{Find the first wrong step}\hfill 5\\
-Explain the design in an interview&\jump{evidence}{Costs, evidence and tradeoffs}\hfill 6\\}
+\grid{.42\linewidth}{
+Trace a student request&\jump{path}{What each AWS service does}\hfill\pageref*{pg:path}\\
+Try page-aware retrieval&\jump{lab}{A free experiment in Python}\hfill\pageref*{pg:lab}\\
+Teach with a diagram&\jump{teach}{A box made from a square sheet}\hfill\pageref*{pg:teach}\\
+Update the notes or tutor&\jump{release}{Build, publish and verify}\hfill\pageref*{pg:release}\\
+Debug a student report&\jump{repair}{Find the first wrong step}\hfill\pageref*{pg:repair}\\
+Explain cost and quality&\jump{evidence}{A budget and an evaluation}\hfill\pageref*{pg:evidence}\\}
 
-\partpage{path}{Architecture}{The route from browser to answer}
-\textbf{When you publish.} Quarto renders the lecture source into web pages. A post-render script builds a public index of headings, text, formulas and links. At backend deployment, the exporter turns that index into \file{course.json}. AWS Lambda carries a copy inside its deployment package. The website and this copy have separate release steps.
-\hd{When a student presses Send}
+\partpage{path}{Architecture}{What happens when a student asks?}
+\textbf{Two copies of the reading.} Quarto turns lecture source into web pages. A post-render script collects headings, formulas, text and links into a public search index. The export script builds \file{course.json} from that index and packs it beside Lambda’s Python code. Updating a reading requires publishing the website and refreshing the backend copy.
+
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw=black!65,rounded corners=2pt,align=center,font=\small,inner sep=5pt},line/.style={->,semithick,draw=black!70}]
-\node[box] (a) at (-4.8,0) {Ask panel\\in browser};
-\node[box] (b) at (-1.45,0) {API Gateway\\receives question};
-\node[box] (c) at (2.6,0) {Lambda checks code\\and finds passages};
-\node[box] (d) at (-1.0,-2.05) {Known answer\\Return a location, clarification\\or reviewed explanation};
-\node[box] (e) at (4.8,-2.05) {Generation needed\\Reserve in DynamoDB};
-\node[box] (f) at (4.8,-3.7) {Bedrock\\generates a reply};
-\draw[line] (a)--(b);\draw[line] (b)--(c);
-\draw[semithick,draw=black!70] (c.south)--(2.6,-.88);
-\draw[line] (2.6,-.88)-|(d.north);
-\draw[line] (2.6,-.88)-|(e.north);
-\draw[line] (e)--node[midway,right=3pt,font=\small]{approved}(f);
+\node[box] (a) at (-4.85,0) {Student browser\\on GitHub Pages};
+\node[box] (b) at (-.85,0) {API Gateway\\receives the request};
+\node[box] (c) at (4,0) {Lambda\\checks code and page};
+\node[box] (d) at (4,-1.30) {Search bundled notes\\for the exercise};
+\node[box] (e) at (-3.55,-2.78) {Answer locally\\location, clarification\\or reviewed explanation};
+\node[box] (f) at (2.55,-2.78) {Need a generated reply\\reserve allowance in DynamoDB};
+\node[box] (g) at (2.55,-4.15) {Bedrock\\reads selected passages};
+\draw[line] (a)--(b); \draw[line] (b)--(c); \draw[line] (c)--(d);
+\draw[semithick,draw=black!70] (d.south)--(4,-1.95);
+\draw[line] (4,-1.95)-|(e.north); \draw[line] (4,-1.95)-|(f.north);
+\draw[line] (f)--(g);
 \end{tikzpicture}
 \end{center}
-Both paths return through Lambda and API Gateway to the same Ask panel. If the reservation fails because the monthly allowance is exhausted, the handler returns a limit message. Students can still open the notes.
-\hd{Which source wins?}
-\textbf{A numbered exercise.} Ask searches the open page for that number and part. The visible heading can resolve a repeated number. Several plausible matches prompt a clarification. A matching worked example elsewhere can supply a method.
 
-\textbf{A concept question.} Passages across the book compete on word rarity, title matches and reading context. Up to two go to the model. A citation points to a published heading, so the student can check the original.
+\hd{Follow one request}
+\textbf{1. Carry the page.} For \emph{Help with 8}, the browser sends the question, page and heading in view. It can also send the preceding view and up to three recent exchanges. The shared class code travels in a request header.
 
-\textbf{A follow-up.} The browser supplies the current heading and up to three recent exchanges. \emph{What about (b)?} can follow a change of exercise. A check of the logarithm from the previous reply can stay with problem 12 while problem 9 is visible.
+\textbf{2. Resolve the exercise.} Lambda verifies the code and checks the supplied page against its book. On Exam 3 review it finds the folding-box exercise. A missing number prompts for the heading or first line. For a concept question, the search ranks passages using word rarity, titles and reading context.
+
+\textbf{3. Return the answer.} When generation is needed, the model receives the selected exercise, up to one supporting passage, and teaching instructions. Lambda returns the answer and links from the course index. The browser displays the math. If the model allowance is exhausted, students can still read the notes.
+
+\hd{Locate the diagram in AWS}
+In the AWS console, choose Oregon, open \emph{CloudFormation}, choose \file{math1334-ask-notes}, then open \emph{Resources}. \emph{Api} is the gateway, \emph{Answer} is the function that runs your Python code, and \emph{Quota} and \emph{Responses} are the two tables. \emph{Outputs} lists the public endpoint that the website calls.
 
 \partpage{lab}{Local lab}{A retrieval lab on your laptop}
 \textbf{Question.} What information turns \emph{Help with problem 8} into an unambiguous request? Vary only the review page. This experiment runs in Python without a class code or model call.
 \step{1}{Prepare a checkout}
-Use Git, Python 3.11 or later, and Quarto. The publishing workflow specifies its Quarto version. In a new working directory, run the following. If you already have a checkout, start at its root, the folder containing \file{_quarto.yml}.
+Use Git, Python 3.11 or later, and Quarto. Skip the first two lines if you already have a checkout open at the folder containing \file{_quarto.yml}.
 {\small\begin{verbatim}
 git clone https://github.com/juansalinas2/Math-1334---Calculus.git
 cd Math-1334---Calculus
@@ -108,43 +113,73 @@ The expected lines are \emph{8. Implicit differentiation} and \emph{8. Optimizat
 
 \textbf{What this isolates.} If these titles are right but a live reply still uses another exercise, check the browser request and the deployed index. A prompt edit would leave a stale catalog or incorrect page identifier in place.
 
+\partpage{teach}{Teaching and sources}{How would you teach problem 8?}
+On Exam 3 review a student cuts a square from each corner of a \(12\) cm square sheet and folds the sides up. \emph{Why is the base not \(12-x\)?} asks about a length. A reply can answer that question before differentiating a volume. \lnk{\book/lectures/exam-3-review.html\#optimization-folding-a-box}{Open the exercise}.
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.78cm,>=stealth,font=\small]
+\fill[black!9] (0,0) rectangle (4,4);
+\foreach \x in {0,3}{\foreach \y in {0,3}{\fill[white] (\x,\y) rectangle ++(1,1);}}
+\draw[thick] (1,0)--(3,0)--(3,1)--(4,1)--(4,3)--(3,3)--(3,4)--(1,4)--(1,3)--(0,3)--(0,1)--(1,1)--cycle;
+\draw[densely dashed] (1,1) rectangle (3,3);
+\draw[densely dotted,draw=black!65] (0,0) rectangle (4,4);
+\draw[<->] (0,4.42)--node[above]{\(12\) cm} (4,4.42);
+\draw[<->] (0,-.38)--node[below]{\(x\)} (1,-.38);
+\draw[<->] (1,-.38)--node[below]{\(12-2x\)} (3,-.38);
+\draw[<->] (3,-.38)--node[below]{\(x\)} (4,-.38);
+\node[align=center] at (2,2){base};
+\node[align=left,text width=6.5cm,anchor=west] at (5.1,2.0) {\textbf{A first hint}\\[2pt]Trace the bottom edge of the original sheet. It loses \(x\) cm at the left and \(x\) cm at the right. How much length is left between the folds?\\[7pt]\textbf{A work check}\\[2pt]Yes, the base has side \(12-2x\) cm. The two removed segments lie on the same edge.};
+\end{tikzpicture}
+\end{center}
+
+\hd{Match the reply to the student’s move}
+If the first hint fails, try \(x=1\) cm. The middle segment then measures \(12-1-1=10\) cm. If they ask for the volume, identify the folded height and give \(V(x)=x(12-2x)^2\), with \(0<x<6\) for a box of positive volume. If they ask for a full solution, follow the calculation through its result. These examples illustrate how to grade a reply.
+
+\hd{Which figures can students open?}
+The folding template above illustrates the teaching move in this guide. In the panel, Ask can show a figure already attached to the exercise or requested part. Try \emph{Show the diagram for problem 3(a)} on Exam 3 review. The shadow drawing labels the 6 m pole, the 2 m person and the two distances. A missing or ambiguous figure calls for a labeled sketch in words. No extra model call is needed. \lnk{\book/lectures/exam-3-review.html\#related-rates-a-moving-shadow}{Open the shadow problem}.
+
+\hd{Which sources can it cite?}
+Your notes set the givens, notation and citation. Try \emph{Where can I read more about optimization?} Ask points to Spivak’s fourth edition, chapter 11, and the relevant page of Stewart’s ninth-edition concept checks. Stewart’s edition selector covers topics without a mapped page. These are reading suggestions. The tutor draws its cited passages from the course notes. Adding book excerpts would require suitable rights and edition-specific references. \lnk{https://www.stewartcalculus.com/}{Stewart}\quad\lnk{https://mathpop.com/pages/calculus-spivak-4th-edition-table-of-contents}{Spivak contents}.
+
 \partpage{release}{Maintenance}{Release a change}
 \textbf{Choose the file that owns the behavior.} Paths below are relative to the checkout root. One lecture correction can affect both the website and the backend's copy.
 \grid{.33\linewidth}{
 \textbf{Change}&\textbf{Edit here}\\\midrule
-A problem, explanation or formula&Its file under \file{lectures/}. Preserve the heading identifier used by existing links.\\
+A problem, explanation or formula&The lecture source that owns its published heading. Keep the existing heading identifier when possible.\\
 What Ask treats as problem 8&\file{ask-notes/course_index.py} for matching. \file{ask-notes/practice.js} determines the visible heading.\\
 How a hint or work check reads&\file{ask-notes/app.py}, beginning at \file{TEACHING}. Instructor-reviewed related-rates replies live in \file{ask-notes/checks.json}.\\}
 \step{1}{Publish the website first if the notes changed}
-Render and run the tests on page 3. Commit the intended edit and publish it on \file{main}. In \lnk{\repo/actions}{GitHub Actions}, wait for \emph{Publish course notes} to succeed. Open the live heading and verify the corrected formula there.
+Render and run the tests on \pg{lab}. Commit the intended edit and publish it on \file{main}. In \lnk{\repo/actions}{GitHub Actions}, wait for \emph{Publish course notes} to succeed. Open the live heading and verify the corrected formula there.
 \step{2}{Refresh the backend in Oregon CloudShell}
-Use the AWS account that owns the \file{math1334-ask-notes} stack in \file{us-west-2}. From a clean checkout at the release commit, run the commands below. For a first checkout, use the clone command on page 3. For an existing clean checkout on \file{main}, update it with \file{git pull --ff-only}.
+Use the AWS account that owns the \file{math1334-ask-notes} stack in \file{us-west-2}. From a clean checkout at the release commit, use the command below. The clone command is on \pg{lab}. AWS CLI and SAM CLI must be available.
 {\small\begin{verbatim}
 git rev-parse --short HEAD
 python3 ask-notes/deploy.py --published-notes --metered \
   --verify-feedback --class-code-file ~/.math1334-class-code
 \end{verbatim}}
-On an existing deployment, use the original private class-code file. A missing file makes the script generate a new code, changing student access. On first setup that is intentional. AWS CLI and SAM CLI must be available. The script reads the live notes, deploys Lambda and checks a ladder citation. On a new stack, copy its printed endpoint into \file{ask-notes/pilot-endpoint.txt} and publish Pages. The feedback check submits, reads and removes synthetic examples.
+On first setup the script can create a private code file. For updates, confirm the path contains the original code before deploying so students keep access. The script reads the live notes, deploys Lambda, checks the Exam 3 problem 8 heading, then asks about the ladder and checks its citation. The ladder question uses the model allowance. On a new stack, copy its printed endpoint into \file{ask-notes/pilot-endpoint.txt} and publish Pages. The feedback check submits, reads and removes synthetic examples.
 \step{3}{Check the change through the student panel}
-Open the revised page, start a new question, and name the edited exercise. Follow the citation to the heading and compare the answer with the edited statement. For a teaching change, try a hint and then explicitly request the calculation. Check that the second reply reaches the result.
+Open the revised page, start a new question, and name the edited exercise. Follow the citation to the heading and compare the answer with the edited statement. For a teaching change, try a hint and then request the calculation. Check that the second reply reaches the result.
+
+\textbf{Update this guide.} Edit \file{ask-notes/System-Guide.tex}. With Tectonic installed, \file{python3 ask-notes/bundle.py} writes \file{Ask-the-Notes-System-Guide.pdf} beside the source and includes it in the instructor ZIP. Publish the revised source and PDF together.
 
 \partpage{repair}{Troubleshooting}{Find the first wrong step}
 \textbf{Record a reproducible case.} Keep the public URL, the heading shown in Ask, the exact wording, whether it was a new conversation, and the cited heading. Use an invented question when reproducing a problem in a public issue.
 \grid{.31\linewidth}{
 \textbf{Symptom}&\textbf{First check and repair}\\\midrule
 The panel names the wrong heading.&Ask \emph{What page am I on?} after scrolling settles. Compare it with the reading. Inspect \file{currentReading()} in \file{practice.js} if the mismatch persists.\\
-The heading is right but the citation is wrong.&Run the lab on page 3 using the student's page and number. If it fails locally, inspect the lecture heading and index. If it passes, compare the published heading and refresh the backend.\\
-The citation is right but the teaching is wrong.&Open the cited passage. Check the givens, worked algebra and requested part. Compare a first hint with an explicit walkthrough. Inspect \file{app.py} if the source is sound.\\
-The notes changed but Ask quotes the old formula.&Check the live page. If it is current, repeat the backend refresh on page 4. If it is stale, start with the Pages build.\\
-A comment failed to save.&An expired or already-used receipt can produce a 409. Copy the comment, ask again for a fresh reply, then submit its form. The feedback check on page 4 verifies read-back.\\}
+The heading is right but the citation is wrong.&Run the lab on \pg{lab} using the student's page and number. If it fails locally, inspect the lecture heading and index. If it passes, compare the published heading and refresh the backend.\\
+The citation is right but the teaching is wrong.&Open the cited passage. Compare the dimensions, givens, algebra and requested part. Compare a first hint with an explicit walkthrough. Inspect \file{app.py} if the source is sound.\\
+The notes changed but Ask quotes the old formula.&Check the live page. If it is current, repeat the backend refresh on \pg{release}. If it is stale, start with the Pages build.\\
+A comment failed to save.&An expired or already-used receipt can produce a 409. Copy the comment, ask again for a fresh reply, then submit its form. The feedback check on \pg{release} verifies read-back.\\}
 \hd{Read the service response}
 \textbf{403} means the class-code check failed. Re-enter the current code. \textbf{429} can mean a burst of traffic or an exhausted model allowance. Read the message before retrying. \textbf{503} means the backend could not complete the request. In Oregon, open the stack's \emph{Answer} Lambda function, then \emph{Monitor} and its CloudWatch logs. Check the error category at the time of the request.
 \hd{What the instructor can see}
-A pending feedback receipt stores a digest and expires for sharing after two hours. Submitting an exchange through \emph{Comment or report} saves its text for instructor review with a 90-day expiry. In CloudShell, \file{python3 ask-notes/review.py} from the checkout root writes a private HTML report. A remembered class code lasts up to 90 days. The conversation stays in page memory in the browser.
+Each generated reply travels through AWS. The application’s feedback table initially stores an opaque receipt, a fingerprint and a two-hour expiration. Submitting \emph{Comment or report} saves the exchange and comment for review with a 90-day expiration. DynamoDB deletes expired records asynchronously. In CloudShell, \file{python3 ask-notes/review.py} writes a private HTML report. The browser can remember the class code locally for 90 days. Chat history stays in page memory and \emph{New question} clears it. \lnk{https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html}{DynamoDB expiration}.
 
 \partpage{evidence}{Cost and evaluation}{Costs, evidence and tradeoffs}
 \hd{What does a month cost?}
-The application enforces a \textbf{\$2 monthly model allowance}. Before calling Bedrock, Lambda reserves a conservative upper bound in DynamoDB. A conditional update prevents two concurrent requests from spending the same remainder. After success, the app releases the unused reservation according to reported token usage. Ordinary replies allow 350 output tokens. An explicitly requested whole multipart solution can use 850.
+The tutor reserves part of its \textbf{\$2 UTC-month model allowance} before calling Bedrock. DynamoDB prevents concurrent requests from claiming the same funds. Reported token counts release unused funds. If usage is uncertain, the whole reservation stays. Ordinary replies allow 350 output tokens and explicit walkthroughs allow 850.
 
 \textbf{Worked estimate.} Assume 50 generated replies per week across the class, each using 2,000 input and 150 output tokens. At the rates configured in the code, a month averages
 \[
@@ -152,18 +187,18 @@ The application enforces a \textbf{\$2 monthly model allowance}. Before calling 
   \left(\frac{2{,}000\cdot\$0.40+150\cdot\$3.00}{1{,}000{,}000}\right)
   \approx \$0.27 \quad\text{for model usage.}
 \]
-Use AWS Billing for actual charges. The separate \textbf{\$5 AWS Budget} tracks account spend before credits and refunds, including API Gateway, Lambda and storage. This stack has no automatic account shutdown at \$5. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets documentation}.
+In \emph{Billing and Cost Management}, open \emph{Bills}, choose the month, and expand the service lines. Bedrock, Lambda, API Gateway, logging and storage appear separately from subscriptions and credits. The stack’s \textbf{\$5 AWS Budget} tracks account costs before credits and refunds. Billing alerts can arrive after spending crosses a threshold. The application cutoff covers this tutor’s modeled inference costs. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets}.
 \hd{What has been tested?}
 From the checkout root, rerun the fixed retrieval benchmark locally.
 {\small\begin{verbatim}
 python3 ask-notes/benchmark/run.py score --split test \
   --output /tmp/ask-retrieval.json
 \end{verbatim}}
-On November 27, 2026, the system routed \textbf{31 of 35} test questions correctly. It returned an accepted passage in the first two results for 25 of 29 answerable questions and requested clarification for all six cases that required it. One miss illustrates the weakness: a question about the extra factor in differentiating \(y^2\) ranked an optimization example first. These previously examined questions now serve as regression tests.
+On November 27, the tutor routed \textbf{31 of 35} fixed questions correctly. The first two results contained an accepted passage for 25 of 29 answerable questions. It clarified all six ambiguous or unsupported cases. These previously examined questions now test for regressions.
 
-\textbf{Assess teaching separately.} In a new dialogue, check the cited exercise, the mathematics, and whether the student received the amount of help they asked for. To assess learning itself, see whether the student can solve a similar problem independently afterward.
+\textbf{Assess teaching separately.} Run the default \file{student_acceptance.py} in \file{ask-notes/benchmark/} for eight student turns. Its free check grades routing. Score actual replies against the exercise, math and requested help using the accompanying rubric. To measure learning, give students a similar problem afterward without help.
 \hd{Explain it in an interview}
-\emph{Why one index?} Exercise numbers repeat across lectures. The page tells us which set of exercises to search. An in-memory index keeps exact lookups cheap and avoids paying for an always-running search service. Its weakness is conceptual paraphrases that share little vocabulary with the notes.
+\emph{Why one index?} The page disambiguates repeated numbers. One small index travels with the function and avoids an always-on search bill. Conceptual paraphrases with little shared vocabulary are harder to match.
 
-\emph{What would you improve next?} Collect fresh paraphrases with instructor-labeled sources, hold out entire topics, and compare a semantic retriever with the current one on the same queries. Track correct sources, appropriate clarifications, latency and cost per question.
+\emph{Why start with prompting?} The same exercise can support a hint or a solution. Grade that choice on sample dialogues. Fine-tuning would require a representative teaching dataset and a fresh comparison.
 \end{document}

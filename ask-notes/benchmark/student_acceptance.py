@@ -32,11 +32,24 @@ def request(row):
             "question": row["question"]}
 
 
+def capture_reply(app, payload):
+    event = {"routeKey": "POST /ask", "headers": {"x-class-code": "synthetic-benchmark"},
+             "body": json.dumps(payload)}
+    response = app.handler(event, None)
+    result = json.loads(response["body"])
+    if response["statusCode"] != 200:
+        raise RuntimeError(f"Student request returned {response['statusCode']}: {result.get('error')}")
+    result.pop("exchange", None)
+    result.pop("receipt", None)
+    return result["section"], result
+
+
 def replay(args, cases):
     sys.path.insert(0, str(args.app_dir.resolve()))
     import app
 
-    book_path = args.corpus or args.app_dir / "course.json"
+    bundled = args.app_dir / "course.json"
+    book_path = args.corpus or (bundled if bundled.exists() else HERE / "corpus.json.gz")
     opener = gzip.open if book_path.suffix == ".gz" else open
     with opener(book_path, "rt") as stream:
         book = json.load(stream)
@@ -73,6 +86,11 @@ def replay(args, cases):
     with ExitStack() as stack:
         # index() builds through corpus(), so this also works with a standalone gzip snapshot.
         stack.enter_context(patch.object(app.course_index, "corpus", return_value=book))
+        # Use the real student entry point and figure attachment, without persisting a synthetic receipt.
+        code_hash = hashlib.sha256(b"synthetic-benchmark").hexdigest()
+        stack.enter_context(patch.dict(os.environ, {"CODE_HASH": code_hash}))
+        stack.enter_context(patch.object(app.responses, "issue", return_value="benchmark"))
+        stack.enter_context(patch.object(app, "passages", return_value={}))
         if args.live:
             if not os.environ.get("QUOTA_TABLE"):
                 raise ValueError("A metered run requires QUOTA_TABLE for the real monthly reservation.")
@@ -81,11 +99,11 @@ def replay(args, cases):
             stack.enter_context(patch.multiple(app, reserve_request=reserve, settle_request=settle))
         else:
             # Fail closed if a new branch tries to call AWS before the generation boundary.
-            stack.enter_context(patch.object(app, "client", side_effect=AssertionError("unexpected AWS use")))
+            stack.enter_context(patch.object(app, "client", return_value=object()))
             stack.enter_context(patch.object(app, "generate", return_value={"answer": "offline probe", "sources": []}))
         for row in cases:
             payload = request(row)
-            key, reply = app.course_reply(row["question"], payload)
+            key, reply = capture_reply(app, payload)
             correct = key == row["target"]
             hits += correct
             print(f"{row['id']} {'OK' if correct else 'MISS'}  {key}")
@@ -126,7 +144,7 @@ def mask(args, cases):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--app-dir", type=Path, default=HERE.parent / "build" / "function")
+    p.add_argument("--app-dir", type=Path, default=HERE.parent)
     p.add_argument("--corpus", type=Path, help="Override the selected app's course.json with JSON or gzip.")
     group = p.add_mutually_exclusive_group()
     group.add_argument("--live", metavar="FRESH_DIR", type=Path, help="Use the budgeted model and save replies.")

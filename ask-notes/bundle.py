@@ -5,7 +5,7 @@ import shutil
 import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from export import BUILD, HERE, ROOT, export
+from export import BUILD, HERE, ROOT, RUNTIME_FILES, export
 
 
 def build_guide():
@@ -15,7 +15,7 @@ def build_guide():
     BUILD.mkdir(parents=True, exist_ok=True)
     subprocess.run([str(tectonic), "-X", "compile", str(HERE / "System-Guide.tex"),
                     "--outdir", str(BUILD)], check=True)
-    pdf = BUILD / "Ask-the-Notes-System-Guide.pdf"
+    pdf = HERE / "Ask-the-Notes-System-Guide.pdf"
     (BUILD / "System-Guide.pdf").replace(pdf)
     return pdf
 
@@ -23,18 +23,23 @@ def build_guide():
 def bundle(site=ROOT / "_site"):
     export(site)
     target = BUILD / "math1334-cloudshell.zip"
-    files = [HERE / name for name in ("template.yaml", "deploy.py", "export.py", "review.py",
-             "evaluate.py", "responses.py", "README.md", "System-Guide.tex", "preview-search.js",
-             "practice.py", "practice.js", "checks.json", "app.py", "course_index.py", "widget.js", "widget.css",
-             "site_assets.py", "pilot-endpoint.txt", "preview.py", "bundle.py", "test_pilot.py", "test_walkthrough.py", "test_benchmark.py")]
+    files = [HERE / name for name in (*RUNTIME_FILES, "template.yaml", "deploy.py", "export.py",
+             "review.py", "evaluate.py", "README.md", "System-Guide.tex", "preview-search.js",
+             "practice.js", "widget.js", "widget.css", "site_assets.py", "pilot-endpoint.txt",
+             "preview.py", "bundle.py")]
+    files.extend(sorted(HERE.glob("test_*.py")))
     benchmark = HERE / "benchmark"
-    files.extend(benchmark / name for name in ("README.md", "run.py", "cases.csv", "corpus.json.gz", "dialogues.json", "report.tex"))
+    files.extend(benchmark / name for name in ("README.md", "run.py", "cases.csv", "corpus.json.gz",
+                 "dialogues.json", "report.tex", "context_trial.py", "teaching_trial.py",
+                 "teaching-cases.json", "teaching-trial.md", "student_acceptance.py",
+                 "student-acceptance.json", "student-acceptance.md"))
     files.extend(sorted((benchmark / "results").glob("*.json")))
     files.extend(sorted((benchmark / "results").glob("*.csv")))
     files.append(build_guide())
-    files.extend(BUILD / "function" / name for name in ("app.py", "responses.py", "practice.py",
-                                                          "checks.json", "passages.json", "course_index.py", "course.json"))
+    files.extend(BUILD / "function" / name for name in (*RUNTIME_FILES, "passages.json", "course.json"))
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
+        # Standalone tools import the same Quarto HTML parser as a course checkout.
+        archive.write(ROOT / "scripts" / "course_search.py", "math1334-cloudshell/course_search.py")
         for file in files:
             archive.write(file, Path("math1334-cloudshell") / file.relative_to(HERE))
     print(target)

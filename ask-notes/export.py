@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 PAGE = "lectures/related-rates.html"
 BUILD = HERE / "build"
 SEARCH_INDEX = "assets/course-search-index.js"
+RUNTIME_FILES = ("app.py", "responses.py", "practice.py", "checks.json", "course_index.py", "further_reading.py")
 
 
 def course_passages(site):
@@ -56,7 +57,7 @@ def export(site):
     (function / "pilot.html").unlink(missing_ok=True)
     (function / "passages.json").write_text(json.dumps(book, ensure_ascii=False, indent=2))
     (function / "course.json").write_text(json.dumps(course_passages(site), ensure_ascii=False, separators=(",", ":")))
-    for name in ("app.py", "responses.py", "practice.py", "checks.json", "course_index.py"):
+    for name in RUNTIME_FILES:
         shutil.copyfile(HERE / name, function / name)
     return book
 

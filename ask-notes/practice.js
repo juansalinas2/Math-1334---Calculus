@@ -386,6 +386,50 @@
       if (nodes.length) window.MathJax?.typesetPromise?.(nodes).catch(() => {});
     }
 
+    function showFigure(figure, question) {
+      if (!figure?.alt || !/^(?:lectures|supplements)\/assets\/(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|svg|webp)$/i.test(figure.src)) return;
+      const url = new URL(figure.src, new URL(script.dataset.root || "../", location.href));
+      const details = element("details");
+      details.className = "rr-figure-help";
+      details.open = /\b(?:diagram|draw|sketch|graph|picture|plot|visual(?:ize|ise|ization|isation)?|figure(?!\s+out))\b/i.test(question)
+        && !/\b(?:no|without)\s+(?:a\s+|the\s+)?(?:diagram|graph|picture|plot|figure|sketch)\b/i.test(question);
+      const summary = element("summary", "Figure from the notes");
+      const image = element("img");
+      image.alt = figure.alt;
+      image.loading = "lazy";
+      image.addEventListener("error", () => details.replaceChildren(summary, element("p", figure.alt)), {once: true});
+      image.src = url.href;
+      const full = element("a", "Open full-size figure");
+      full.href = url.href;
+      full.target = "_blank";
+      full.rel = "noopener";
+      full.setAttribute("aria-label", "Open full-size figure in a new tab");
+      details.append(summary, image, full);
+      answer.append(details);
+    }
+
+    function showFurtherReading(items) {
+      if (!Array.isArray(items)) return;
+      const reading = element("div");
+      reading.className = "rr-further-reading";
+      for (const item of items) {
+        if (!item?.title || typeof item.url !== "string") continue;
+        let url;
+        try { url = new URL(item.url); } catch { continue; }
+        if (url.protocol !== "https:") continue;
+        const link = element("a", item.title);
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("aria-label", item.title + " (opens in a new tab)");
+        reading.append(link);
+      }
+      if (reading.childElementCount) {
+        reading.prepend(element("span", "Further reading"));
+        answer.append(reading);
+      }
+    }
+
     async function askTutor(question, section, code, rememberOnSuccess, view) {
       if (pending) return;
       const request = {};
@@ -401,6 +445,7 @@
         answer.replaceChildren();
         const body = replyText(data.answer, data.sources);
         answer.append(body);
+        showFigure(data.figure, question);
         if (data.detail) {
           const detail = element("details");
           detail.className = "rr-detail";
@@ -413,22 +458,27 @@
           ? data.section.slice(page.length + 1) : data.section;
         activeTopic = topics.has(sourceKey) ? sourceKey : section;
         activeStep = 0; pendingReply = null; hintLevel = 0; activePart = "";
-        for (const source of data.sources || []) {
+        const suggested = data.suggestedReading || data.related?.[0];
+        const readings = [...(data.sources || [])];
+        if (suggested) readings.push(suggested);
+        for (const source of readings) {
+          const label = source === suggested ? "Suggested reading · " + source.title : source.title;
           const [path, anchor] = source.href.split("#");
           const topic = topics.get(relatedRates ? anchor : source.href);
-          if (path === page && topic && topic.node.id) cite(topic, topic.node, source.title);
+          if (path === page && topic && topic.node.id) cite(topic, topic.node, label);
           else if (/^(?:(?:lectures|supplements)\/[\w.-]+|index|lecture-pdfs)\.html$/.test(path)) {
-            const link = element("a", source.title);
+            const link = element("a", label);
             link.className = "rr-source";
             link.href = new URL(source.href, new URL(script.dataset.root || "../", location.href)).href;
             if (path !== page) {
               link.target = "_blank";
               link.rel = "noopener";
-              link.setAttribute("aria-label", source.title + " (opens in a new tab)");
+              link.setAttribute("aria-label", label + " (opens in a new tab)");
             }
             answer.append(link);
           }
         }
+        showFurtherReading(data.furtherReading);
         const prior = history.slice();
         if (prior.length) {
           const earlier = element("details");
@@ -447,7 +497,7 @@
           answer.prepend(earlier);
         }
         const feedback = chat.offerFeedback(answer, data);
-        if (data.sources?.length) {
+        if (data.sources?.length || data.suggestedReading) {
           const turn = remember(question, data.exchange?.answer || data.answer, data.section);
           if (turn) previousView = view;
           if (turn && feedback) feedbackForms.set(turn, feedback);

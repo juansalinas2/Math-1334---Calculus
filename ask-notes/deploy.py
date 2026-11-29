@@ -32,6 +32,23 @@ def post(endpoint, code, payload):
         return json.load(response)
 
 
+def verify_course(endpoint, code):
+    review = "lectures/exam-3-review.html"
+    box = review + "#optimization-folding-a-box"
+    location = post(endpoint, code, {"mode": "course", "page": review, "view": box, "section": box,
+                                    "question": "What page am I on?", "history": []})
+    if location.get("section") != box or not any(s["href"] == box for s in location.get("sources", [])):
+        raise SystemExit("The course widget could not locate problem 8 on Exam 3 review. Check the deployed index.")
+
+    ladder = PAGE + "#ladder"
+    answer = post(endpoint, code, {"mode": "course", "page": PAGE, "view": ladder, "section": ladder,
+                                  "question": "Why does the top of the ladder move down in part (a)?", "history": []})
+    if (answer.get("section") != ladder or "[1]" not in answer.get("answer", "")
+            or not any(s["href"] == ladder for s in answer.get("sources", []))):
+        raise SystemExit("The course-mode answer did not cite the ladder example. Inspect the answer and the index.")
+    return answer
+
+
 def verify_submission(endpoint, code, table, key, payload):
     if post(endpoint, code, payload).get("saved") is not True:
         raise SystemExit("The synthetic feedback submission failed.")
@@ -91,15 +108,12 @@ def main():
                    cwd=HERE, check=True, env={**os.environ, "SAM_CLI_TELEMETRY": "0"})
     stack = aws("cloudformation", "describe-stacks", "--stack-name", STACK)["Stacks"][0]
     out = {item["OutputKey"]: item["OutputValue"] for item in stack["Outputs"]}
-    question = {"question": "Why does the top of the ladder move down in part (a)?", "section": "ladder", "mode": "conversation"}
-    print("Testing one live question…", flush=True)
+    print("Checking the review page location and asking one live course question…", flush=True)
     try:
-        answer = post(out["Endpoint"], code, question)
+        answer = verify_course(out["Endpoint"], code)
     except HTTPError as exc:
         raise SystemExit(f"Live test returned HTTP {exc.code}. Check the guide's troubleshooting section.") from exc
     print(answer["answer"])
-    if not any(s["href"].endswith("#ladder") for s in answer.get("sources", [])):
-        raise SystemExit("The answer did not cite Example 5. Inspect the retrieval results before enabling the website.")
     if args.verify_feedback:
         note = "Synthetic deployment check. No student data."
         payload = {"share": True, "rating": "helped", "note": note,

@@ -175,10 +175,10 @@ $$
 T(x)=\frac{80-x}{100}+\frac{\sqrt{x^2+40^2}}{60},\qquad 0\le x\le80.
 $$
 At a critical point,
-$
+$$
 T'(x)=-\frac1{100}+\frac{x}{60\sqrt{x^2+40^2}}=0
 \quad\Longrightarrow\quad \frac{x}{\sqrt{x^2+40^2}}=\frac35.
-$
+$$
 The $3$–$4$–$5$ triangle gives $x=30$ and a $50$ m swim. The ratio on the left increases with $x$, so $T'$ changes from negative to positive. **Run $50$ m from $A$, then swim $50$ m.** The run takes $30$ seconds and the swim takes $50$, for a **minimum of $80$ seconds**.
 
 </details>

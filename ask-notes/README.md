@@ -4,15 +4,29 @@ On a course notes page, open **Ask**, start typing and use Tab to accept a match
 
 ## Build
 
-The [instructor's practical guide](System-Guide.tex) follows one student question through the system and includes a local retrieval lab, release steps, troubleshooting, and an interview example. The instructor bundle includes the compiled PDF.
+Follow one student question from the notes through AWS in the [illustrated instructor guide (PDF)](Ask-the-Notes-System-Guide.pdf). It includes a local retrieval lab, release steps, troubleshooting and an interview example. To edit the guide, open the [LaTeX source](System-Guide.tex).
 
 From the course checkout, run `quarto render`, then `python3 -m unittest discover -s ask-notes -p 'test_*.py'`. Use `python3 ask-notes/preview.py` for the offline page. Run `python3 ask-notes/bundle.py` to package the Lambda function, public passages and illustrated LaTeX guide.
 
+### Check an extracted instructor ZIP
+
+Open the extracted `math1334-cloudshell` folder in a terminal. With Python 3.11 or newer, run these commands before signing in to AWS.
+
+```sh
+python3 deploy.py --prepared
+python3 benchmark/student_acceptance.py --app-dir build/function
+python3 -m unittest test_benchmark test_teaching_scope test_further_reading test_walkthrough
+```
+
+The first command checks the deployer's default, unmetered entry point. The second routes eight simulated student questions against the index in the deployment package. The third checks the frozen benchmark and teaching behavior locally. The full test suite also reads rendered lecture pages and the course source. Run it from the Quarto checkout using the command above.
+
 ## AWS in Oregon
 
-From the extracted instructor bundle, run `python3 deploy.py --prepared --metered --verify-feedback --class-code-file ~/.math1334-class-code`. From the repository checkout in CloudShell use `--published-notes` in place of `--prepared`. Keep the generated class code private and distribute it through the course LMS. The smoke test asks Bedrock a real question and can verify optional instructor feedback.
+From the extracted instructor bundle, run `python3 deploy.py --prepared --metered --verify-feedback --class-code-file ~/.math1334-class-code`. From the repository checkout in CloudShell, run `python3 ask-notes/deploy.py` with `--published-notes` in place of `--prepared` and the same remaining options. Keep the generated class code private and distribute it through the course LMS. The deployment checks the visible heading for problem 8 on Exam 3 Review without invoking the model. It then asks about the ladder on the related-rates page and checks the generated answer for a citation to that exercise. Both checks send the same page and heading fields as the website. The feedback option verifies instructor read-back.
 
 The public API address is in `pilot-endpoint.txt`. The Pages build attaches the same panel to the book pages. Set COURSE_ASK_BILLING_MODE=off when building a local-only version.
+
+The stack creates a $5 account-wide tracking budget before credits and refunds. The template defines no notification recipient or shutdown action. To see any alerts configured separately, open AWS Billing → Budgets and check the thresholds and recipients. The tutor also enforces a $2 monthly model allowance. Gateway, Lambda, logs and storage can still incur charges.
 
 ## How the tutor works
 
@@ -35,6 +49,8 @@ For a numbered exercise without a published solution on that page, the index loo
 Every generated reply uses the same teaching instructions in `app.py`. The student's words determine how much help to give. A first hint leaves a step for the student. When the hint did not help, Ask demonstrates that step differently. A work check explains the first error or confirms a correct step. A requested walkthrough shows the reasoning through the result. A passage with one marked solution supplies its question and worked solution as separate fields in the same model call.
 
 To check a new release, try a hint, a second request for help, an incorrect attempt, a correct attempt, and a full walkthrough across different topics. Check the mathematics, the citation, and whether the reply gives the student the amount of help they asked for. The teaching approach draws on the [IES practice guide on instruction and study](https://ies.ed.gov/ncee/WWC/PracticeGuide/1).
+
+Only a passage explicitly cited by a generated answer counts as a citation. When Ask supplies an uncited passage for context, its link reads **Suggested reading**. The instructor feedback record keeps the actual cited links.
 
 Run the ordinary unit tests to check the offline benchmark floor. The benchmark folder contains a frozen public corpus, relevance labels, raw retrieval decisions, and scored synthetic answers. Its README gives the exact commands for a before-and-after comparison. The offline tests do not call AWS. The optional answer audit and two-turn conversations use the live class allowance.
 
