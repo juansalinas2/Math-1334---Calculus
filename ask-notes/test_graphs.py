@@ -99,6 +99,27 @@ class CalculusGraphs(unittest.TestCase):
             with self.subTest(expression=expression):
                 self.assertIsNone(graphs.from_expression(expression))
 
+    def test_distinguishes_named_targets_and_course_subparts(self):
+        for question in ("Sketch 9(e).", "Sketch 9 e", "Sketch f(x) in problem 9(e)."):
+            self.assertTrue(graphs.wants_graph(question))
+            self.assertFalse(graphs.has_explicit_target(question))
+            self.assertIsNone(graphs.from_question(question))
+        for question in ("Sketch a circle", "Plot the 3D surface", "Graph the sine curve"):
+            self.assertTrue(graphs.has_explicit_target(question))
+            self.assertIsNone(graphs.from_question(question))
+        self.assertFalse(graphs.wants_graph("Sketch the sign graph of the derivative."))
+        for question in ("What does the graph of x² look like?", "Could you show me what y=sin(x) looks like?"):
+            self.assertIsNotNone(graphs.from_question(question))
+
+    def test_review_rational_curve_and_plot_bounds(self):
+        graph = graphs.from_question(r"Plot f(x) = \frac{2x^2-3x+3}{x-1}.")
+        self.assertEqual(graph["asymptotes"], {"vertical": [1], "slant": [{"slope": 2, "intercept": -1}]})
+        self.assertEqual({(p["x"], p["y"], p["label"]) for p in graph["points"]},
+                         {(0, -3, "Local maximum"), (2, 5, "Local minimum")})
+        graph = graphs.from_question("Plot y = sin(x) on [-π,π].")
+        self.assertEqual(graph["xRange"], [-math.pi, math.pi])
+        self.assertIsNone(graphs.from_question("Plot y = sin(x) on an unspecified interval."))
+
 
 if __name__ == "__main__":
     unittest.main()
