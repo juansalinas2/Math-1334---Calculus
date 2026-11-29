@@ -357,10 +357,16 @@
       body.className = "rr-generated-answer";
       const sourceIds = new Set(sources.map(source => String(source.id)));
       function appendInline(node, value) {
-        for (const part of value.trim().split(/(\\\([\s\S]*?\\\)|\*\*[^*\n]+\*\*)/)) {
-          if (part.startsWith("\\(")) node.append(element("span", part));
-          else if (part.startsWith("**") && part.endsWith("**")) node.append(element("strong", part.slice(2, -2)));
-          else node.append(document.createTextNode(part.replace(/\s*\[(\d+)\]/g, (mark, id) => sourceIds.has(id) ? "" : mark)));
+        const parts = value.trim().split(/(\\\([\s\S]*?\\\)|\*\*[^*\n]+\*\*|(?<![\w*])\*(?=\S)[^*\n]+?(?<=\S)\*(?![\w*]))/);
+        for (const [index, part] of parts.entries()) {
+          if (index % 2 === 0) node.append(document.createTextNode(part.replace(/\s*\[(\d+)\]/g, (mark, id) => sourceIds.has(id) ? "" : mark)));
+          else if (part.startsWith("\\(")) node.append(element("span", part));
+          else {
+            const bold = part.startsWith("**") && part.endsWith("**");
+            const emphasis = element(bold ? "strong" : "em");
+            appendInline(emphasis, bold ? part.slice(2, -2) : part.slice(1, -1));
+            node.append(emphasis);
+          }
         }
       }
       function tableCells(line) {
