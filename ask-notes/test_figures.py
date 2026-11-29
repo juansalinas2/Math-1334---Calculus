@@ -79,7 +79,7 @@ class CourseFigures(unittest.TestCase):
         model = self.enterContext(patch("app.generate", side_effect=lambda q, section, *args, **kwargs: {
             "answer": "Use the labels in the notes. [1]", "sources": app.source_links([section], book)}))
         for question, filename in [("Can you draw problem 3(b)?", "exam-3-shadow.png"),
-                                   ("Can you sketch problem 9(e)?", "exam-3-sketch-grid.png"),
+                                   ("Can you sketch problem 9(e)?", None),
                                    ("Can you sketch problem 9(b)?", None)]:
             with self.subTest(question=question):
                 event = {"routeKey": "POST /ask", "headers": {"X-Class-Code": "offline"},
@@ -91,14 +91,17 @@ class CourseFigures(unittest.TestCase):
                     self.assertEqual(result["figure"]["src"], "lectures/assets/" + filename)
                 else:
                     self.assertNotIn("figure", result)
+                if "9(e)" in question:
+                    self.assertGreaterEqual(len(result["graph"]["segments"]), 2)
         section = page + "#from-a-formula-to-a-graph"
         history = [{"question": "Can you help with 9(e)?", "answer": "Start with the grid.", "section": section}]
         event["body"] = json.dumps(dict(mode="course", page=page, section=section, question="Can you draw that?",
                                         history=history))
         reply = app.handler(event, None)
         self.assertEqual(reply["statusCode"], 200)
-        self.assertEqual(json.loads(reply["body"])["figure"]["src"], "lectures/assets/exam-3-sketch-grid.png")
-        self.assertEqual(model.call_count, 4)
+        self.assertGreaterEqual(len(json.loads(reply["body"])["graph"]["segments"]), 2)
+        event["body"] = json.dumps(dict(mode="course", page=page, section=section,
+                                        question="Explain problem 9(e).", history=[]))
         model.side_effect = lambda *a, **kw: {"answer": "Here is the course figure.", "sources": [],
                                                "suggestedReading": app.source_links([section], book)[0]}
         uncited = json.loads(app.handler(event, None)["body"])

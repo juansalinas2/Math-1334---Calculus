@@ -7,6 +7,8 @@ import re
 
 import responses
 import course_index
+import graph_context
+import graphs
 from further_reading import reading_reply
 from practice import ALIASES, PART, START, checks, reference_matches, walkthrough_request
 from datetime import datetime, timezone
@@ -63,6 +65,10 @@ LIMITED_HELP = re.compile(r"\b(?:just|only) (?:a |one )?hint\b|\bno spoilers?\b|
                           r"(?:the |a |me )?(?:full |final |complete )?(?:answer|solution)\b|"
                           r"\b(?:don.t|do not) solve\b", re.I)
 VISUAL = re.compile(r"\b(?:sign chart|chart|diagram|drawing|graph|picture|plot|sketch|table)\b", re.I)
+REPEAT_GRAPH = re.compile(r"\b(?:graph|plot|sketch|draw|see|show)\s+(?:me\s+)?"
+                          r"(?:(?:a|the) (?:graph|plot|sketch) of )?"
+                          r"(?:that|it|this|(?:the|its) (?:graph|function|curve))"
+                          r"(?:\s+(?:one|function|graph|curve|please|again|for me))*[.?! ]*$", re.I)
 SOLUTION_MARKER = re.compile(r"\b(?:Show solution|Worked solution)\b")
 SYMBOL = r"(?:\\\()?\b[a-z]\b(?:\\\))?"
 DEFINED_SYMBOL = re.compile(
@@ -351,6 +357,63 @@ def page_heading(book, page, key, default):
     return key if key in book and book[key]["href"].split("#")[0] == page else default
 
 
+def figure_excerpt(exercise, figure, part, question, history, key):
+    text = exercise["text"].replace("Figure from the notes: " + figure["alt"], "").strip()
+    if part or len(text) > 700 or course_index.part_labels(text) or student_notation(question, history, key):
+        text = ""
+    return "**From the course notes**\n\n" + (text + "\n\n" if text else "") + figure["alt"] + " [1]"
+
+
+def graph_reply(question, book, page, section, history, reference, part):
+    """Draw the requested function or a figure from the referenced exercise."""
+    def plotted(graph, sources):
+        return {"answer": graph["title"], "graph": graph, "sources": sources}
+
+    needs_formula = {"answer": "I can sketch one function of x at a time. "
+                       "Enter its formula, for example “graph y = x^2 − 4”.", "sources": []}
+    graph = graphs.from_question(question)
+    if graph:
+        return section, plotted(graph, [])
+    if graphs.has_explicit_target(question):
+        return section, needs_formula
+    # A bare "draw that" can refer to the student's own formula or the previous
+    # worksheet subpart. Never carry it across a newly selected exercise.
+    if history and not (reference or part or course_index.ON_SCREEN.search(question)):
+        prior = history[-1]
+        if prior["section"] == section:
+            old_question = prior["question"]
+            old_ref = course_index.problem_reference(old_question)
+            part = course_index.requested_part(old_question, old_ref)
+            if REPEAT_GRAPH.search(question) and not (old_ref or part):
+                graph = graphs.from_question(old_question)
+                named = None
+                if not graph and not graphs.wants_graph(old_question):
+                    # An explicit definition in a student's previous question can
+                    # introduce the target even before they ask for its graph.
+                    named = re.search(r"\b(?:[A-Za-z]\(x\)|y)\s*=\s*.+", old_question)
+                    if named:
+                        graph = graphs.from_expression(named.group().rstrip("?.! "))
+                if graph:
+                    return section, plotted(graph, [])
+                if named or graphs.has_explicit_target(old_question):
+                    return section, needs_formula
+    resolved = graph_context.resolve(book, page, section, question, part=part, index=course_index.index())
+    key = resolved.get("section") or section
+    if "clarification" in resolved:
+        return key, {"answer": resolved["clarification"], "sources": []}
+    if resolved.get("sign_chart"):
+        focus = course_index.requested_part(question, course_index.problem_reference(question)) or part
+        return key, generate(question, key, [key], [turn for turn in history if turn["section"] == key],
+                             book, focus, open_reading={"page": book[page]["title"], "heading": book[key]["title"]})
+    sources = source_links([key], book)
+    if "figure" in resolved:
+        figure = resolved["figure"]
+        return key, {"answer": figure_excerpt(book[key], figure, part, question, history, key),
+                     "figure": figure, "sources": sources}
+    graph = graphs.from_expression(resolved["equation"])
+    return key, plotted(graph, sources) if graph else {**needs_formula, "sources": sources}
+
+
 def course_reply(question, payload):
     book = course_index.corpus()
     page, section = payload.get("page"), payload.get("section")
@@ -392,6 +455,10 @@ def course_reply(question, payload):
         preceding = section
     elif viewing or use_new_view:
         preceding = visible
+    if graphs.wants_graph(question) and not (requests_hint(question) or LIMITED_HELP.search(question)):
+        graph_section = page_heading(book, page, preceding, visible)
+        return graph_reply(question, book, page, graph_section,
+                           [] if use_new_view else history, ref, part)
     # Keep instructor-checked explanations for known misconceptions within their reading.
     if not ref and not part:
         local = preceding.removeprefix(PAGE + "#") if preceding.startswith(PAGE + "#") else ""
@@ -424,6 +491,15 @@ def course_reply(question, payload):
     starter = simple_help or bool(ref and course_index.wants_exercise_start(question))
     focus = part or ("a" if starter and "a" in course_index.part_labels(book[primary]["text"]) else "")
     result = generate(question, primary, keys, history, book, focus, open_reading=location, starter=starter)
+    # In a worked solution the assignment itself may ask for a sketch.
+    if part and WORKED_REQUEST.search(question) and not (requests_hint(question) or LIMITED_HELP.search(question)):
+        task = course_index.part_text(SOLUTION_MARKER.split(exercise["text"], maxsplit=1)[0], part)
+        if graphs.wants_graph(task):
+            _, drawing = graph_reply("Sketch this exercise.", book, page, primary, [], None, part)
+            if drawing.get("graph"):
+                if result["answer"] in (NO_EVIDENCE, ASK_FOR_EXAMPLE):
+                    return primary, drawing
+                result["graph"] = drawing["graph"]
     if result["answer"] in (NO_EVIDENCE, ASK_FOR_EXAMPLE) and VISUAL.search(question):
         # A model failure can still leave an exact, instructor-authored visual explanation.
         figure = course_index.figure_for(exercise, part)
@@ -434,14 +510,8 @@ def course_reply(question, payload):
                 return primary, {"answer": "Start by labeling the quantities the question names on your own sketch. "
                                            "Which label corresponds to the quantity you need?",
                                  "sources": [], "related": source}
-            text = exercise["text"].replace("Figure from the notes: " + figure["alt"], "").strip()
-            # Include only a compact, single example. Keep other parts and competing notation out.
-            if part or course_index.part_labels(text) or student_notation(question, history, primary):
-                text = ""
-            if len(text) > 700:
-                text = ""
-            excerpt = (text + "\n\n" if text else "") + figure["alt"]
-            return primary, {"answer": "**From the course notes**\n\n" + excerpt + " [1]", "sources": source}
+            return primary, {"answer": figure_excerpt(exercise, figure, part, question, history, primary),
+                             "sources": source}
     if (ref or starter) and result["answer"] in (NO_EVIDENCE, ASK_FOR_EXAMPLE):
         # The verified location survives even when the model cannot finish an answer.
         source = source_links([primary], book)
@@ -501,7 +571,8 @@ def handler(event, _context):
             section = section or "the-three-steps"
             prior = [turn for turn in history if turn["section"] == section]
             result = generate(question, section, [section], prior)
-        if payload.get("mode") == "course" and not course_index.LOCATION.fullmatch(question):
+        if (payload.get("mode") == "course" and not result.get("graph") and not graphs.wants_graph(question)
+                and not course_index.LOCATION.fullmatch(question)):
             row = course_index.corpus().get(section, {})
             # A verified course figure can accompany its passage even when the model omits a citation.
             # It remains labeled as the instructor's figure, and the reply's citations stay unchanged.

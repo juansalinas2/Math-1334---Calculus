@@ -30,7 +30,7 @@ class PageContext(unittest.TestCase):
         self.model.return_value = {"answer": "The ladder length stays fixed. [1]",
                                    "sources": app.source_links([ladder], self.book)}
         self.assertEqual(deploy.verify_course("offline", "synthetic")["section"], ladder)
-        self.assertEqual(probed.call_count, 2)
+        self.assertEqual(probed.call_count, 3)
         self.model.assert_called_once()
         self.model.return_value = {"answer": "The ladder length stays fixed.", "sources": [],
                                    "suggestedReading": self.model.return_value["sources"][0]}
@@ -94,4 +94,25 @@ class PageContext(unittest.TestCase):
         self.assertEqual(key, page)
         self.assertFalse(result["sources"])
         self.assertIn("Exam 3 review", result["answer"])
+        self.model.assert_not_called()
+
+    def test_graph_uses_the_student_formula_before_the_reading(self):
+        page = app.PAGE
+        boat = page + "#boat"
+        payload = {"page": page, "section": boat, "view": boat, "history": []}
+        question = "Can you show me a graph of y = (x - 2)^2 - 1?"
+        section, answer = app.course_reply(question, payload)
+        self.assertEqual(section, boat)
+        self.assertEqual(answer["sources"], [])
+        for x, y in answer["graph"]["segments"][0]:
+            self.assertAlmostEqual(y, (x - 2)**2 - 1, places=3)
+
+        for prior in [question, "I am working with f(x) = (x - 2)^2 - 1."]:
+            history = [{"section": boat, "question": prior, "answer": "Here is the function."}]
+            _, repeat = app.course_reply("Can you sketch that?", dict(payload, history=history))
+            self.assertEqual(repeat["graph"]["segments"], answer["graph"]["segments"])
+        _, unsupported = app.course_reply("Sketch the surface z=x*y.", dict(payload, history=history))
+        self.assertNotIn("graph", unsupported)
+        self.assertNotIn("figure", unsupported)
+        self.assertFalse(unsupported["sources"])
         self.model.assert_not_called()

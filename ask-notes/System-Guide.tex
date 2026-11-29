@@ -43,6 +43,7 @@ This is retrieval-augmented generation (RAG). Your course supplies the exercise,
 Trace a student request&\jump{path}{What each AWS service does}\hfill\pageref*{pg:path}\\
 Try page-aware retrieval&\jump{lab}{A free experiment in Python}\hfill\pageref*{pg:lab}\\
 Teach with a diagram&\jump{teach}{A box made from a square sheet}\hfill\pageref*{pg:teach}\\
+Check a computed sketch&\jump{sketch}{A straight line with a hole}\hfill\pageref*{pg:sketch}\\
 Update the notes or tutor&\jump{release}{Build, publish and verify}\hfill\pageref*{pg:release}\\
 Debug a student report&\jump{repair}{Find the first wrong step}\hfill\pageref*{pg:repair}\\
 Explain cost and quality&\jump{evidence}{A budget and an evaluation}\hfill\pageref*{pg:evidence}\\}
@@ -55,8 +56,8 @@ Explain cost and quality&\jump{evidence}{A budget and an evaluation}\hfill\pager
 \node[box] (a) at (-4.85,0) {Student browser\\on GitHub Pages};
 \node[box] (b) at (-.85,0) {API Gateway\\receives the request};
 \node[box] (c) at (4,0) {Lambda\\checks code and page};
-\node[box] (d) at (4,-1.30) {Search bundled notes\\for the exercise};
-\node[box] (e) at (-3.55,-2.78) {Answer locally\\location, clarification\\or reviewed explanation};
+\node[box] (d) at (4,-1.30) {Resolve the course exercise\\or the requested formula};
+\node[box] (e) at (-3.55,-2.78) {Answer without Bedrock\\sketch, location, clarification\\or reviewed explanation};
 \node[box] (f) at (2.55,-2.78) {Need a generated reply\\reserve allowance in DynamoDB};
 \node[box] (g) at (2.55,-4.15) {Bedrock\\reads selected passages};
 \draw[line] (a)--(b); \draw[line] (b)--(c); \draw[line] (c)--(d);
@@ -136,10 +137,42 @@ On Exam 3 review a student cuts a square from each corner of a \(12\) cm square 
 If the first hint fails, try \(x=1\) cm. The middle segment then measures \(12-1-1=10\) cm. If they ask for the volume, identify the folded height and give \(V(x)=x(12-2x)^2\), with \(0<x<6\) for a box of positive volume. If they ask for a full solution, follow the calculation through its result. These examples illustrate how to grade a reply.
 
 \hd{Which figures can students open?}
-The folding template above illustrates the teaching move in this guide. In the panel, Ask can show a figure already attached to the exercise or requested part. Try \emph{Show the diagram for problem 3(a)} on Exam 3 review. The shadow drawing labels the 6 m pole, the 2 m person and the two distances. A missing or ambiguous figure calls for a labeled sketch in words. No extra model call is needed. \lnk{\book/lectures/exam-3-review.html\#related-rates-a-moving-shadow}{Open the shadow problem}.
+The folding template above illustrates the teaching move in this guide. In the panel, Ask can show a figure already attached to the exercise or requested part. Try \emph{Show the diagram for problem 3(a)} on Exam 3 review. The shadow drawing labels the 6 m pole, the 2 m person and the two distances. A function with an explicit formula can also have a computed sketch, as on \pg{sketch}. \lnk{\book/lectures/exam-3-review.html\#related-rates-a-moving-shadow}{Open the shadow problem}.
 
 \hd{Which sources can it cite?}
 Your notes set the givens, notation and citation. Try \emph{Where can I read more about optimization?} Ask points to Spivak’s fourth edition, chapter 11, and the relevant page of Stewart’s ninth-edition concept checks. Stewart’s edition selector covers topics without a mapped page. These are reading suggestions. The tutor draws its cited passages from the course notes. Adding book excerpts would require suitable rights and edition-specific references. \lnk{https://www.stewartcalculus.com/}{Stewart}\quad\lnk{https://mathpop.com/pages/calculus-spivak-4th-edition-table-of-contents}{Spivak contents}.
+
+\partpage{sketch}{Graph lab}{Why is there a hole in the graph?}
+Type \verb|Graph y = (x^2-1)/(x-1) on [-3,3]| in Ask. The numerator factors, so the points lie on \(y=x+1\) wherever \(x\ne1\). At \(x=1\) the original denominator is zero. The open circle records exactly that exception.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.75cm,>=stealth,font=\small]
+\draw[step=1,gray!27,very thin] (-3,-2) grid (3,4);
+\draw[->] (-3.45,0)--(3.55,0) node[right] {\(x\)};
+\draw[->] (0,-2.55)--(0,4.65) node[above] {\(y\)};
+\foreach \x in {-3,-2,-1,1,2,3} {\draw (\x,.08)--(\x,-.08) node[below,fill=white,inner sep=1.5pt,font=\footnotesize]{\(\x\)};}
+\foreach \y in {-2,-1,1,2,3,4} {\draw (.07,\y)--(-.07,\y) node[left,fill=white,inner sep=1.5pt,font=\footnotesize]{\(\y\)};}
+\draw[thick] (-3,-2)--(3,4);
+\fill (-3,-2) circle (1.6pt); \fill (3,4) circle (1.6pt);
+\draw[thick,fill=white] (1,2) circle (2.8pt);
+\draw[thin,->] (2.25,1.55)--(1.11,1.98);
+\node[anchor=west,align=left,font=\small,fill=white,inner sep=1pt] at (2.28,1.54) {\((1,2)\) excluded};
+\end{tikzpicture}
+\end{center}
+
+\hd{What Ask draws}
+Python computes coordinates for a supported formula. The browser draws the curve pieces, axes and any endpoint or asymptote markers. A graph-only request uses no Bedrock tokens. For a course problem, Ask can use the formula or an existing figure in the selected part.
+
+\hd{Try a different kind of break}
+Ask for \verb|Plot y = 1/(x-1)|. The graph should have two branches with a vertical asymptote at \(x=1\). Now try \verb|Graph x^2+y^2=1|. Ask needs one formula for \(y\) as a function of \(x\). One branch such as \(y=\sqrt{1-x^2}\) describes only the upper semicircle.
+
+\hd{Test the graph calculations for free}
+From the checkout root, run the Python checks for plotted values. With Node.js installed, the second command checks how the browser draws them.
+{\small\begin{verbatim}
+python3 -m unittest discover -s ask-notes -p 'test_graphs.py'
+node --test ask-notes/test_graph_renderer.cjs
+\end{verbatim}}
+When a sketch looks wrong, start with the formula, domain and excluded points in the test. If those are right and a line crosses a break on screen, inspect how the browser draws the separate curve pieces.
 
 \partpage{release}{Maintenance}{Release a change}
 \textbf{Choose the file that owns the behavior.} Paths below are relative to the checkout root. One lecture correction can affect both the website and the backend's copy.
@@ -157,7 +190,7 @@ git rev-parse --short HEAD
 python3 ask-notes/deploy.py --published-notes --metered \
   --verify-feedback --class-code-file ~/.math1334-class-code
 \end{verbatim}}
-On first setup the script can create a private code file. For updates, confirm the path contains the original code before deploying so students keep access. The script reads the live notes, deploys Lambda, checks the Exam 3 problem 8 heading, then asks about the ladder and checks its citation. The ladder question uses the model allowance. On a new stack, copy its printed endpoint into \file{ask-notes/pilot-endpoint.txt} and publish Pages. The feedback check submits, reads and removes synthetic examples.
+On first setup the script can create a private code file. For updates, confirm the path contains the original code before deploying so students keep access. After deployment, the script checks the heading of Exam 3 problem 8 and the two branches of problem 9(e) on either side of \(x=1\). Both run without Bedrock. It then asks about the ladder and verifies the generated reply’s citation. On a new stack, copy its printed endpoint into \file{ask-notes/pilot-endpoint.txt} and publish Pages. The feedback check submits, reads and removes synthetic examples.
 \step{3}{Check the change through the student panel}
 Open the revised page, start a new question, and name the edited exercise. Follow the citation to the heading and compare the answer with the edited statement. For a teaching change, try a hint and then request the calculation. Check that the second reply reaches the result.
 

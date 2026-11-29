@@ -22,7 +22,7 @@ The first command checks the deployer's default, unmetered entry point. The seco
 
 ## AWS in Oregon
 
-From the extracted instructor bundle, run `python3 deploy.py --prepared --metered --verify-feedback --class-code-file ~/.math1334-class-code`. From the repository checkout in CloudShell, run `python3 ask-notes/deploy.py` with `--published-notes` in place of `--prepared` and the same remaining options. Keep the generated class code private and distribute it through the course LMS. The deployment checks the visible heading for problem 8 on Exam 3 Review without invoking the model. It then asks about the ladder on the related-rates page and checks the generated answer for a citation to that exercise. Both checks send the same page and heading fields as the website. The feedback option verifies instructor read-back.
+From the extracted instructor bundle, run `python3 deploy.py --prepared --metered --verify-feedback --class-code-file ~/.math1334-class-code`. From the repository checkout in CloudShell, run `python3 ask-notes/deploy.py` with `--published-notes` in place of `--prepared` and the same remaining options. Keep the generated class code private and distribute it through the course LMS. The deployment checks the visible heading for Exam 3 problem 8 and verifies that the sketch for problem 9(e) has separate branches on either side of $x=1$. Both run without Bedrock. It then asks about the related-rates ladder and checks the generated answer for a citation to that exercise. All three send the same page and heading fields as the website. The feedback option verifies instructor read-back.
 
 The public API address is in `pilot-endpoint.txt`. The Pages build attaches the same panel to the book pages. Set COURSE_ASK_BILLING_MODE=off when building a local-only version.
 
@@ -45,6 +45,12 @@ After a successful request, the browser can keep the shared class code and an ex
 Calculations lead with the argument and a short LaTeX computation. Students can follow “Show the computation for 12(a)” with “What about (b)? Give me just one hint.” Ask selects part (b) of the same problem and uses it to suggest a single move. When a solution compresses a nonobvious step, the model can include a question about that step and its explanation in the same answer. Opening it uses no additional inference.
 
 For a numbered exercise without a published solution on that page, the index looks for the requested part's formula or a shared equation in the problem statement. A worked lecture can give that equation in its heading. A one-sided example can supply the method for a two-sided limit. The tutor receives the original problem and both directions as printed. This lookup uses the existing index and model call.
+
+### Sketch a function
+
+Try `Graph y = (x^2-1)/(x-1) on [-3,3]` in Ask. Look for the line $y=x+1$ and an open circle at $(1,2)$. For `Plot y = 1/(x-1)`, expect two separate branches. The server computes coordinates for supported explicit formulas. The browser draws them, and a graph-only request uses no Bedrock tokens. Implicit curves such as `x^2+y^2=1` are outside the formula plotter’s scope.
+
+Run `python3 -m unittest discover -s ask-notes -p 'test_graphs.py'` from the checkout root to check the graph data without AWS. With Node.js installed, run `node --test ask-notes/test_graph_renderer.cjs` to check the browser drawing. The [illustrated guide](Ask-the-Notes-System-Guide.pdf) shows how to read the hole and distinguish it from an asymptote.
 
 ## Evaluate the course-wide tutor
 

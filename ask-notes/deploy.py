@@ -40,6 +40,16 @@ def verify_course(endpoint, code):
     if location.get("section") != box or not any(s["href"] == box for s in location.get("sources", [])):
         raise SystemExit("The course widget could not locate problem 8 on Exam 3 review. Check the deployed index.")
 
+    key = review + "#from-a-formula-to-a-graph"
+    sketch = post(endpoint, code, {"mode": "course", "page": review, "section": box, "view": box,
+                                   "question": "Sketch problem 9(e).", "history": []})
+    branches = sketch.get("graph", {}).get("segments", [])
+    if (sketch.get("section") != key or not any(s["href"] == key for s in sketch.get("sources", []))
+            or not any(all(x < 1 for x, _ in line) for line in branches if len(line) > 1)
+            or not any(all(x > 1 for x, _ in line) for line in branches if len(line) > 1)
+            or any(min(x for x, _ in line) <= 1 <= max(x for x, _ in line) for line in branches if line)):
+        raise SystemExit("Exam 3 problem 9(e) did not return its two branches on either side of x=1.")
+
     ladder = PAGE + "#ladder"
     answer = post(endpoint, code, {"mode": "course", "page": PAGE, "view": ladder, "section": ladder,
                                   "question": "Why does the top of the ladder move down in part (a)? "

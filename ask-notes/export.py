@@ -14,7 +14,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 PAGE = "lectures/related-rates.html"
 BUILD = HERE / "build"
 SEARCH_INDEX = "assets/course-search-index.js"
-RUNTIME_FILES = ("app.py", "responses.py", "practice.py", "checks.json", "course_index.py", "further_reading.py")
+RUNTIME_FILES = ("app.py", "responses.py", "practice.py", "checks.json", "course_index.py",
+                 "further_reading.py", "graphs.py", "graph_context.py")
 
 
 def course_passages(site):

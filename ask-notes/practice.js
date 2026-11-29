@@ -326,6 +326,7 @@
     const history = [];
     let previousView = "";
     const feedbackForms = new WeakMap();
+    const replyGraphs = new WeakMap();
     let pending = null;
 
     function newQuestion() {
@@ -447,6 +448,114 @@
       if (nodes.length) window.MathJax?.typesetPromise?.(nodes).catch(() => {});
     }
 
+    function graphFigure(graph) {
+      const pair = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite);
+      const range = value => pair(value) && value[0] < value[1] && Number.isFinite(value[1] - value[0]);
+      const shortText = (value, max) => typeof value === "string" && value.trim().length > 0 && value.length <= max;
+      if (!graph || !shortText(graph.title, 160) || !shortText(graph.description, 1200)
+          || !range(graph.xRange) || !range(graph.yRange) || !Array.isArray(graph.segments)
+          || graph.segments.length > 96) return;
+      const marks = graph.points === undefined ? [] : graph.points;
+      const asymptotes = graph.asymptotes === undefined ? {} : graph.asymptotes;
+      if (!Array.isArray(marks) || marks.length > 32 || marks.some(p => !p || !pair([p.x, p.y])
+          || (p.open !== undefined && typeof p.open !== "boolean")
+          || (p.label !== undefined && (typeof p.label !== "string" || p.label.length > 100)))) return;
+      if (!asymptotes || typeof asymptotes !== "object" || Array.isArray(asymptotes)) return;
+      const vertical = asymptotes.vertical === undefined ? [] : asymptotes.vertical;
+      const horizontal = asymptotes.horizontal === undefined ? [] : asymptotes.horizontal;
+      const slant = asymptotes.slant === undefined ? [] : asymptotes.slant;
+      if (![vertical, horizontal].every(a => Array.isArray(a) && a.length <= 12 && a.every(Number.isFinite))) return;
+      if (!Array.isArray(slant) || slant.length > 12 || !slant.every(a => a && pair([a.slope, a.intercept]))) return;
+      let count = 0;
+      for (const segment of graph.segments) {
+        if (!Array.isArray(segment) || segment.length < 2) return;
+        count += segment.length;
+        if (count > 6000 || !segment.every(pair)) return;
+      }
+      if (!count && !marks.length) return;
+
+      // The nested SVG clips each continuous segment at the plot frame. Separate
+      // polylines never connect the two sides of a hole, jump or vertical asymptote.
+      const svg = (name, attrs = {}, text) => {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+        for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const [xmin, xmax] = graph.xRange, [ymin, ymax] = graph.yRange;
+      const left = 52, top = 12, width = 262, height = 162;
+      const x = value => (value - xmin) / (xmax - xmin) * width;
+      const y = value => (ymax - value) / (ymax - ymin) * height;
+      const number = value => String(Number(value.toPrecision(5)));
+      const inside = (value, lo, hi) => value >= lo && value <= hi;
+      const figure = element("figure");
+      figure.className = "rr-graph";
+      const chart = svg("svg", {viewBox:"0 0 344 212", role:"img", "aria-label":graph.description});
+      const viewport = svg("svg", {x:left, y:top, width, height, overflow:"hidden"});
+      const frame = svg("rect", {x:left, y:top, width, height, class:"rr-graph-frame"});
+      chart.append(frame, viewport);
+      const line = (x1, y1, x2, y2, cls) => svg("line", {x1, y1, x2, y2, class:cls});
+      function ticks(min, max) {
+        const mid = min + (max - min) / 2;
+        return [...new Set([min, mid, max])];
+      }
+      for (const value of ticks(xmin, xmax)) {
+        const cx = x(value);
+        viewport.append(line(cx, 0, cx, height, "rr-graph-grid"));
+        chart.append(svg("text", {x:left + cx, y:top + height + 16, "text-anchor":"middle"}, number(value)));
+      }
+      for (const value of ticks(ymin, ymax)) {
+        const cy = y(value);
+        viewport.append(line(0, cy, width, cy, "rr-graph-grid"));
+        chart.append(svg("text", {x:left - 6, y:top + cy + 4, "text-anchor":"end"}, number(value)));
+      }
+      chart.append(svg("text", {x:left + width / 2, y:207, "text-anchor":"middle"}, "x"),
+        svg("text", {x:8, y:top + height / 2, "text-anchor":"middle"}, "y"));
+      if (inside(0, xmin, xmax) && !vertical.includes(0)) viewport.append(line(x(0), 0, x(0), height, "rr-graph-axis"));
+      if (inside(0, ymin, ymax) && !horizontal.includes(0)) viewport.append(line(0, y(0), width, y(0), "rr-graph-axis"));
+      for (const a of vertical.filter(v => inside(v, xmin, xmax))) viewport.append(line(x(a), 0, x(a), height, "rr-graph-asymptote"));
+      for (const a of horizontal.filter(v => inside(v, ymin, ymax))) viewport.append(line(0, y(a), width, y(a), "rr-graph-asymptote"));
+      for (const a of slant) {
+        const y1 = y(a.slope * xmin + a.intercept), y2 = y(a.slope * xmax + a.intercept);
+        if (!pair([y1, y2])) return;
+        viewport.append(line(0, y1, width, y2, "rr-graph-asymptote"));
+      }
+      for (const segment of graph.segments) {
+        const coords = [];
+        for (const [a, b] of segment) {
+          const cx = x(a), cy = y(b);
+          if (!Number.isFinite(cx) || !Number.isFinite(cy)) return;
+          coords.push(cx.toFixed(2) + "," + cy.toFixed(2));
+        }
+        viewport.append(svg("polyline", {points:coords.join(" "), class:"rr-graph-curve"}));
+      }
+      for (const p of marks) {
+        if (!inside(p.x, xmin, xmax) || !inside(p.y, ymin, ymax)) continue;
+        const marker = svg("circle", {cx:left + x(p.x), cy:top + y(p.y), r:3.7,
+          class:p.open ? "rr-graph-open" : "rr-graph-closed"});
+        marker.append(svg("title", {}, (p.label || (p.open ? "Open point" : "Included point")) + " (" + number(p.x) + ", " + number(p.y) + ")"));
+        chart.append(marker);
+      }
+      figure.append(element("figcaption", graph.title), chart);
+      const key = [];
+      if (vertical.length || horizontal.length || slant.length) key.push("Asymptotes are dashed.");
+      if (marks.some(p => p.open)) key.push("Open circles mark excluded points.");
+      if (key.length) figure.append(element("small", key.join(" ")));
+      const details = element("details");
+      details.append(element("summary", "Graph description"), element("p", graph.description));
+      const features = [
+        "Window: x from " + number(xmin) + " to " + number(xmax) + ", y from " + number(ymin) + " to " + number(ymax) + ".",
+        ...vertical.map(v => "Vertical asymptote at x = " + number(v) + "."),
+        ...horizontal.map(v => "Horizontal asymptote at y = " + number(v) + "."),
+        ...slant.map(a => "Slant asymptote y = " + number(a.slope) + "x" +
+          (a.intercept ? (a.intercept < 0 ? " − " : " + ") + number(Math.abs(a.intercept)) : "") + "."),
+        ...marks.map(p => (p.label ? p.label + ": " : "") + (p.open ? "Open" : "Included") + " point at (" + number(p.x) + ", " + number(p.y) + ").")
+      ];
+      details.append(element("p", features.join(" ")));
+      figure.append(details);
+      return figure;
+    }
+
     function showFigure(figure, question) {
       if (!figure?.alt || !/^(?:lectures|supplements)\/assets\/(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|svg|webp)$/i.test(figure.src)) return;
       const url = new URL(figure.src, new URL(script.dataset.root || "../", location.href));
@@ -505,8 +614,11 @@
         if (rememberOnSuccess !== undefined) chat.access.accept(code, rememberOnSuccess);
         answer.replaceChildren();
         const body = replyText(data.answer, data.sources);
-        answer.append(body);
-        showFigure(data.figure, question);
+        const graph = graphFigure(data.graph);
+        const graphOnly = graph && data.answer.trim() === data.graph.title.trim();
+        if (!graphOnly) answer.append(body);
+        if (graph) answer.append(graph);
+        else showFigure(data.figure, question);
         if (data.detail) {
           const detail = element("details");
           detail.className = "rr-detail";
@@ -547,7 +659,10 @@
           earlier.append(element("summary", "Earlier replies"));
           const replies = prior.map(turn => {
             const reply = replyText(turn.answer);
-            earlier.append(element("strong", turn.question), reply);
+            earlier.append(element("strong", turn.question));
+            const saved = replyGraphs.get(turn);
+            if (!saved?.graphOnly) earlier.append(reply);
+            if (saved) earlier.append(saved.graph);
             const feedback = feedbackForms.get(turn);
             if (feedback) earlier.append(feedback);
             return reply;
@@ -558,10 +673,11 @@
           answer.prepend(earlier);
         }
         const feedback = chat.offerFeedback(answer, data);
-        if (data.sources?.length || data.suggestedReading) {
+        if (data.sources?.length || data.suggestedReading || graph) {
           const turn = remember(question, data.exchange?.answer || data.answer, data.section);
           if (turn) previousView = view;
           if (turn && feedback) feedbackForms.set(turn, feedback);
+          if (turn && graph) replyGraphs.set(turn, {graph, graphOnly});
         }
         typesetReply(body);
       } catch (error) {

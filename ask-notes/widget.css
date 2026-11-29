@@ -160,6 +160,21 @@
   margin: .35rem auto; background: white; border-radius: 3px;
 }
 .rr-figure-help > a, .rr-further-reading a { color: var(--reading-link,LinkText); font-size: .83rem; }
+.rr-graph { margin: .6rem 0; }
+.rr-graph figcaption { font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
+.rr-graph > svg { display: block; width: 100%; max-width: 28rem; height: auto; margin: .25rem auto; }
+.rr-graph svg text { fill: var(--ask-ink); font-family: system-ui,sans-serif; font-size: 14px; }
+.rr-graph-frame { fill: var(--ask-paper); stroke: var(--ask-line); }
+.rr-graph-grid { stroke: var(--ask-line); stroke-width: .7; }
+.rr-graph-axis { stroke: var(--ask-muted); stroke-width: 1.2; }
+.rr-graph-asymptote { stroke: var(--ask-ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.rr-graph-curve, .rr-graph-open, .rr-graph-closed { stroke: var(--reading-link,LinkText); stroke-width: 2.3; }
+.rr-graph-curve { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.rr-graph-open { fill: var(--ask-paper); }
+.rr-graph-closed { fill: var(--reading-link,LinkText); }
+.rr-graph details { margin-top: .25rem; font: .8rem/1.4 system-ui,sans-serif; }
+.rr-graph summary { cursor: pointer; width: fit-content; color: var(--ask-muted); }
+.rr-graph small { color: var(--ask-muted); }
 .rr-further-reading { display: grid; gap: .15rem; margin: .55rem 0; }
 .rr-further-reading span { font: .78rem/1.4 system-ui,sans-serif; color: var(--ask-muted); }
 .rr-history > strong { display: block; margin: .6rem 0 .2rem; }

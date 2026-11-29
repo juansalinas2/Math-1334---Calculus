@@ -26,7 +26,7 @@ def bundle(site=ROOT / "_site"):
     files = [HERE / name for name in (*RUNTIME_FILES, "template.yaml", "deploy.py", "export.py",
              "review.py", "evaluate.py", "README.md", "System-Guide.tex", "preview-search.js",
              "practice.js", "widget.js", "widget.css", "site_assets.py", "pilot-endpoint.txt",
-             "preview.py", "bundle.py")]
+             "preview.py", "bundle.py", "test_graph_renderer.cjs")]
     files.extend(sorted(HERE.glob("test_*.py")))
     benchmark = HERE / "benchmark"
     files.extend(benchmark / name for name in ("README.md", "run.py", "cases.csv", "corpus.json.gz",
