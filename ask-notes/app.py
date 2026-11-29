@@ -71,6 +71,9 @@ DEFINED_SYMBOL = re.compile(
     r"[^.!?]{0,60}\b(?:for|as|be|represent|denote|measure|along|equal to)\b|"
     r"\bi (?:label(?:ed|led)?|mark(?:ed)?|call(?:ed)?|denote(?:d)?)\b[^.!?]{0,60}(?<!\w)(?![ai]\b)" + SYMBOL, re.I)
 HINT_REQUEST = re.compile(r"\b(?:hint|how (?:do|should) I start)\b", re.I)
+JUSTIFICATION_CHECK = re.compile(
+    r"\b(?:reason(?:ing)?|justif\w*|proof|argument)\b.{0,35}\b(?:enough|sufficient|valid|sound)\b|"
+    r"\b(?:enough|sufficient|valid|sound)\b.{0,22}\b(?:reason|justification|proof|argument)\b", re.I)
 DECLINES_HINT = re.compile(r"\b(?:no|without|not (?:just )?a|don.t (?:want|need)(?: a)?) hints?\b", re.I)
 
 
@@ -275,6 +278,8 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
     limited = LIMITED_HELP.search(question)
     walkthrough = WORKED_REQUEST.search(question) and not limited
     wants_worked = bool(walkthrough and not one_step)
+    checks_justification = bool(not limited and JUSTIFICATION_CHECK.search(question)
+                                and course_index.CHECK_WORK.search(question))
     if wants_worked:
         prompt["task"] = ("Give the complete worked answer to the requested part or parts. Use a short chain "
                           "of equations, justify the essential step and finish with the result. Omit a follow-up question.")
@@ -287,15 +292,13 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
         prompt["task"] = ("Check the student's claim or proposed method on its own terms. Give the decisive "
                           "calculation and verdict. If a step fails, give the corrected value or reasoning "
                           "at that step. Stop when their question is answered.")
-        if re.search(r"\b(?:reason(?:ing)?|justif\w*|proof|argument)\b.{0,35}\b(?:enough|sufficient|valid|sound)\b|"
-                     r"\b(?:enough|sufficient|valid|sound)\b.{0,22}\b(?:reason|justification|proof|argument)\b",
-                     question, re.I):
-            prompt["task"] = ("Grade the student's stated reason ALONE before solving. Could the same stated "
-                              "reason hold while the conclusion fails? If so, say the reason is insufficient, "
-                              "even if the conclusion is true in this exercise. Give a simple counterexample "
-                              "or identify the missing premise. Then show briefly how to establish the conclusion "
-                              "for this function. Never credit the student for an assumption or computation "
-                              "that you had to supply. Keep the verdict on the reason distinct from the result.")
+        if checks_justification:
+            prompt["task"] = ("Answer in two or three sentences. Does the student's stated reason ALONE imply "
+                              "the conclusion? If yes, affirm it and name the decisive step. If no, identify "
+                              "the missing premise or give a counterexample. A correct conclusion does not "
+                              "make an insufficient reason sufficient. For a specific function in the student's "
+                              "question, give the short repair when needed. For a general claim, stop after "
+                              "the verdict and its justification.")
     elif starter or requests_hint(question):
         instructions = HINT_INSTRUCTIONS
         if starter:
@@ -306,7 +309,7 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
         prompt["teaching_note"] = teaching_note
     text = json.dumps(prompt, ensure_ascii=False)
     # Reserve the exact output allowance used for this invocation.
-    output_limit = MAX_WORKED_OUTPUT if wants_worked else MAX_OUTPUT
+    output_limit = MAX_WORKED_OUTPUT if wants_worked or checks_justification else MAX_OUTPUT
     reserved = cost_bound(1024 + len(instructions.encode()) + len(text.encode()), output_limit)
     month = reserve_request(reserved)
     if not month:
