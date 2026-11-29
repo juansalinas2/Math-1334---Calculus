@@ -8,11 +8,13 @@ import os
 from pathlib import Path
 import secrets
 import sys
+import time
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 SUITES = {"student-acceptance": "eea9ac9a74d23287edef8f5c8504e595478e57b7b91992b5452e49ec609d3984",
-          "transfer-nov29": "e73842dd35dac6a48431bdbc8d0c69d7c2f3f0e0fbb482f706464920cd39bade"}
+          "transfer-nov29": "e73842dd35dac6a48431bdbc8d0c69d7c2f3f0e0fbb482f706464920cd39bade",
+          "validation-nov29": "e2c96c42d4a835e7dbe72c482dafeda27f721944c6eeccfc664ee1851f97b279"}
 
 
 def digest(path):
@@ -104,12 +106,14 @@ def replay(args, cases):
             stack.enter_context(patch.object(app, "generate", return_value={"answer": "offline probe", "sources": []}))
         for row in cases:
             payload = request(row)
+            started = time.monotonic()
             key, reply = capture_reply(app, payload)
             correct = key == row["target"]
             hits += correct
             print(f"{row['id']} {'OK' if correct else 'MISS'}  {key}")
             if args.live:
-                print(json.dumps({"id": row["id"], "section": key, "reply": reply}, ensure_ascii=False),
+                print(json.dumps({"id": row["id"], "section": key, "reply": reply,
+                                  "seconds": round(time.monotonic() - started, 2)}, ensure_ascii=False),
                       file=out, flush=True)
     print(f"Primary passage: {hits}/{len(cases)}")
     if args.live:

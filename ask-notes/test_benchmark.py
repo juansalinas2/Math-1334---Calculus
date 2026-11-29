@@ -10,6 +10,29 @@ from course_index import Index, problem_reference, requested_part
 
 
 class CourseBenchmark(unittest.TestCase):
+    def test_exercise_and_theorem_are_distinct_sources(self):
+        book = read_corpus()
+        index = Index(book)
+        self.enterContext(patch("course_index.corpus", return_value=book))
+        self.enterContext(patch("course_index.index", return_value=index))
+        request = self.enterContext(patch("app.generate", return_value={"answer": "Probe", "sources": []}))
+        exam = "lectures/exam-3-review.html"
+        domain = exam + "#the-domain-matters"
+        for question, target in (("6(b): no maximum because the interval is open. Is that enough?",
+                                  "extreme-value-theorem"),
+                                 ("For 6(b), could I use the Intermediate Value Theorem?",
+                                  "intermediate-value-theorem")):
+            app.course_reply(question, {"page": exam, "section": domain})
+            self.assertEqual(request.call_args.args[2], [domain, "supplements/theorems.html#" + target])
+        self.assertEqual(index.named_rule("Does the second-derivative test apply?"),
+                         "supplements/theorems.html#second-derivative-test")
+        self.assertEqual(index.named_rule("Is a product always continuous?"), "")
+        self.assertEqual(index.named_rule("Squeeze Theorem or Chain Rule?", "Extreme Value Theorem"), "")
+        app.course_reply("For 12(b), would the Squeeze Theorem help?", {"page": exam, "section": domain})
+        primary, supporting = request.call_args.args[2]
+        self.assertEqual(primary, exam + "#products-and-powers")
+        self.assertTrue(supporting.startswith("lectures/lhopitals-rule.html#"))
+
     def test_same_help_request_follows_the_open_page(self):
         book = read_corpus()
         index = Index(book)

@@ -15,8 +15,9 @@ from pathlib import Path
 
 PAGE = "lectures/related-rates.html"
 MAX_QUESTION = 450
-MAX_OUTPUT = 350
-MAX_WORKED_OUTPUT = 850
+# Nova counts the reasoning and the visible answer together in its output usage.
+MAX_OUTPUT = 1536
+MAX_WORKED_OUTPUT = 2048
 MAX_HISTORY = 3
 MONTHLY_MICRODOLLARS = 2_000_000
 MODEL = "us.amazon.nova-2-lite-v1:0"
@@ -63,6 +64,35 @@ LIMITED_HELP = re.compile(r"\b(?:just|only) (?:a |one )?hint\b|\bno spoilers?\b|
                           r"\b(?:don.t|do not) solve\b", re.I)
 VISUAL = re.compile(r"\b(?:sign chart|chart|diagram|drawing|graph|picture|plot|sketch|table)\b", re.I)
 SOLUTION_MARKER = re.compile(r"\b(?:Show solution|Worked solution)\b")
+SYMBOL = r"(?:\\\()?\b[a-z]\b(?:\\\))?"
+DEFINED_SYMBOL = re.compile(
+    r"\bmy " + SYMBOL + r" (?:is|means|denotes|represents|measures|runs|goes)\b|"
+    r"\bi (?:use|used|wrote|write|let|set|took|chose) " + SYMBOL +
+    r"[^.!?]{0,60}\b(?:for|as|be|represent|denote|measure|along|equal to)\b|"
+    r"\bi (?:label(?:ed|led)?|mark(?:ed)?|call(?:ed)?|denote(?:d)?)\b[^.!?]{0,60}(?<!\w)(?![ai]\b)" + SYMBOL, re.I)
+HINT_REQUEST = re.compile(r"\b(?:hint|how (?:do|should) I start)\b", re.I)
+DECLINES_HINT = re.compile(r"\b(?:no|without|not (?:just )?a|don.t (?:want|need)(?: a)?) hints?\b", re.I)
+
+
+def student_notation(question, history=(), section=""):
+    """Prefer today's definition. A follow-up can reuse labels from the same exercise."""
+    turns = [question]
+    if (course_index.CONTEXT.search(question) or course_index.FOLLOWUP.search(question) or
+            course_index.CHECK_WORK.search(question) or course_index.STILL_STUCK.search(question)):
+        for turn in reversed(history):
+            if turn["section"] != section:
+                break
+            turns.append(turn["question"])
+    for turn in turns:
+        definitions = [sentence for sentence in re.split(r"(?<=[.!?])\s+|\n+", turn)
+                       if DEFINED_SYMBOL.search(sentence)]
+        if definitions:
+            return " ".join(definitions)
+    return ""
+
+
+def requests_hint(question):
+    return bool(LIMITED_HELP.search(question) or HINT_REQUEST.search(question) and not DECLINES_HINT.search(question))
 
 
 @lru_cache()
@@ -211,6 +241,7 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
     if not keys:
         return {"answer": NO_EVIDENCE, "sources": []}
     book = passages() if book is None else book
+    notation = student_notation(question, history, section)
     excerpts = []
     for i, key in enumerate(keys, start=1):
         row = book[key]
@@ -218,10 +249,13 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
         # A heading can contain several examples. Only split a single worked passage.
         parts = SOLUTION_MARKER.split(row["text"])
         if len(parts) == 2 and all(piece.strip() for piece in parts):
-            excerpt.update(text=parts[0].strip(), worked_solution=parts[1].strip())
+            excerpt["text"] = parts[0].strip()
+            if not notation:
+                excerpt["worked_solution"] = parts[1].strip()
         excerpts.append(excerpt)
-    prompt = {"reading": book[section]["title"] if section else None,
-              "recent_exchange": list(history), "question": question, "passages": excerpts}
+    prompt = {"student_variable_definitions": notation} if notation else {}
+    prompt.update(reading=book[section]["title"] if section else None,
+                  recent_exchange=list(history), question=question, passages=excerpts)
     if open_reading:
         prompt["student_view"] = open_reading
     if part:
@@ -235,8 +269,6 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
                                      "quantity using the student's own labels before writing an equation. "
                                      "Use a course figure when available. Never invent an image link.")
     instructions = INSTRUCTIONS
-    wants_hint = re.search(r"\b(?:hint|how (?:do|should) I start)\b", question, re.I) and not re.search(
-        r"\b(?:no|without|not (?:just )?a|don.t (?:want|need)(?: a)?) hints?\b", question, re.I)
     # A walkthrough may cover just one step. Respect a student's explicit boundary.
     one_step = course_index.STEP_REQUEST.search(question) and not re.search(
         r"\b(?:full|complete|whole) (?:solution|answer|calculation)\b", question, re.I)
@@ -255,7 +287,7 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
         prompt["task"] = ("Check the student's claim or proposed method on its own terms. Give the decisive "
                           "calculation and verdict. If a step fails, give the corrected value or reasoning "
                           "at that step. Stop when their question is answered.")
-    elif starter or wants_hint or limited:
+    elif starter or requests_hint(question):
         instructions = HINT_INSTRUCTIONS
         if starter:
             prompt["task"] = "Point to a feature in the givens. Leave a specific piece of the setup for the student."
@@ -273,6 +305,7 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
     result = client("bedrock-runtime").converse(
         modelId=MODEL, system=[{"text": instructions}],
         messages=[{"role": "user", "content": [{"text": text}]}],
+        additionalModelRequestFields={"reasoningConfig": {"type": "enabled", "maxReasoningEffort": "low"}},
         inferenceConfig={"maxTokens": output_limit, "temperature": 0})
     settle_request(month, reserved, result.get("usage", {}))
     answer = "".join(block.get("text", "") for block in result["output"]["message"]["content"]).strip()
@@ -382,6 +415,24 @@ def course_reply(question, payload):
     starter = simple_help or bool(ref and course_index.wants_exercise_start(question))
     focus = part or ("a" if starter and "a" in course_index.part_labels(book[primary]["text"]) else "")
     result = generate(question, primary, keys, history, book, focus, open_reading=location, starter=starter)
+    if result["answer"] in (NO_EVIDENCE, ASK_FOR_EXAMPLE) and VISUAL.search(question):
+        # A model failure can still leave an exact, instructor-authored visual explanation.
+        figure = course_index.figure_for(exercise, part)
+        if figure and course_index.NUMBERED_HEADING.match(exercise["title"]):
+            source = source_links([primary], book)
+            if starter or LIMITED_HELP.search(question) or (requests_hint(question) and not WORKED_REQUEST.search(question)):
+                # Figure captions and finished graphs can disclose the result.
+                return primary, {"answer": "Start by labeling the quantities the question names on your own sketch. "
+                                           "Which label corresponds to the quantity you need?",
+                                 "sources": [], "related": source}
+            text = exercise["text"].replace("Figure from the notes: " + figure["alt"], "").strip()
+            # Include only a compact, single example. Keep other parts and competing notation out.
+            if part or course_index.part_labels(text) or student_notation(question, history, primary):
+                text = ""
+            if len(text) > 700:
+                text = ""
+            excerpt = (text + "\n\n" if text else "") + figure["alt"]
+            return primary, {"answer": "**From the course notes**\n\n" + excerpt + " [1]", "sources": source}
     if (ref or starter) and result["answer"] in (NO_EVIDENCE, ASK_FOR_EXAMPLE):
         # The verified location survives even when the model cannot finish an answer.
         source = source_links([primary], book)

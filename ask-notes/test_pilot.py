@@ -95,7 +95,9 @@ class PilotTests(unittest.TestCase):
         self.assertEqual([s["href"] for s in answer["sources"]], [app.PAGE + "#ladder"])
         self.cloud.retrieve.assert_not_called()
         self.assertIn("A sliding ladder", self.cloud.converse.call_args.kwargs["messages"][0]["content"][0]["text"])
-        self.assertEqual(self.cloud.converse.call_args.kwargs["inferenceConfig"]["maxTokens"], 350)
+        call = self.cloud.converse.call_args.kwargs
+        self.assertEqual(call["inferenceConfig"]["maxTokens"], app.MAX_OUTPUT)
+        self.assertEqual(call["additionalModelRequestFields"]["reasoningConfig"]["maxReasoningEffort"], "low")
 
     def test_numbered_problems_override_scroll_and_starters_are_free(self):
         cases = [("I'm stuck on example 6", "cone"), ("hint for ex. six", "cone"),

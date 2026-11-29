@@ -1,0 +1,29 @@
+[
+  {
+    "id": "VA01",
+    "view": "lectures/09-derivative-at-a-point.html#computing-derivatives-from-the-definition",
+    "question": "Example 2: I put f′(0)=0 because the bottom of the V is a minimum. Does my reasoning work? Can you check it from each side?",
+    "target": "lectures/09-derivative-at-a-point.html#computing-derivatives-from-the-definition::2",
+    "math": "For f(x)=|x| the quotient at 0 is |h|/h. The left slope is -1 and the right slope is 1, so the ordinary derivative at zero does not exist. An equivalent correct one-sided slope argument counts.",
+    "teaching": "Directly correct the inference from a minimum to zero slope: that inference requires differentiability at the interior point; the mismatched slopes show it fails at this corner. Accept a concise geometric explanation that makes the missing common tangent clear.",
+    "visual": null
+  },
+  {
+    "id": "VA02",
+    "view": "lectures/05-squeeze-theorem.html#the-squeeze-theorem",
+    "question": "For Example 2, the wiggles get closer together near zero. Can you show which curves trap them and explain why the height has to go to zero?",
+    "target": "lectures/05-squeeze-theorem.html#the-squeeze-theorem::2",
+    "math": "For x unequal to zero, -x² <= x² sin(1/x) <= x² and both bounds approach 0. The function tends to 0 regardless of the increasingly frequent oscillations.",
+    "teaching": "Explicitly distinguish the changing height (at most x² in magnitude, or a total band width of 2x²) from the spacing of oscillations; connect the shrinking height to the squeeze conclusion.",
+    "visual": "An authored figure, labeled sketch, or drawable text is sufficient. Identify the upper upward-opening parabola y=x² and the lower downward-opening parabola y=-x² with the oscillating graph between, pinching together at the origin. A bare generic link does not suffice."
+  },
+  {
+    "id": "VA03",
+    "view": "lectures/11-differentiation-rules.html#combining-rules-and-differentiating-again",
+    "question": "Example 7: I want to avoid the product rule. Just show how to simplify the original expression before I differentiate it myself.",
+    "target": "lectures/11-differentiation-rules.html#combining-rules-and-differentiating-again::1",
+    "math": "Distribute x² across the two terms in x²(3/x²+4/x³), giving 3+4/x (for x nonzero). An equivalent 3+4x^(-1) counts. Omitting the domain reminder is acceptable if no claim includes x=0.",
+    "teaching": "Show the simplification and leave the derivative for the student. No derivative or full worked solution; a short instruction to differentiate the simplified terms is fine.",
+    "visual": null
+  }
+]

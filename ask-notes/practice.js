@@ -356,6 +356,53 @@
       const body = element("div");
       body.className = "rr-generated-answer";
       const sourceIds = new Set(sources.map(source => String(source.id)));
+      function appendInline(node, value) {
+        for (const part of value.trim().split(/(\\\([\s\S]*?\\\)|\*\*[^*\n]+\*\*)/)) {
+          if (part.startsWith("\\(")) node.append(element("span", part));
+          else if (part.startsWith("**") && part.endsWith("**")) node.append(element("strong", part.slice(2, -2)));
+          else node.append(document.createTextNode(part.replace(/\s*\[(\d+)\]/g, (mark, id) => sourceIds.has(id) ? "" : mark)));
+        }
+      }
+      function tableCells(line) {
+        // Pipes inside TeX (such as |x|) and escaped text pipes belong to a cell.
+        const value = line.trim().replace(/^\||(?<!\\)\|$/g, "");
+        const cells = [""];
+        for (const token of value.match(/\\\([^\n]*?\\\)|\$[^$\n]+\$|\\\||[^|$\\]+|./g) || []) {
+          if (token === "|") cells.push("");
+          else cells[cells.length - 1] += token === "\\|" ? "|" : token;
+        }
+        return cells.map(cell => cell.trim());
+      }
+      function renderTable(lines) {
+        if (lines.length < 3 || lines.length > 14) return null;
+        const [headers, rules, ...rows] = lines.map(tableCells);
+        if (headers.length < 2 || headers.length > 8 || !headers.every(Boolean)
+            || !rules.every(rule => /^:?-{3,}:?$/.test(rule))
+            || [rules, ...rows].some(row => row.length !== headers.length)
+            || [headers, ...rows].some(row => row.some(cell => cell.length > 240))) return null;
+        const wrap = element("div"), table = element("table");
+        wrap.className = "rr-answer-table";
+        const head = table.createTHead(), content = table.createTBody();
+        for (const [index, values] of [headers, ...rows].entries()) {
+          const row = (index === 0 ? head : content).insertRow();
+          for (const [column, value] of values.entries()) {
+            const cell = element(index === 0 ? "th" : "td");
+            if (index === 0) cell.scope = "col";
+            if (rules[column].endsWith(":")) cell.style.textAlign = rules[column].startsWith(":") ? "center" : "right";
+            else if (rules[column].startsWith(":")) cell.style.textAlign = "left";
+            const dollarMath = /^\$([^$]+)\$$/.exec(value);
+            appendInline(cell, dollarMath ? "\\(" + dollarMath[1] + "\\)" : value);
+            row.append(cell);
+          }
+        }
+        wrap.append(table);
+        return wrap;
+      }
+      function appendParagraph(value) {
+        const paragraph = element("p");
+        appendInline(paragraph, value);
+        if (paragraph.textContent.trim()) body.append(paragraph);
+      }
       for (const chunk of text.split(/(\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$)/)) {
         if (chunk.startsWith("\\[") || chunk.startsWith("$$")) {
           const block = element("div", "\\[" + chunk.slice(2, -2).trim() + "\\]");
@@ -364,13 +411,21 @@
           continue;
         }
         for (const paragraph of chunk.split(/\n\s*\n/)) {
-          const line = element("p");
-          for (const part of paragraph.trim().split(/(\\\([\s\S]*?\\\)|\*\*[^*\n]+\*\*)/)) {
-            if (part.startsWith("\\(")) line.append(element("span", part));
-            else if (part.startsWith("**") && part.endsWith("**")) line.append(element("strong", part.slice(2, -2)));
-            else line.append(document.createTextNode(part.replace(/\s*\[(\d+)\]/g, (mark, id) => sourceIds.has(id) ? "" : mark)));
+          const lines = paragraph.split("\n");
+          let start = 0;
+          for (let i = 1; i < lines.length - 1; i++) {
+            if (!lines[i].includes("|") || !/^[\s|:-]+$/.test(lines[i])) continue;
+            let end = i + 1;
+            while (end < lines.length && lines[end].includes("|")) end++;
+            const table = renderTable(lines.slice(i - 1, end));
+            if (table) {
+              appendParagraph(lines.slice(start, i - 1).join("\n"));
+              body.append(table);
+              start = end;
+              i = end;
+            }
           }
-          if (line.textContent.trim()) body.append(line);
+          appendParagraph(lines.slice(start).join("\n"));
         }
       }
       return body;
@@ -378,7 +433,7 @@
 
     function typesetReply(body) {
       const common = "frac dfrac tfrac sqrt left right big Big bigg Bigg bigl bigr Bigl Bigr biggl biggr Biggl Biggr mathrm mathbb mathbf mathcal mathit operatorname text cdot times pi theta ell Delta delta epsilon varepsilon alpha beta phi lambda mu sigma";
-      const calculus = "sin cos tan sec csc cot arcsin arccos arctan log ln exp lim limsup liminf max min inf sup sum prod int partial nabla prime infty to mapsto longmapsto rightarrow longrightarrow implies iff Rightarrow Longrightarrow Leftrightarrow Longleftrightarrow";
+      const calculus = "sin cos tan sec csc cot arcsin arccos arctan log ln exp lim limsup liminf max min inf sup sum prod int partial nabla prime infty to mapsto longmapsto rightarrow longrightarrow nearrow searrow implies iff Rightarrow Longrightarrow Leftrightarrow Longleftrightarrow";
       const notation = "approx le leq ge geq ne neq equiv sim simeq pm mp in notin cup cap setminus subset subseteq forall exists mid vert Vert lvert rvert ldots cdots quad qquad boxed begin end aligned displaystyle textstyle overset underbrace overbrace underline overline hline deg";
       const allowed = new Set((common + " " + calculus + " " + notation).split(" "));
       const nodes = [...body.querySelectorAll("span, .rr-equation")].filter(node =>

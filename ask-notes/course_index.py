@@ -26,7 +26,11 @@ NUMBERED_HEADING = re.compile(r"^(?:(example|practice(?: problem)?|exercise|prob
 PART_LABEL = re.compile(r"(?<!\S)\(([a-z])\)(?=\s|$)", re.I)
 CHECK_WORK = re.compile(r"\b(?:i got|i found|is my .{1,35}?(?:right|correct|wrong)|am i (?:right|correct)|"
                         r"is (?:that|this) (?:right|correct|valid|enough)|does that (?:mean|make)|"
-                        r"where did i go wrong|what did i miss|can i conclude)\b", re.I)
+                        r"where did i go wrong|what did i miss|can i conclude|"
+                        r"is (?:my|this|that|the) (?:reason(?:ing)?|justification|argument|proof|evidence) "
+                        r"(?:enough|sufficient|valid|sound)|is (?:this|that) (?:a )?(?:sufficient|(?:good )?enough|valid) "
+                        r"(?:reason|justification|argument|proof|evidence)|"
+                        r"does (?:this|that|my (?:argument|reasoning)) (?:suffice|prove|justify|establish))\b", re.I)
 METHOD_CHECK = re.compile(r"(?:^|[?.!,]\s*)(?:(?:but|so|or|and)\s+)?(?:can|could|may) (?:i|we) "
                           r"(?:instead\b|(?:(?:also|just) )?(?:use|try|apply|let|set)\b)|"
                           r"\bwould (?:my|this|that) (?:approach|method|substitution) work\b", re.I)

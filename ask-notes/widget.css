@@ -130,6 +130,11 @@
 .rr-help-answer .rr-generated-answer > p { white-space: pre-line; }
 .rr-help-answer .rr-generated-answer > p:first-child { margin-top: 0; }
 .rr-equation { padding: .2rem .4rem; margin: .5rem 0; overflow-x: auto; text-align: center; }
+.rr-answer-table { max-width: 100%; overflow-x: auto; margin: .5rem 0; }
+.rr-answer-table table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: .88rem; }
+.rr-answer-table :is(th,td) { padding: .25rem .45rem; text-align: center; border-bottom: 1px solid var(--ask-line); }
+.rr-answer-table :is(th,td):first-child { text-align: left; }
+.rr-answer-table td { max-width: 17rem; }
 .rr-help-answer .rr-equation mjx-container[display=true] { margin: .3rem 0; }
 .rr-help-answer .math.display, .rr-help-answer mjx-container[display=true] {
   display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .2em;
