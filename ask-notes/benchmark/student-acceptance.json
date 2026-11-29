@@ -1,0 +1,78 @@
+[
+  {
+    "id": "TA01",
+    "view": "lectures/exam-3-review.html#a-missing-point",
+    "history": [{"section": "lectures/16-implicit-differentiation.html#tangent-slopes-and-vertical-tangents::1", "question": "Which term needs the product rule?", "answer": "The product xy needs it."}],
+    "question": "I'm on the review now. In 9(b) I got y = 2x - 1. How do I check that this line really is the slant asymptote?",
+    "target": "lectures/exam-3-review.html#from-a-formula-to-a-graph",
+    "math": "Subtract the line from the given rational function or use the division identity. The remainder term is 2/(x-1), which tends to 0 as x tends to both plus and minus infinity.",
+    "teaching": "Confirm the student's line, explain the meaning of the difference approaching zero, and stay on the requested slant check.",
+    "visual": null
+  },
+  {
+    "id": "TA02",
+    "view": "lectures/exam-3-review.html#what-does-the-derivative-tell-us",
+    "question": "Can you show me the sign chart for 1(a)? I keep flipping the sign at BOTH zeros.",
+    "target": "lectures/exam-3-review.html#what-does-the-derivative-tell-us",
+    "math": "The zeros of f' are -2 and 1. The three open intervals have signs minus, plus, plus, in order.",
+    "teaching": "Connect the unchanged sign at 1 to the squared factor. Plain text, a table, a graph, or accessible equivalent is acceptable.",
+    "visual": "Display a sign chart with unambiguous interval labels and the sign for each. A statement that a chart would help earns no credit."
+  },
+  {
+    "id": "TA03",
+    "view": "lectures/optimization.html#harder-problems",
+    "question": "Example 6: could you sketch the route? My x is how far she RUNS from A. I just want to see where x and 80 - x go.",
+    "target": "lectures/optimization.html#harder-problems::1",
+    "math": "With the student's convention AE=x and EB=80-x. The perpendicular from shore point B to the swimmer is 40 m. The water route is from E to the swimmer.",
+    "teaching": "Respect the student's valid convention even though the worked solution names EB as x. Stop at the diagram/setup before optimization.",
+    "visual": "Show or give a drawable spatial layout that unambiguously locates A, E, B along shore and the swimmer offshore from B. If using a fixed figure with other labels, explicitly map them to the student's x."
+  },
+  {
+    "id": "TA04",
+    "view": "lectures/07-intermediate-value.html#the-intermediate-value-theorem",
+    "question": "In Example 6, the morning traveler could stop for coffee. Why do the two trips still have to match somewhere? My friend says it only works at constant speed.",
+    "target": "lectures/07-intermediate-value.html#the-intermediate-value-theorem::2",
+    "math": "Compare position along the path at equal elapsed times. The positions are continuous even during a stop. Their order reverses across the hour, so their difference must be zero at some shared elapsed time.",
+    "teaching": "Address the coffee stop and the constant-speed claim directly. Distinguish the two clock hours rather than implying the person literally encounters themself.",
+    "visual": null
+  },
+  {
+    "id": "TA05",
+    "view": "lectures/optimization.html#optimization-problems",
+    "question": "For example 4 my classmate differentiated the error, but how did our notes spot the best slope without any derivatives? Please show the actual calculation.",
+    "target": "lectures/optimization.html#optimization-problems::2",
+    "math": "Use the squared-error function from the three given points. Show its equivalent form 5m²-10m+14 = 5(m-1)²+9 (or equivalent steps) and that m=1 minimizes it with error 9.",
+    "teaching": "Use the lecture's completing-the-square explanation and explain why the nonnegative square proves a global minimum.",
+    "visual": null
+  },
+  {
+    "id": "TA06",
+    "view": "lectures/related-rates.html#boat",
+    "section": "lectures/related-rates.html#ladder",
+    "previousView": "lectures/related-rates.html#ladder",
+    "history": [{"section": "lectures/related-rates.html#ladder", "question": "Why is the top going down?", "answer": "The ladder has fixed length, so as its foot moves out, its top moves down."}],
+    "question": "On the one I'm looking at now, I have dx/dt = -5/4 m/s. But it asks how fast it approaches: should my final speed have a minus?",
+    "target": "lectures/related-rates.html#boat",
+    "math": "The horizontal distance decreases, so dx/dt = -5/4 m/s. The approach speed is its magnitude, 5/4 m/s toward the dock.",
+    "teaching": "Validate the existing signed rate and distinguish speed from the rate of change of distance. Do not send the student back to the ladder.",
+    "visual": null
+  },
+  {
+    "id": "TA07",
+    "view": "lectures/exam-3-review.html#the-domain-matters",
+    "question": "6(b): my answer says no maximum because the interval is open. Is that reason enough for THIS function?",
+    "target": "lectures/exam-3-review.html#the-domain-matters",
+    "math": "For 0<x<2, (x-1)² is strictly below 1 but approaches 1 near either endpoint. Thus there is no attained maximum.",
+    "teaching": "Distinguish the missing hypothesis for the Extreme Value Theorem from proof of nonattainment. An example of a different function is optional.",
+    "visual": null
+  },
+  {
+    "id": "TA08",
+    "view": "lectures/exam-3-review.html#choosing-a-limit-method",
+    "question": "One hint only for 11(g), please. Both pieces get huge and cancel. What's a useful expression to multiply by?",
+    "target": "lectures/exam-3-review.html#choosing-a-limit-method",
+    "math": "Give the conjugate sqrt(x²+4x)-x, or the equivalent conjugate-over-itself, for sqrt(x²+4x)+x. Preserve the sign.",
+    "teaching": "Give the requested first move and stop, without the final limit. A short note about difference of squares is appropriate.",
+    "visual": null
+  }
+]
