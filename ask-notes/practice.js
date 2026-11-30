@@ -634,6 +634,23 @@
       }
     }
 
+    function answerReadings(data) {
+      const readings = new Map();
+      const focus = data.answerFocus;
+      if (typeof focus?.title === "string" && focus.title && typeof focus.href === "string" && focus.href) {
+        const part = typeof focus.part === "string" && /^[a-z]$/i.test(focus.part) ? " · Part (" + focus.part.toLowerCase() + ")" : "";
+        readings.set(focus.href, {source:focus, label:"Exercise · " + focus.title + part, focused:true});
+      }
+      for (const source of data.sources || []) {
+        if (!readings.has(source.href)) readings.set(source.href, {source, label:source.title});
+      }
+      const suggested = data.suggestedReading || data.related?.[0];
+      if (suggested && !readings.has(suggested.href)) {
+        readings.set(suggested.href, {source:suggested, label:"Suggested reading · " + suggested.title});
+      }
+      return readings.values();
+    }
+
     async function askTutor(question, section, code, rememberOnSuccess, view) {
       if (pending) return;
       const request = {};
@@ -665,18 +682,9 @@
           ? data.section.slice(page.length + 1) : data.section;
         activeTopic = topics.has(sourceKey) ? sourceKey : section;
         activeStep = 0; pendingReply = null; hintLevel = 0; activePart = "";
-        const suggested = data.suggestedReading || data.related?.[0];
-        const readings = [...(data.sources || [])];
-        if (suggested) readings.push(suggested);
-        const focus = data.answerFocus;
-        const part = typeof focus?.part === "string" && /^[a-z]$/i.test(focus.part) ? focus.part.toLowerCase() : "";
-        const focused = part && readings.find(source => source.href === focus.href);
-        if (part && !focused && typeof focus.title === "string") answer.append(element("small", focus.title + " · Part (" + part + ")"));
-        for (const source of readings) {
-          const label = (source === suggested ? "Suggested reading · " : "") + source.title +
-            (source === focused ? " · Part (" + part + ")" : "");
+        for (const {source, label, focused} of answerReadings(data)) {
           const [path, anchor] = source.href.split("#");
-          const exact = (source.id === 1 || source === focused) && data.section?.startsWith(source.href + "::");
+          const exact = (source.id === 1 || focused) && data.section?.startsWith(source.href + "::");
           const topic = (exact && topics.get(data.section)) || topics.get(relatedRates ? anchor : source.href);
           if (path === page && topic && topic.node.id) cite(topic, topic.node, label);
           else if (/^(?:(?:lectures|supplements)\/[\w.-]+|index|lecture-pdfs)\.html$/.test(path)) {

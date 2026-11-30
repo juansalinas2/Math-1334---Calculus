@@ -35,7 +35,7 @@ Open \lnk{\book/lectures/exam-3-review.html\#products-and-powers}{Exam 3 review,
 \textbf{What you type}&\textbf{What a useful reply does}\\\midrule
 \emph{Just a hint for 12(c).}&Sets \(y=x^{1/x}\) and suggests taking \(\ln y\). Leaves you to form the quotient.\\
 \emph{I got zero for the logarithm. Does that make the original limit zero?}&Confirms what zero measures, then finishes the correction. If \(\ln y\to0\), then \(y=e^{\ln y}\to e^0=1\).\\}
-\textbf{Try a different view.} Scroll to problem 9 and select \textbf{New question}. Ask \emph{Solution to problem 12 a}. The citation should lead to 12(a) and the reply should finish the limit. With \(t=1/x\), it becomes \(\lim_{t\to0^+}\ln(1+t)/t=1\). Then ask \emph{What page am I on?} The panel should identify the heading still on screen.
+\textbf{Try a different view.} Scroll to problem 9 and select \textbf{New question}. Ask \emph{Solution to problem 12 a}. The \emph{Exercise} link should lead to 12(a) and the reply should finish the limit. With \(t=1/x\), it becomes \(\lim_{t\to0^+}\ln(1+t)/t=1\). Then ask \emph{What page am I on?} The panel should identify the heading still on screen.
 \hd{What you built}
 This is retrieval-augmented generation (RAG). Your course supplies the exercise, notation and worked examples at question time. A language model uses those passages and the student's recent work to compose a reply. Retrieval changes what the model can read for this question. Teaching instructions change how it uses that evidence. The model’s learned weights stay fixed.
 \hd{Use this guide}
@@ -72,7 +72,7 @@ Explain cost and quality&\jump{evidence}{A budget and an evaluation}\hfill\pager
 
 \textbf{2. Resolve the exercise.} Lambda verifies the code and checks the supplied page against its book. On Exam 3 review, a request for 12(a) selects the limit in that subpart even while problem 9 is on screen. \emph{What page am I on?} reports the current reading. A missing number prompts for the heading or first line. For a concept question, the search ranks passages using word rarity, titles and reading context.
 
-\textbf{3. Return the answer.} In one Bedrock call, the tutor gets the shared givens, requested part, teaching instructions and up to one supporting passage. It can work from the statement when the notes omit a solution. If the question identifies a course rule, Ask can trace it to \lnk{\book/supplements/theorems.html}{Theorems and rules}. Lambda returns the answer and links from the course index. The browser displays the math. If the model allowance is exhausted, students can still read the notes.
+\textbf{3. Return the answer.} In one Bedrock call, the tutor gets the shared givens, requested part, teaching instructions and up to one supporting passage. It can work from the statement when the notes omit a solution. If the question identifies a course rule, Ask can trace it to \lnk{\book/supplements/theorems.html}{Theorems and rules}. Lambda returns the answer and links from the course index. The Oregon release bundles 497 public passages. A Chrome check from problem 9 returned the limit 1 and linked to 12(a). \emph{Exercise} labels the verified part even if the model omits [1]. Other uncited passages appear under \emph{Suggested reading}.
 
 \hd{Locate the diagram in AWS}
 In the AWS console, choose Oregon, open \emph{CloudFormation}, choose \file{math1334-ask-notes}, then open \emph{Resources}. \emph{Api} is the gateway, \emph{Answer} is the function that runs your Python code, and \emph{Quota} and \emph{Responses} are the two tables. \emph{Outputs} lists the public endpoint that the website calls.
@@ -216,21 +216,26 @@ Before each Bedrock call, DynamoDB reserves part of the tutor’s \textbf{\$5 UT
 
 Ask uses Nova 2 Lite with low reasoning effort in that one call. The output allowance is 1,536 tokens for an ordinary answer and 2,048 for an explicit walkthrough. Both include billed reasoning tokens. Students see only the final answer. \lnk{https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html}{AWS guide to Nova reasoning}.
 
-\textbf{Worked estimate.} In the November 29 Nova 2 Lite sample, 14 live answers used \$0.034389 of inference. At that sample mean, 50 generated questions a week across the class would cost about
+\textbf{Worked estimate.} At Oregon rates, the November 30 token counts imply \$0.01522202 for seven requests with the selected model. At 50 generated questions per week across the class and a similar mix,
 \[
-  \frac{\$0.034389}{14}\cdot 50\cdot\frac{52}{12}
-  \approx \$0.53 \quad\text{per month for model inference.}
+  \frac{\$0.01522202}{7}\cdot 50\cdot\frac{52}{12}
+  \approx \$0.47\quad\text{per month for inference.}
 \]
-In \emph{Billing}, use \emph{Bills} for charges and \emph{Budgets} for the \textbf{\$8 account target} before credits and refunds. Open \file{math1334-ask-notes-five-dollars}. Keeping its name preserves the existing budget and subscriptions. The \$3 difference leaves room for API Gateway, Lambda, logs and storage. Total spend can pass \$8 before a billing alert arrives. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets}.
-\hd{What has been tested?}
-From the checkout root, rerun the fixed retrieval benchmark locally.
-{\small\begin{verbatim}
-python3 ask-notes/benchmark/run.py score --split test \
-  --output /tmp/ask-retrieval.json
-\end{verbatim}}
-The November 27 retrieval check routed \textbf{31 of 35} fixed questions correctly, including six clarifications. This frozen set catches regressions in passage selection.
+In \emph{Billing}, open \emph{Budgets} and select \file{math1334-ask-notes-five-dollars}. The \textbf{\$8 account target} excludes credits and refunds. Email alerts trigger when actual spend exceeds \$4 and \$8. Billing updates can lag. The \$3 above the inference allowance leaves room for the API, function, logs and storage. Total charges can exceed \$8. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets}.
 
-\textbf{Assess the reply.} Seven November 30 prompts include the reported 12(a) question. The model comparison awaits live grading. Keep the existing model until the comparison supports a change. Grade the selected part, mathematics and amount of help. A learning measure would give the student a similar problem afterward without help. \lnk{\repo/blob/main/ask-notes/benchmark/worked-trial-nov30.md}{Worked-answer comparison}\quad\lnk{\repo/blob/main/ask-notes/benchmark/student-acceptance.md}{Earlier audits}.
+\hd{What did the comparison show?}
+Two reviewers independently graded seven student-style questions with the configuration names hidden. A full pass required the intended exercise, correct math and the requested help.
+
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Configuration}&\textbf{Right exercise}&\textbf{Full passes}&\textbf{Median time}\\\midrule
+Earlier Nova 2 Lite&5/7&5/7&3.79 s\\
+Revised retrieval and prompt, Nova 2 Lite&7/7&7/7&4.61 s\\
+Same revision, gpt-oss-120b (medium)&7/7&5/7&5.86 s\\\bottomrule
+\end{tabularx}}
+
+Ask kept Nova 2 Lite and one call per generated reply. The alternative’s two misses involved a missing justification and an incorrect second derivative. The full trial cost an estimated 3.35 cents. Each configuration answered each question once. \lnk{\repo/blob/main/ask-notes/benchmark/worked-trial-nov30.md}{Worked-answer trial and grading}.
 \hd{Explain it in an interview}
 \emph{Why one index?} The page disambiguates repeated numbers. One small index travels with the function and avoids an always-on search bill. Conceptual paraphrases with little shared vocabulary are harder to match.
 

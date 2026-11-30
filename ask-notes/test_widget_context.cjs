@@ -66,3 +66,17 @@ test("an explicitly named problem is distinct from the viewport and a stale auto
   assert.equal(pick("solution to problem 4",visible),named);
   assert.equal(pick("help me here",visible),visible);
 });
+
+test("the answered exercise has one link even when the model only suggests its passage", () => {
+  const readings = new Function(method("answerReadings", "async function askTutor") + ";return answerReadings;")();
+  const target = {href:exam + "#products-and-powers",title:"Exam 3 review · 12. Products and powers"};
+  const other = {id:2,href:"lectures/lhopitals-rule.html",title:"L’Hôpital’s rule"};
+  const focus = {...target,part:"a"};
+  const data = {answerFocus:focus,sources:Object.freeze([]),suggestedReading:target};
+  assert.deepEqual([...readings(data)].map(item => item.label), ["Exercise · " + target.title + " · Part (a)"]);
+  assert.equal(data.sources.length,0);
+  const cited = Object.freeze([{...target,id:1}]);
+  assert.deepEqual([...readings({answerFocus:target,sources:cited,suggestedReading:other})].map(item => item.label),
+    ["Exercise · " + target.title,"Suggested reading · " + other.title]);
+  assert.deepEqual([...readings({sources:cited,suggestedReading:target})].map(item => item.label),[target.title]);
+});
