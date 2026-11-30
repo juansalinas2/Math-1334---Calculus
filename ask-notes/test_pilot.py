@@ -321,7 +321,7 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(model["inferenceConfig"]["maxTokens"], app.MAX_OUTPUT)
         reserve, settle = [c.kwargs for c in self.cloud.update_item.call_args_list]
         reserved = int(reserve["ExpressionAttributeValues"][":amount"]["N"])
-        self.assertEqual(int(reserve["ExpressionAttributeValues"][":room"]["N"])+reserved,2_000_000)
+        self.assertEqual(int(reserve["ExpressionAttributeValues"][":room"]["N"])+reserved,5_000_000)
         self.assertEqual(reserved+int(settle["ExpressionAttributeValues"][":refund"]["N"]),app.cost_bound(230,22))
         self.assertEqual(reserve["Key"],settle["Key"])
         self.assertLess(app.cost_bound(1,app.MAX_OUTPUT),reserved)

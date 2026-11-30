@@ -26,14 +26,16 @@ def bundle(site=ROOT / "_site"):
     files = [HERE / name for name in (*RUNTIME_FILES, "template.yaml", "deploy.py", "export.py",
              "review.py", "evaluate.py", "README.md", "System-Guide.tex", "preview-search.js",
              "practice.js", "widget.js", "widget.css", "site_assets.py", "pilot-endpoint.txt",
-             "preview.py", "bundle.py", "test_graph_renderer.cjs")]
+             "preview.py", "bundle.py")]
+    files.extend(sorted(HERE.glob("test_*.cjs")))
     files.extend(sorted(HERE.glob("test_*.py")))
     benchmark = HERE / "benchmark"
     files.extend(benchmark / name for name in ("README.md", "run.py", "cases.csv", "corpus.json.gz",
                  "dialogues.json", "report.tex", "context_trial.py", "teaching_trial.py",
                  "teaching-cases.json", "teaching-trial.md", "student_acceptance.py",
                  "student-acceptance.json", "student-acceptance.md", "transfer-nov29.json", "validation-nov29.json",
-                 "justification-nov29.json"))
+                 "justification-nov29.json", "worked-requests-nov30.json", "worked_trial.py",
+                 "worked-trial-nov30.md"))
     files.extend(sorted((benchmark / "results").glob("*.json")))
     files.extend(sorted((benchmark / "results").glob("*.csv")))
     files.append(benchmark / "results" / "course-nov29.json.gz")

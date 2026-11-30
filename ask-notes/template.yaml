@@ -17,7 +17,7 @@ Resources:
         BudgetName: !Sub '${AWS::StackName}-five-dollars'
         BudgetType: COST
         TimeUnit: MONTHLY
-        BudgetLimit: {Amount: 5, Unit: USD}
+        BudgetLimit: {Amount: 8, Unit: USD}
         CostTypes: {IncludeCredit: false, IncludeRefund: false}
   Quota:
     Type: AWS::DynamoDB::Table

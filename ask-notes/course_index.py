@@ -25,6 +25,7 @@ SWITCH = re.compile(TOPIC_CHANGE.pattern + r"|\binstead\b", re.I)
 NUMBERED_HEADING = re.compile(r"^(?:(example|practice(?: problem)?|exercise|problem|question)\s+(\d+)\b|(\d+)[.)]\s+)", re.I)
 PART_LABEL = re.compile(r"(?<!\S)\(([a-z])\)(?=\s|$)", re.I)
 CHECK_WORK = re.compile(r"\b(?:i got|i found|is my .{1,35}?(?:right|correct|wrong)|am i (?:right|correct)|"
+                        r"is [+-]?\d+(?:\.\d+)?(?:/\d+)? (?:right|correct|wrong)(?=[?!.]|$)|"
                         r"is (?:that|this) (?:right|correct|valid|enough)|does that (?:mean|make)|"
                         r"where did i go wrong|what did i miss|can i conclude|"
                         r"is (?:my|this|that|the) (?:reason(?:ing)?|justification|argument|proof|evidence) "
@@ -38,6 +39,14 @@ STILL_STUCK = re.compile(r"\b(?:still (?:stuck|lost|confused|don.t (?:get|unders
                          r"another hint|explain (?:that|it) (?:again|differently)|"
                          r"(?:that|the|your) (?:hint|step|explanation) (?:didn.t|did not) help)\b", re.I)
 STEP_REQUEST = re.compile(r"\b(?:my|the|one) (?:first|next) step\b", re.I)
+# An elliptical request can inherit the exercise. A named topic or new formula
+# after these words needs a fresh lookup.
+THREAD_REQUEST = re.compile(
+    r"(?:please[ ,]+)?(?:(?:can|could|would) you (?:please )?)?"
+    r"(?:(?:show|give|write|explain|finish|solve|work through)(?: (?:me|us))? |what(?:'s| is) )"
+    r"(?:(?:the|this|your|a) )?(?:(?:entire|whole|full|complete|final|worked) )?"
+    r"(?:calculation|computations?|solution|answer|work|steps|problem|exercise|it)"
+    r"(?: (?:please|step[ -]by[ -]step))?[?.! ]*", re.I)
 # A stand-alone formula is often the student's reply to a tutor's question.
 MATH_REPLY = re.compile(r"(?:(?:[a-z]{1,2}|sin|cos|tan|exp|sqrt)(?![a-z])|"
                         r"[\d\s+*/=()^?!.−×÷²³π∞-])+", re.I)
@@ -62,6 +71,9 @@ START_HERE = re.compile(
     r"(?: (?:here|with this|please))?[?.! ]*", re.I)
 LOCATION = re.compile(r"(?:what|which) (?:page|section|exercise|problem|lecture) "
                       r"(?:(?:am i|are we) (?:on|reading|looking at)|is (?:this|open))[?.! ]*", re.I)
+# Reuse the same exercise grammar for 'the solution to 12(a)' and 'help with
+# 12(a)'. A bare 'to' also occurs in mathematical questions about values.
+ANSWER_REQUEST = re.compile(r"\b(?:solutions?|answers?|walkthrough|explanation)\s+(?:to|for|of)\s+", re.I)
 PART_ONLY = re.compile(
     r"\bpart\s+\(?([a-z])\b|"
     r"(?:(?:^|\b(?:about|with|for|on|through|try|do)\s+)\(([a-z])\)|"
@@ -81,13 +93,15 @@ def problem_reference(question, *, first_turn=False):
         kind, number, suffix, packed = match.groups()
         number = number.lower()
         # The shared parser also accepts "problem twelve", "#12" and "ex. 12".
-        spaced = re.match(r"\s+([a-z])\b(?=\s*(?:$|[?!,:;.]|(?:from|in|on)\s))", question[match.end():], re.I)
+        spaced = re.match(r"\s+([a-z])\b(?=\s*(?:$|[?!,:;.]|please\b|(?:from|in|on|using|with)\s|step[ -]by[ -]step\b))",
+                          question[match.end():], re.I)
         part = suffix or packed or (spaced[1] if spaced else "")
         return ProblemRef((kind or "").lower(), WORDS.index(number) if number in WORDS else int(number), part.lower())
-    match = SHORTHAND.search(question)
+    short_request = ANSWER_REQUEST.sub("help with ", question)
+    match = SHORTHAND.search(short_request)
     if match:
         return ProblemRef("", int(match[1]), (match[2] or match[3]).lower())
-    match = re.search(SHORT_REQUEST, question, re.I)
+    match = re.search(SHORT_REQUEST, short_request, re.I)
     if match:
         number = match[1].lower()
         return ProblemRef("", WORDS.index(number) if number in WORDS else int(number),
@@ -100,7 +114,7 @@ def problem_reference(question, *, first_turn=False):
 def requested_part(question, reference):
     if reference and reference.part:
         return reference.part
-    match = PART_ONLY.search(question.strip())
+    match = PART_ONLY.search(ANSWER_REQUEST.sub("what about ", question.strip()))
     if match:
         return next(letter.lower() for letter in match.groups() if letter)
     return ""
@@ -192,20 +206,27 @@ def build(rows):
         if re.match(r"^(Example|Practice|Problem|Exercise)\s+\d+\b", row["title"], re.I):
             base.update(passage_figures(body, figures))
             continue
-        marks = list(LABEL.finditer(body))
-        # A heading can contain many examples. Do not attach its last diagram
-        # to the heading itself or to a sibling example.
-        base.update(passage_figures(body[:marks[0].start()] if marks else body, figures))
+        # New search assets carry HTML paragraph/list-item boundaries. Older
+        # exports have only the text, so keep their original segmentation.
+        boundaries = row.get("exerciseStarts")
+        marks = []
         plain_count = 0
-        for n, mark in enumerate(marks):
-            label = f"{mark[1]} {mark[2]}"
-            # Preserve existing passage keys for old conversations and benchmark labels.
+        for ordinal, mark in enumerate(LABEL.finditer(body), start=1):
             if mark[3]:
                 plain_count += 1
                 suffix = plain_count
             else:
-                suffix = f"caption-{n + 1}"
-            chunk = body[mark.start():marks[n + 1].start() if n + 1 < len(marks) else None].strip()
+                suffix = f"caption-{ordinal}"
+            # Count in the original order so removing a spurious caption never
+            # renumbers a later real exercise in a student's conversation.
+            if boundaries is None or mark.start() in boundaries:
+                marks.append((mark, suffix))
+        # A heading can contain many examples. Do not attach its last diagram
+        # to the heading itself or to a sibling example.
+        base.update(passage_figures(body[:marks[0][0].start()] if marks else body, figures))
+        for n, (mark, suffix) in enumerate(marks):
+            label = f"{mark[1]} {mark[2]}"
+            chunk = body[mark.start():marks[n + 1][0].start() if n + 1 < len(marks) else None].strip()
             passage = dict(title=f"{label} · {row['title']}", page=base["page"], href=href, text=chunk)
             book[f"{href}::{suffix}"] = dict(passage, **passage_figures(chunk, figures))
     return book
@@ -376,7 +397,10 @@ class Index:
                    (NUMBERED_HEADING.match(book[section]["title"]) or part_labels(book[section]["text"]))):
             if part:
                 labels = part_labels(book[section]["text"])
-                if labels and part not in labels:
+                if not labels:
+                    return [], (f"{book[section]['page']} · {book[section]['title']} has no labeled parts. "
+                                f"What is the first line of part ({part})?")
+                if part not in labels:
                     available = ", ".join(f"({letter})" for letter in labels)
                     return [], f"{book[section]['page']} · {book[section]['title']} lists {available}. Which part do you mean?"
             return [section], ""
@@ -396,7 +420,8 @@ class Index:
             current_exercise = NUMBERED_HEADING.match(book[section]["title"])
             if current_exercise and not TOPIC_CHANGE.search(question):
                 # A change of method ("can I instead ...?") still refers to this exercise.
-                if (CHECK_WORK.search(question) or METHOD_CHECK.search(question) or
+                if ((followup and THREAD_REQUEST.fullmatch(question.strip())) or
+                        CHECK_WORK.search(question) or METHOD_CHECK.search(question) or
                         STILL_STUCK.search(question) or STEP_REQUEST.search(question)):
                     return [section], ""
             if followup and (re.fullmatch(r"\s*\d+\s*[?.!]?\s*", question) or

@@ -21,7 +21,7 @@ MAX_QUESTION = 450
 MAX_OUTPUT = 1536
 MAX_WORKED_OUTPUT = 2048
 MAX_HISTORY = 3
-MONTHLY_MICRODOLLARS = 2_000_000
+MONTHLY_MICRODOLLARS = 5_000_000
 MODEL = "us.amazon.nova-2-lite-v1:0"
 ASK_FOR_EXAMPLE = "Which example or step do you mean? Give its heading or paste the line you're working on."
 NO_EVIDENCE = "I couldn’t find enough in the course notes to answer that. Try naming the topic or including the problem."
@@ -58,11 +58,15 @@ Supply a requested representation within that boundary. Keep the prose to two sh
 WORKED_REQUEST = re.compile(r"\b(?:full|complete|whole|worked) (?:calculation|solution|answer|problem)|"
                             r"\bwalk(?:through| (?:me |us )?through)|\bstep[ -]by[ -]step|"
                             r"\b(?:show|give) (?:me |us )?(?:the (?:calculation|solution|answer)|how to solve)\b|"
-                            r"^(?:please )?solve\b", re.I)
+                            r"\b(?:can|could|would|will) you (?:(?:please|just) )?(?:solve|calculate|compute|evaluate|finish)\b|"
+                            r"\b(?:want|need|would like) (?:the|an?) (?:solution|answer|result)\b|"
+                            r"\bwhat(?:'s| is) the (?:answer|result|solution)\b|"
+                            r"\bwhat(?:'s| is) the (?:limit|derivative|value) (?:of|for|in|at)\b|\bfrom start to finish\b|"
+                            r"^(?:please )?(?:solve|calculate|compute|evaluate)\b", re.I)
 LIMITED_HELP = re.compile(r"\b(?:just|only) (?:a |one )?hint\b|\bno spoilers?\b|"
                           r"\b(?:without|no|skip|don.t|do not) "
                           r"(?:(?:want|give|giving|show|showing|tell|telling|reveal|revealing) (?:me |away )?)?"
-                          r"(?:the |a |me )?(?:full |final |complete )?(?:answer|solution)\b|"
+                          r"(?:the |a |me )?(?:full |final |complete )?(?:answer|solution|last step|final step)\b|"
                           r"\b(?:don.t|do not) solve\b", re.I)
 VISUAL = re.compile(r"\b(?:sign chart|chart|diagram|drawing|graph|picture|plot|sketch|table)\b", re.I)
 REPEAT_GRAPH = re.compile(r"\b(?:graph|plot|sketch|draw|see|show)\s+(?:me\s+)?"
@@ -243,6 +247,45 @@ def route_question(question, section):
     return section, None
 
 
+def scoped_passage(text, letter):
+    """Keep shared givens and the requested part. Some labels share one sentence."""
+    labels = course_index.part_labels(text)
+    if letter not in labels:
+        return text
+    stem = text[:labels["a"]].strip()
+    if stem and not stem.endswith((".", ":", "?", "!", r"\]", r"\)")):
+        # E.g. "How fast are (a) the tip and (b) the base moving?"
+        return text
+    target = course_index.part_text(text, letter)
+    needed = set(re.findall(r"(?<!\w)\(([a-z])\)", target[3:], re.I))
+    if letter != "a" and re.search(r"\b(?:previous part|your (?:previous )?(?:answer|result) above)\b", target, re.I):
+        needed.add(chr(ord(letter) - 1))
+    included = [course_index.part_text(text, label) for label in labels if label in needed or label == letter]
+    return " ".join(piece for piece in [stem, *included] if piece)
+
+
+def previous_part(question, history, section, reference):
+    """Retain a part for a continuation on this exact exercise; an explicit reset ends it."""
+    whole = r"\b(?:all (?:the )?parts|(?:entire|whole) (?:exercise|problem|example)|(?:next|other|different) part)\b"
+    if reference or re.search(whole, question, re.I):
+        return ""
+    direct_continuation = WORKED_REQUEST.search(question) and re.search(
+        r"\b(?:it|this|that|the (?:full |complete |worked )?(?:answer|calculation|solution|result))\b", question, re.I)
+    if not (course_index.CONTEXT.search(question) or course_index.CHECK_WORK.search(question) or
+            course_index.STILL_STUCK.search(question) or direct_continuation or
+            (course_index.MATH_REPLY.fullmatch(question) and re.search(r"[\d=+*/^−²³-]", question)) or
+            course_index.STEP_REQUEST.search(question)):
+        return ""
+    for turn in reversed(history):
+        if turn["section"] != section or re.search(whole, turn["question"], re.I):
+            break
+        prior_ref = course_index.problem_reference(turn["question"])
+        letter = course_index.requested_part(turn["question"], prior_ref)
+        if letter or prior_ref:
+            return letter
+    return ""
+
+
 def generate(question, section, keys, history=(), book=None, part="", open_reading=None, starter=False):
     if not keys:
         return {"answer": NO_EVIDENCE, "sources": []}
@@ -268,6 +311,11 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
         statement = course_index.part_text(excerpts[0]["text"], part)
         if statement:
             prompt["requested_part"] = statement
+            source = excerpts[0]
+            source["text"] = scoped_passage(source["text"], part)
+            if solution := source.pop("worked_solution", ""):
+                if part in course_index.part_labels(solution):
+                    source["worked_solution"] = scoped_passage(solution, part)
     if VISUAL.search(question):
         prompt["visual_guidance"] = ("If asked to show a chart or table, give the labeled entries in this reply. "
                                      "For a sign chart use intervals and factor signs to determine each sign. "
@@ -282,8 +330,10 @@ def generate(question, section, keys, history=(), book=None, part="", open_readi
     walkthrough = WORKED_REQUEST.search(question) and not limited
     wants_worked = bool(walkthrough and not one_step)
     if wants_worked:
-        prompt["task"] = ("Give the complete worked answer to the requested part or parts. Use a short chain "
-                          "of equations, justify the essential step and finish with the result. Omit a follow-up question.")
+        prompt["task"] = ("Give the complete worked answer now. Use passage 1 for the assigned givens and requested "
+                          "part. A printed answer key is optional: derive the result yourself using course methods. "
+                          "If another passage demonstrates a method, check it against the assigned expression and "
+                          "its domain. Show the essential equalities and state the result. Omit a follow-up question.")
     elif walkthrough and one_step:
         prompt["task"] = "Demonstrate only the requested step with the exercise's givens. Leave the rest to the student."
     elif history and course_index.STILL_STUCK.search(question):
@@ -473,6 +523,7 @@ def course_reply(question, payload):
     if ref or part or viewing or simple_help or use_new_view:
         history = [turn for turn in history if turn["section"] == primary]
     exercise = book[primary]
+    part = part or previous_part(question, history, primary, ref)
     supporting = ""
     exercise_context = ""
     if course_index.NUMBERED_HEADING.match(exercise["title"]):
@@ -491,6 +542,10 @@ def course_reply(question, payload):
     starter = simple_help or bool(ref and course_index.wants_exercise_start(question))
     focus = part or ("a" if starter and "a" in course_index.part_labels(book[primary]["text"]) else "")
     result = generate(question, primary, keys, history, book, focus, open_reading=location, starter=starter)
+    if (focus and result["answer"] not in (NO_EVIDENCE, ASK_FOR_EXAMPLE)
+            and course_index.part_text(SOLUTION_MARKER.split(exercise["text"], maxsplit=1)[0], focus)):
+        source = source_links([primary], book)[0]
+        result["answerFocus"] = {"title": source["title"], "href": source["href"], "part": focus}
     # In a worked solution the assignment itself may ask for a sketch.
     if part and WORKED_REQUEST.search(question) and not (requests_hint(question) or LIMITED_HELP.search(question)):
         task = course_index.part_text(SOLUTION_MARKER.split(exercise["text"], maxsplit=1)[0], part)

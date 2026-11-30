@@ -9,8 +9,18 @@
   const walkVerb = new RegExp(routing.walkVerb, "i");
   const script = document.currentScript;
   const endpoint = script.dataset.endpoint;
-  const address = location.pathname.match(/(?:^|\/)((?:lectures|supplements)\/[\w.-]+\.html)$/);
-  const page = address?.[1] || script.dataset.page;
+  function pageAtAddress() {
+    // The shareable one-file preview embeds its scripts. Published pages load
+    // this asset from assets/ask-notes, which also identifies the book root.
+    if (!script.src) return script.dataset.page;
+    const root = new URL("../../", script.src);
+    if (root.origin !== location.origin || !location.pathname.startsWith(root.pathname)) return "";
+    const path = location.pathname.slice(root.pathname.length).replace(/\/$/, "");
+    if (!path || path === "index" || path === "index.html") return "index.html";
+    if (!/^(?:(?:lectures|supplements)\/[\w-]+|lecture-pdfs)(?:\.html)?$/.test(path)) return "";
+    return path.endsWith(".html") ? path : path + ".html";
+  }
+  const page = pageAtAddress();
   if (!page) return;
   const relatedRates = page === "lectures/related-rates.html";
 
@@ -265,6 +275,26 @@
         const numbered = /^(?:(example|practice(?: problem)?|exercise|problem|question)\s+(\d+)\b|(\d+)[.)]\s+)/i.exec(title);
         topics.set(key, {node, title, numbered});
       }
+      const labels = JSON.parse(script.dataset.exercises || "{}");
+      for (const [anchor, entries] of Object.entries(labels)) {
+        const parent = anchor ? page + "#" + anchor : page;
+        const owner = topics.get(parent)?.node;
+        if (!owner) continue;
+        const found = new Map();
+        for (const node of owner.querySelectorAll("p, li")) {
+          if (node.tagName === "LI" && node.querySelector("p")) continue;
+          if ((node.closest("section[id]") || main) !== owner) continue;
+          const label = /^(Example|Practice(?: problem)?|Exercise|Problem)\s+(\d+)\b/i.exec(node.textContent.trim())?.[0];
+          if (label) found.set(label, found.has(label) ? null : node);
+        }
+        for (const [label, suffix] of Object.entries(entries)) {
+          const node = found.get(label);
+          if (!node || !suffix) continue;
+          node.id ||= (anchor || "reading") + "-ask-" + suffix;
+          const numbered = /^(example|practice(?: problem)?|exercise|problem)\s+(\d+)/i.exec(label);
+          topics.set(parent + "::" + suffix, {node, title:label + " · " + topics.get(parent).title, numbered, parent});
+        }
+      }
     }
     if (!topics.has(firstTopic)) return;
     const pageTitle = document.querySelector("main h1")?.textContent.trim() || topics.get(firstTopic).title;
@@ -344,9 +374,13 @@
       composer.field.focus({preventScroll:true});
     }
 
+    function courseKey(key) {
+      return relatedRates && topics.has(key) ? page + "#" + key : key;
+    }
+
     function remember(question, text, section) {
       if (!section || !text) return;
-      if (relatedRates && topics.has(section)) section = page + "#" + section;
+      section = courseKey(section);
       const turn = {question:question.slice(0,450), answer:text.slice(0,1600), section};
       history.push(turn);
       if (history.length > 3) history.shift();
@@ -609,7 +643,7 @@
       answer.replaceChildren(element("p", "Reading your question…"));
       present();
       try {
-        const data = await chat.ask(question, section, history, code, page, view, previousView);
+        const data = await chat.ask(question, courseKey(section), history, code, page, courseKey(view), courseKey(previousView));
         if (pending !== request) return;
         if (rememberOnSuccess !== undefined) chat.access.accept(code, rememberOnSuccess);
         answer.replaceChildren();
@@ -634,10 +668,16 @@
         const suggested = data.suggestedReading || data.related?.[0];
         const readings = [...(data.sources || [])];
         if (suggested) readings.push(suggested);
+        const focus = data.answerFocus;
+        const part = typeof focus?.part === "string" && /^[a-z]$/i.test(focus.part) ? focus.part.toLowerCase() : "";
+        const focused = part && readings.find(source => source.href === focus.href);
+        if (part && !focused && typeof focus.title === "string") answer.append(element("small", focus.title + " · Part (" + part + ")"));
         for (const source of readings) {
-          const label = source === suggested ? "Suggested reading · " + source.title : source.title;
+          const label = (source === suggested ? "Suggested reading · " : "") + source.title +
+            (source === focused ? " · Part (" + part + ")" : "");
           const [path, anchor] = source.href.split("#");
-          const topic = topics.get(relatedRates ? anchor : source.href);
+          const exact = (source.id === 1 || source === focused) && data.section?.startsWith(source.href + "::");
+          const topic = (exact && topics.get(data.section)) || topics.get(relatedRates ? anchor : source.href);
           if (path === page && topic && topic.node.id) cite(topic, topic.node, label);
           else if (/^(?:(?:lectures|supplements)\/[\w.-]+|index|lecture-pdfs)\.html$/.test(path)) {
             const link = element("a", label);
@@ -781,7 +821,7 @@
         });
         hint.addEventListener("click", () => {
           const question = queued?.question || field.value.trim() || "First step";
-          const section = queued?.section || filledReading || getReading();
+          const section = queued?.section || questionTarget(question, currentReading());
           if (relatedRates) show(question, section, true);
           else readPassage(section);
         });
@@ -790,12 +830,18 @@
           reset();
           field.value = draft.question;
           filledReading = draft.section;
+          filledView = draft.view;
           update();
           field.focus({preventScroll:true});
         });
       }
 
-      let suggestion = "", reading = "", dismissed = false, filledReading = "";
+      let suggestion = "", reading = "", dismissed = false, filledReading = "", filledView = "";
+      function questionTarget(question, view) {
+        const ref = numbered(normalized(question));
+        if (ref?.candidates.length === 1) return ref.candidates[0];
+        return filledReading && filledView === view ? filledReading : (chat ? view : getReading());
+      }
       function requestCode(question, section, view) {
         queued = {question, section, view};
         field.value = "";
@@ -837,10 +883,11 @@
         field.placeholder = asked.textContent ? "Ask a follow-up…" : "Ask a question…";
         const raw = normalized(field.value);
         const ref = numbered(raw);
-        reading = ref?.candidates.length === 1 ? ref.candidates[0] : getReading();
+        const visible = getReading();
+        reading = ref?.candidates.length === 1 ? ref.candidates[0] : visible;
         const term = ref ? raw.replace(ref.match[0], "").trim() : raw;
         const topic = topics.get(reading);
-        readingLabel.textContent = reading === page ? pageTitle : pageTitle + " · " + topic.title;
+        readingLabel.textContent = visible === page ? pageTitle : pageTitle + " · " + topics.get(visible).title;
         readingLabel.title = readingLabel.textContent;
         const samples = relatedRates ? prompts(checks[reading]).map(a => a.question) :
           (topic.numbered || /example|practice|problem|sketch/i.test(topic.title)
@@ -861,8 +908,9 @@
       }
       function accept() {
         const ref = numbered(normalized(field.value));
-        field.value = ref && !relatedRates ? ref.label + ". " + suggestion : suggestion;
+        field.value = ref && (chat || !relatedRates) ? ref.label + ". " + suggestion : suggestion;
         filledReading = reading;
+        filledView = currentReading();
         dismissed = true;
         update();
         field.focus({preventScroll:true});
@@ -891,7 +939,7 @@
           return;
         }
         const view = currentReading();
-        const section = filledReading || (chat ? view : getReading());
+        const section = questionTarget(value, view);
         const code = chat?.access?.get();
         if (!chat) {
           if (relatedRates) show(value, section);
@@ -906,23 +954,27 @@
       }};
     }
 
+    let readingHash = location.hash;
     function currentReading() {
-      const line = Math.min(170, innerHeight / 3);
-      // A linked heading can land low in the viewport, especially for the last exercise.
-      if (location.hash) {
-        const anchor = location.hash.slice(1);
-        const key = relatedRates ? anchor : page + "#" + anchor;
-        const target = topics.get(key)?.node;
-        if (target) {
-          const bounds = target.getBoundingClientRect();
-          const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-          if (bounds.top >= 0 && bounds.top < (atEnd ? innerHeight : line + 1)) return key;
-        }
-      }
-      let current = firstTopic;
+      const atEnd = window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const line = atEnd ? innerHeight - 1 : Math.min(170, innerHeight / 3);
+      let inside = firstTopic, last = firstTopic, lastTop = -Infinity;
       for (const [key, topic] of topics) {
         const r = topic.node.getBoundingClientRect();
-        if (r.top <= line && r.bottom >= line) current = key;
+        if (!r.height) continue;
+        // Browsers clamp a fragment jump near the footer. Honor its visible
+        // destination until the student starts scrolling to a different passage.
+        if (atEnd && readingHash && readingHash === "#" + topic.node.id && r.top >= 0 && r.top < innerHeight) return key;
+        if (topic.parent || key === page || r.top > line) continue;
+        if (r.top >= lastTop) { lastTop = r.top; last = key; }
+        if (r.bottom >= line) inside = key;
+      }
+      const parent = inside === firstTopic ? last : inside;
+      let current = parent, markerTop = -Infinity;
+      for (const [key, topic] of topics) {
+        if (topic.parent !== parent) continue;
+        const r = topic.node.getBoundingClientRect();
+        if (r.height && r.top <= line && r.top >= markerTop) { current = key; markerTop = r.top; }
       }
       return current;
     }
@@ -958,6 +1010,7 @@
         }
         target.tabIndex = -1;
         window.history.replaceState(null, "", link.hash);
+        readingHash = link.hash;
         target.focus({preventScroll: true});
         target.scrollIntoView({block:"center"});
         const panelRect = popup.getBoundingClientRect(), sourceRect = target.getBoundingClientRect();
@@ -981,7 +1034,7 @@
       activeTopic = section;
       asked.textContent = topic.title;
       answer.replaceChildren(element("small", "From the open notes"));
-      const paragraph = [...topic.node.querySelectorAll("p")].find(p => p.textContent.trim().length > 55);
+      const paragraph = topic.parent ? topic.node : [...topic.node.querySelectorAll("p")].find(p => p.textContent.trim().length > 55);
       if (paragraph) excerpt(paragraph);
       cite(topic, topic.node);
       present();
@@ -1196,6 +1249,16 @@
       if (e.key === "Escape") { e.preventDefault(); hidePanel(); }
     });
     let pendingScroll = false;
+    const followFragment = () => { readingHash = location.hash; if (popup.open) composer.update(); };
+    window.addEventListener("hashchange", followFragment);
+    window.addEventListener("popstate", followFragment);
+    window.addEventListener("pageshow", followFragment);
+    const scrollIntent = event => { if (!popup.contains(event.target)) readingHash = ""; };
+    window.addEventListener("wheel", scrollIntent, {passive:true});
+    window.addEventListener("touchmove", scrollIntent, {passive:true});
+    window.addEventListener("keydown", event => {
+      if (["PageDown", "PageUp", "End", "Home", "ArrowDown", "ArrowUp", " "].includes(event.key)) scrollIntent(event);
+    });
     window.addEventListener("scroll", () => {
       if (pendingScroll || !popup.open || (!chat && activeTopic)) return;
       pendingScroll = true;

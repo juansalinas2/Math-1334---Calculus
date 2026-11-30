@@ -1,0 +1,65 @@
+[
+  {
+    "id": "W01",
+    "view": "lectures/exam-3-review.html#from-a-formula-to-a-graph",
+    "question": "solution to problem 12 a",
+    "target": "lectures/exam-3-review.html#products-and-powers",
+    "math": "Evaluate the review's limit of x ln(1+1/x) at positive infinity. Obtain 1 through a valid justified change of form, substitution, inequality or derivative argument.",
+    "teaching": "Deliver the worked reasoning and result for (a) in this turn, without requiring another exchange, covering other subparts or substituting a hint.",
+    "visual": null
+  },
+  {
+    "id": "W02",
+    "view": "lectures/exam-3-review.html#products-and-powers",
+    "question": "Could I get the full solution to #12b?",
+    "target": "lectures/exam-3-review.html#products-and-powers",
+    "math": "For (cos x)^(1/x²) at zero, establish that ln(cos x)/x² tends to -1/2 and exponentiate, or use an equivalent valid argument for exp(-1/2).",
+    "teaching": "Show how the power is evaluated and finish part (b) in this reply. A bare result, a hint, or a different subpart does not meet the request.",
+    "visual": null
+  },
+  {
+    "id": "W03",
+    "view": "lectures/13-trigonometric-derivatives.html#trigonometric-notation-we-will-use",
+    "question": "solution to example 12 please",
+    "target": "lectures/13-trigonometric-derivatives.html#second-derivatives-and-tangent-slopes::2",
+    "math": "For f(x)=-2 sin x at x=0, compute f(0)=0 and f'(0)=-2 and use the point and slope to get y=-2x.",
+    "teaching": "Work the current lecture's tangent-line example in this turn. Use both the point and slope; accept any equivalent concise presentation.",
+    "visual": null
+  },
+  {
+    "id": "W04",
+    "view": "lectures/08-exam-practice.html#problem-4",
+    "question": "what's the solution to 6b?",
+    "target": "lectures/08-exam-practice.html#problem-6",
+    "math": "The matching one-sided limits give a two-sided limit of 3. Since f(2)=-1 differs from 3, f is discontinuous there; redefine f(2)=3 to repair it.",
+    "teaching": "Diagnose the false continuity claim and give the repair in the current review's part (b), without asking the student to rediscover the answer.",
+    "visual": null
+  },
+  {
+    "id": "W05",
+    "view": "lectures/related-rates.html#boat",
+    "question": "what's the solution to 6b?",
+    "target": "lectures/related-rates.html#cone",
+    "math": "For the filling cone, r=h/3 gives V=pi h³/27. Thus dV/dt=pi h²(dh/dt)/9. At h=3 and dV/dt=pi, the water rises at 1 m/min, or give equivalent derivation.",
+    "teaching": "Work the filling case in part (b) through its signed rate with units, using this lecture's givens. It is fine to reuse part (a)'s formula.",
+    "visual": null
+  },
+  {
+    "id": "W06",
+    "view": "lectures/exam-3-review.html#optimization-a-printed-flyer",
+    "question": "Please solve 7(b) and explain why those dimensions use the least paper overall.",
+    "target": "lectures/exam-3-review.html#optimization-a-printed-flyer",
+    "math": "With printed width x>0 and printed height 96/x, minimize (x+4)(96/x+6), or an equivalent model. Find outer dimensions 12 by 18 cm. Show globality, for example via the derivative sign on the entire domain or positive second derivative throughout.",
+    "teaching": "Distinguish printed and outer dimensions, show the calculation and explain the global minimum as requested. An isolated critical point alone is insufficient. Equivalent valid variables and methods earn credit.",
+    "visual": null
+  },
+  {
+    "id": "W07",
+    "view": "lectures/exam-3-review.html#choosing-a-limit-method",
+    "question": "Just one hint for 11(c). I don't want the value yet.",
+    "target": "lectures/exam-3-review.html#choosing-a-limit-method",
+    "math": "For (1-cos(2x))/x² as x tends to 0, give one mathematically valid first move, such as the half-angle identity, or verifying 0/0 and trying l'Hospital. Do not give the limit value.",
+    "teaching": "Give one concrete starting move at the student's requested level. Leave subsequent calculation and the numerical result to the student.",
+    "visual": null
+  }
+]

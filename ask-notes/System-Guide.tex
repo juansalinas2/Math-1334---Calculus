@@ -26,7 +26,7 @@
 \newcommand{\book}{https://juansalinas2.github.io/Math-1334---Calculus}
 \begin{document}
 \pdfbookmark[0]{Try Ask}{mark-start}
-\topline{Instructor's practical guide \quad / \quad 29 November 2026}
+\topline{Instructor's practical guide \quad / \quad 30 November 2026}
 \titleline{Ask the Notes}
 {\large How a student’s question becomes a short, cited calculus explanation.\par}
 \hd{Try one conversation}
@@ -35,7 +35,7 @@ Open \lnk{\book/lectures/exam-3-review.html\#products-and-powers}{Exam 3 review,
 \textbf{What you type}&\textbf{What a useful reply does}\\\midrule
 \emph{Just a hint for 12(c).}&Sets \(y=x^{1/x}\) and suggests taking \(\ln y\). Leaves you to form the quotient.\\
 \emph{I got zero for the logarithm. Does that make the original limit zero?}&Confirms what zero measures, then finishes the correction. If \(\ln y\to0\), then \(y=e^{\ln y}\to e^0=1\).\\}
-\textbf{Change the conditions.} Scroll to problem 9 and ask \emph{What page am I on?} The reply should name Exam 3 review and the current heading. Use \textbf{New question} to clear the conversation. A student can refer to an earlier answer while looking at another exercise.
+\textbf{Try a different view.} Scroll to problem 9 and select \textbf{New question}. Ask \emph{Solution to problem 12 a}. The citation should lead to 12(a) and the reply should finish the limit. With \(t=1/x\), it becomes \(\lim_{t\to0^+}\ln(1+t)/t=1\). Then ask \emph{What page am I on?} The panel should identify the heading still on screen.
 \hd{What you built}
 This is retrieval-augmented generation (RAG). Your course supplies the exercise, notation and worked examples at question time. A language model uses those passages and the student's recent work to compose a reply. Retrieval changes what the model can read for this question. Teaching instructions change how it uses that evidence. The model’s learned weights stay fixed.
 \hd{Use this guide}
@@ -68,11 +68,11 @@ Explain cost and quality&\jump{evidence}{A budget and an evaluation}\hfill\pager
 \end{center}
 
 \hd{Follow one request}
-\textbf{1. Carry the page.} For \emph{Help with 8}, the browser sends the question, page and heading in view. It can also send the preceding view and up to three recent exchanges. The shared class code travels in a request header.
+\textbf{1. Carry the page.} The browser sends the open page and heading with each question, plus up to three recent exchanges. The heading describes where the student is reading. A question can name another problem on that page.
 
-\textbf{2. Resolve the exercise.} Lambda verifies the code and checks the supplied page against its book. On Exam 3 review it finds the folding-box exercise. A missing number prompts for the heading or first line. For a concept question, the search ranks passages using word rarity, titles and reading context.
+\textbf{2. Resolve the exercise.} Lambda verifies the code and checks the supplied page against its book. On Exam 3 review, a request for 12(a) selects the limit in that subpart even while problem 9 is on screen. \emph{What page am I on?} reports the current reading. A missing number prompts for the heading or first line. For a concept question, the search ranks passages using word rarity, titles and reading context.
 
-\textbf{3. Return the answer.} When generation is needed, the model receives the exercise, teaching instructions and up to one supporting passage. If the question identifies a course rule, Ask can trace it to \lnk{\book/supplements/theorems.html}{Theorems and rules}. Lambda returns the answer and links from the course index. The browser displays the math. If the model allowance is exhausted, students can still read the notes.
+\textbf{3. Return the answer.} In one Bedrock call, the tutor gets the shared givens, requested part, teaching instructions and up to one supporting passage. It can work from the statement when the notes omit a solution. If the question identifies a course rule, Ask can trace it to \lnk{\book/supplements/theorems.html}{Theorems and rules}. Lambda returns the answer and links from the course index. The browser displays the math. If the model allowance is exhausted, students can still read the notes.
 
 \hd{Locate the diagram in AWS}
 In the AWS console, choose Oregon, open \emph{CloudFormation}, choose \file{math1334-ask-notes}, then open \emph{Resources}. \emph{Api} is the gateway, \emph{Answer} is the function that runs your Python code, and \emph{Quota} and \emph{Responses} are the two tables. \emph{Outputs} lists the public endpoint that the website calls.
@@ -190,7 +190,7 @@ git rev-parse --short HEAD
 python3 ask-notes/deploy.py --published-notes --metered \
   --verify-feedback --class-code-file ~/.math1334-class-code
 \end{verbatim}}
-On first setup the script can create a private code file. For updates, confirm the path contains the original code before deploying so students keep access. After deployment, the script checks the heading of Exam 3 problem 8 and the two branches of problem 9(e) on either side of \(x=1\). Both run without Bedrock. It then asks about the ladder and verifies the generated reply’s citation. On a new stack, copy its printed endpoint into \file{ask-notes/pilot-endpoint.txt} and publish Pages. The feedback check submits, reads and removes synthetic examples.
+On first setup the script can create a private code file. For updates, confirm the path contains the original code before deploying so students keep access. After deployment, the script checks the heading of Exam 3 problem 8 and the two branches of problem 9(e) on either side of \(x=1\). Both run without Bedrock. It then checks the ladder citation and submits \emph{solution to problem 12 a} from problem 9. The script verifies the exercise and part. Read the printed steps and check that the limit equals 1. On a new stack, copy its printed endpoint into \file{ask-notes/pilot-endpoint.txt} and publish Pages. The feedback check submits, reads and removes synthetic examples.
 \step{3}{Check the change through the student panel}
 Open the revised page, start a new question, and name the edited exercise. Follow the citation to the heading and compare the answer with the edited statement. For a teaching change, try a hint and then request the calculation. Check that the second reply reaches the result.
 
@@ -212,25 +212,25 @@ Each generated reply travels through AWS. The application’s feedback table ini
 
 \partpage{evidence}{Cost and evaluation}{Costs, evidence and tradeoffs}
 \hd{What does a month cost?}
-Before each Bedrock call, DynamoDB reserves part of the tutor’s \textbf{\$2 UTC-month model allowance}. Concurrent calls cannot claim the same funds. Reported usage releases the unused portion. An uncertain call keeps its reservation.
+Before each Bedrock call, DynamoDB reserves part of the tutor’s \textbf{\$5 UTC-month model allowance}. Concurrent calls cannot claim the same funds. Reported usage releases the unused portion. An uncertain call keeps its reservation.
 
-Nova uses low reasoning effort within that one call. The output allowance is 1,536 tokens for an ordinary answer and 2,048 for an explicit walkthrough. Both include billed reasoning tokens. Students see only the final answer. \lnk{https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html}{AWS guide to Nova reasoning}.
+Ask uses Nova 2 Lite with low reasoning effort in that one call. The output allowance is 1,536 tokens for an ordinary answer and 2,048 for an explicit walkthrough. Both include billed reasoning tokens. Students see only the final answer. \lnk{https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html}{AWS guide to Nova reasoning}.
 
-\textbf{Worked estimate.} Fourteen live answers used \$0.034389 of model inference at the configured rates. At that sample mean, 50 generated questions a week across the class would cost about
+\textbf{Worked estimate.} In the November 29 Nova 2 Lite sample, 14 live answers used \$0.034389 of inference. At that sample mean, 50 generated questions a week across the class would cost about
 \[
   \frac{\$0.034389}{14}\cdot 50\cdot\frac{52}{12}
   \approx \$0.53 \quad\text{per month for model inference.}
 \]
-Open \emph{Billing and Cost Management}, then \emph{Bills}, to check actual charges. API Gateway, Lambda, logs and storage accrue separately. The \textbf{\$5 AWS Budget} tracks account costs before credits and refunds. Spending can pass the threshold before an alert arrives. The app cutoff covers its modeled inference costs. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets}.
+In \emph{Billing}, use \emph{Bills} for charges and \emph{Budgets} for the \textbf{\$8 account target} before credits and refunds. Open \file{math1334-ask-notes-five-dollars}. Keeping its name preserves the existing budget and subscriptions. The \$3 difference leaves room for API Gateway, Lambda, logs and storage. Total spend can pass \$8 before a billing alert arrives. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets}.
 \hd{What has been tested?}
 From the checkout root, rerun the fixed retrieval benchmark locally.
 {\small\begin{verbatim}
 python3 ask-notes/benchmark/run.py score --split test \
   --output /tmp/ask-retrieval.json
 \end{verbatim}}
-On November 27, the tutor routed \textbf{31 of 35} fixed questions correctly. The first two results contained an accepted passage for 25 of 29 answerable questions. It clarified all six ambiguous or unsupported cases. These previously examined questions now test for regressions.
+The November 27 retrieval check routed \textbf{31 of 35} fixed questions correctly, including six clarifications. This frozen set catches regressions in passage selection.
 
-\textbf{Assess teaching separately.} The free \file{student_acceptance.py} check tests routing for eight student turns. A correct citation is the first check. Test the mathematical claim, the theorem’s hypotheses and what the student’s variables mean. To measure learning, give a similar problem later without help. \lnk{\repo/blob/main/ask-notes/benchmark/student-acceptance.md}{Read the rubric and results}.
+\textbf{Assess the reply.} Seven November 30 prompts include the reported 12(a) question. The model comparison awaits live grading. Keep the existing model until the comparison supports a change. Grade the selected part, mathematics and amount of help. A learning measure would give the student a similar problem afterward without help. \lnk{\repo/blob/main/ask-notes/benchmark/worked-trial-nov30.md}{Worked-answer comparison}\quad\lnk{\repo/blob/main/ask-notes/benchmark/student-acceptance.md}{Earlier audits}.
 \hd{Explain it in an interview}
 \emph{Why one index?} The page disambiguates repeated numbers. One small index travels with the function and avoids an always-on search bill. Conceptual paraphrases with little shared vocabulary are harder to match.
 

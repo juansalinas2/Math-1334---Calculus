@@ -6,6 +6,9 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 
+EXERCISE_NAME = re.compile(r"\b(?:Example|Practice(?: problem)?|Problem|Exercise)\s+\d+\b")
+
+
 def compact(parts):
     return " ".join("".join(parts).split())
 
@@ -55,6 +58,9 @@ class BookPage(HTMLParser):
                     self.handle_data(" Figure from the notes: " + description + " ")
         if tag in ("p", "li", "tr", "td", "br", "summary", "div"):
             self.handle_data(" ")
+        if tag in ("p", "li") and not self.heading:
+            record = self.records[self.sections[-1]]
+            record.setdefault("block_starts", []).append(len(record["text"]))
         if tag == "tr":
             self.row = []
         if tag == "a" and self.href in ("lecture-pdfs.html", "supplements/worksheets.html", "index.html"):
@@ -113,6 +119,19 @@ class BookPage(HTMLParser):
             else:
                 kind = "Course material"
             entry = dict(href=href, title=title, context=page, kind=kind, text=compact(record["text"]))
+            if EXERCISE_NAME.search(entry["text"]):
+                # Offsets in the same whitespace-normalized text consumed by Ask.
+                # A paragraph/list item starts after the space inserted above.
+                fragments = record["text"]
+                starts = [0, *record.get("block_starts", ()), len(fragments)]
+                offset = 0
+                entry["exerciseStarts"] = []
+                for start, end in zip(starts, starts[1:]):
+                    block = compact(fragments[start:end])
+                    if block:
+                        if EXERCISE_NAME.match(block):
+                            entry["exerciseStarts"].append(offset)
+                        offset += len(block) + 1
             if record.get("figures"):
                 entry["figures"] = record["figures"]
             yield entry

@@ -61,6 +61,18 @@ def verify_course(endpoint, code):
     return answer
 
 
+def verify_numbered_solution(endpoint, code):
+    review = "lectures/exam-3-review.html"
+    visible = review + "#from-a-formula-to-a-graph"
+    target = review + "#products-and-powers"
+    result = post(endpoint, code, {"mode": "course", "page": review, "view": visible,
+                                  "section": visible, "question": "solution to problem 12 a", "history": []})
+    focus = result.get("answerFocus") or {}
+    if result.get("section") != target or focus.get("href") != target or focus.get("part") != "a":
+        raise SystemExit("The live tutor did not identify Exam 3 problem 12(a) from the open review page.")
+    return result
+
+
 def verify_submission(endpoint, code, table, key, payload):
     if post(endpoint, code, payload).get("saved") is not True:
         raise SystemExit("The synthetic feedback submission failed.")
@@ -123,9 +135,11 @@ def main():
     print("Checking the review page location and asking one live course question…", flush=True)
     try:
         answer = verify_course(out["Endpoint"], code)
+        numbered = verify_numbered_solution(out["Endpoint"], code)
     except HTTPError as exc:
         raise SystemExit(f"Live test returned HTTP {exc.code}. Check the guide's troubleshooting section.") from exc
     print(answer["answer"])
+    print("Exam 3 review · 12(a):", numbered["answer"])
     if args.verify_feedback:
         note = "Synthetic deployment check. No student data."
         payload = {"share": True, "rating": "helped", "note": note,
