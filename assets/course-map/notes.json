@@ -3,17 +3,17 @@
     "title": "Limit",
     "kind": "Definition",
     "href": "../lectures/02-limits.html",
-    "definition": "The limit of $f$ at $a$ is $L$ if we can make all the nearby outputs as close to $L$ as we want by taking inputs sufficiently close to $a$. The input $a$ itself is excluded.",
+    "definition": "The limit of $f$ at $a$ is $L$ if $f(x)$ stays arbitrarily close to $L$ whenever $x$ is sufficiently close to $a$ and $x\\ne a$.",
     "formula": "$\\lim_{x\\to a}f(x)=L$",
-    "idea": "Follow the graph toward the same input from both sides. If both sides approach the same height, that height is the limit.",
+    "idea": "Trace the graph toward $a$ from both sides. A hole at $a$ does not affect the height approached.",
     "parts": [
       {
         "title": "Defined near a point",
         "kind": "Definition",
         "href": "../lectures/02-limits.html",
-        "definition": "A function is defined near $a$ if its domain contains every point of some open interval about $a$, except possibly $a$ itself.",
+        "definition": "A function is defined near $a$ if it is defined on an open interval about $a$, except possibly at $a$.",
         "formula": "$(a-\\delta,a)\\cup(a,a+\\delta)\\subseteq\\operatorname{dom}(f)\\quad(\\delta>0)$",
-        "idea": "A function can have a hole at $1$ and still have a value at every input just to either side.",
+        "idea": "The fraction $(x^2-1)/(x-1)$ is defined near $1$ even though its denominator vanishes at $1$.",
         "mark": "L",
         "aliases": "defined near a point domain open interval"
       },
@@ -21,9 +21,9 @@
         "title": "Limits and function values",
         "kind": "Example",
         "href": "../lectures/02-limits.html#limits-and-function-values",
-        "definition": "A limit depends on the values at inputs near $a$. Changing $f(a)$ alone leaves the limit unchanged.",
+        "definition": "Changing $f(a)$ alone leaves the limit at $a$ unchanged.",
         "formula": "$\\lim_{x\\to2}g(x)=4,\\qquad g(2)=7$",
-        "idea": "The filled dot gives the value at the point. The heights on either side tell you the limit.",
+        "idea": "The filled point gives $g(2)$. The nearby line gives the limit.",
         "oldSlugs": [
           "nearby-inputs"
         ],
@@ -45,9 +45,9 @@
         "title": "Graph method",
         "kind": "Method",
         "href": "../lectures/08-exam-practice.html#problem-1",
-        "definition": "Follow the graph toward the input from the left and from the right. If both branches approach the same height, that height is the two-sided limit.",
+        "definition": "Read the height the graph approaches from each side of $a$. A common finite height is the two-sided limit.",
         "formula": "$\\lim_{x\\to-1}f(x)=1,\\qquad f(-1)=3$",
-        "idea": "Cover the dot at the input. Trace the graph toward your finger from each side and compare the heights.",
+        "idea": "At $x=-1$, both branches approach the open circle at height $1$.",
         "oldSlugs": [
           "reading-a-limit-from-a-graph"
         ],
@@ -68,9 +68,9 @@
         "title": "Table method",
         "kind": "Method",
         "href": "../lectures/02-limits.html#limits-and-function-values",
-        "definition": "Read the outputs for inputs approaching $a$ from each side. A common trend suggests a value for the limit. A finite table alone cannot establish it.",
+        "definition": "Values of $f(x)$ at inputs approaching $a$ from both sides can suggest a limit. A finite table cannot prove it.",
         "formula": "$x\\to2^-,\\qquad x\\to2^+$",
-        "idea": "Try inputs just below and just above $2$. The outputs give you a limit to test.",
+        "idea": "For $f(x)=(x^2-4)/(x-2)$, inputs $1.99$ and $2.01$ give $3.99$ and $4.01$.",
         "oldSlugs": [
           "target-value"
         ],
@@ -81,9 +81,9 @@
         "title": "Oscillation",
         "kind": "Example",
         "href": "../lectures/03-infinite-limits.html#harder-limits",
-        "definition": "The limit of $\\sin(1/x)$ at zero does not exist. However close $x$ is to zero, some inputs still give $1$ and others give $-1$.",
+        "definition": "The function $\\sin(1/x)$ has no limit at $0$.",
         "formula": "$\\lim_{x\\to0}\\sin(1/x)\\quad\\mathrm{DNE}$",
-        "idea": "Near zero, $\\sin(1/x)$ keeps swinging from $1$ to $-1$, so it never settles on one height.",
+        "idea": "Every interval about $0$ contains inputs giving $1$ and inputs giving $-1$.",
         "symbol": "$\\sin(1/x)$",
         "mark": "\\sin",
         "reasoning": "Arbitrarily close to $0$, some inputs give $\\sin(1/x)=1$ and others give $\\sin(1/x)=-1$. There is no single limiting height.",
@@ -113,17 +113,17 @@
     "title": "One-sided limits",
     "kind": "Definition",
     "href": "../lectures/02-limits.html#one-sided-limits",
-    "definition": "A left-hand limit is the value the outputs approach as $x$ approaches $a$ through smaller inputs. A right-hand limit uses larger inputs.",
+    "definition": "A one-sided limit is the value $f(x)$ approaches as $x$ tends to $a$ through $x<a$ (left) or $x>a$ (right).",
     "formula": "$\\lim_{x\\to a^-}f(x),\\qquad\\lim_{x\\to a^+}f(x)$",
-    "idea": "Approach the input from just one side. The left and right sides can lead to different heights.",
+    "idea": "At a join, each branch determines its own one-sided limit.",
     "parts": [
       {
         "title": "Left- and right-hand limits",
         "kind": "Definition",
         "href": "../lectures/02-limits.html#one-sided-limits",
-        "definition": "In limit notation, the superscript minus means $x$ approaches $a$ from below. The superscript plus means it approaches from above.",
+        "definition": "The superscript minus denotes approach from below. The superscript plus denotes approach from above.",
         "formula": "$x\\to a^-:\\ x<a$\n$x\\to a^+:\\ x>a$",
-        "idea": "In $x\\to0^-$, the minus sign means “approach zero through negative numbers.” Use the formula for that side.",
+        "idea": "For $x\\to0^-$, use the branch defined for negative inputs.",
         "oldSlugs": [
           "from-the-left",
           "from-the-right"
@@ -145,9 +145,9 @@
         "title": "Two-sided limit criterion",
         "kind": "Theorem",
         "href": "../lectures/02-limits.html#one-sided-limits",
-        "definition": "The two-sided limit is $L$ exactly when both one-sided limits equal $L$.",
+        "definition": "The two-sided limit equals $L$ exactly when both one-sided limits equal $L$.",
         "formula": "$\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L$",
-        "idea": "If the left side approaches $2$ and the right side approaches $-3$, there is no single two-sided limit.",
+        "idea": "In the graph, both branches approach $0$ although the filled point is at height $2$.",
         "symbol": "$\\lim_{x\\to a}f(x)=L$",
         "mark": "L",
         "theorems": [
@@ -165,9 +165,9 @@
         "title": "The case method",
         "kind": "Method",
         "href": "../lectures/02-limits.html#one-sided-limits",
-        "definition": "For a piecewise function, compute each one-sided limit using the formula that applies on that side of the joining point.",
-        "formula": "$\\lvert x-2\\rvert=\\begin{cases}-(x-2)&x<2\\\\x-2&x>2\\end{cases}$",
-        "idea": "Just left of $2$, $x-2$ is negative, so its absolute value is $2-x$. Just right of $2$, it is $x-2$.",
+        "definition": "At a joining point, compute each one-sided limit using the formula on that side.",
+        "formula": "$\\lvert x-2\\rvert=\\begin{cases}2-x&x<2\\\\x-2&x\\ge2\\end{cases}$",
+        "idea": "For $x<2$, replacing $|x-2|$ by $2-x$ changes the sign of the quotient in the class example.",
         "symbol": "$\\lvert x-2\\rvert$",
         "mark": "\\lvert x\\rvert",
         "theorems": [
@@ -185,17 +185,17 @@
     "title": "Limit laws",
     "kind": "Theorem",
     "href": "../lectures/04-limit-laws.html#the-limit-laws",
-    "definition": "When two functions have finite limits at the same input, their sums, differences, and products have the corresponding sums, differences, and products as limits. Division also works when the denominator's limit is nonzero.",
+    "definition": "If $f(x)\\to L$ and $g(x)\\to M$ as $x\\to a$, finite limits pass through sums, differences, and products. Quotients also require $M\\ne0$.",
     "formula": "$\\lim_{x\\to a}\\bigl(f(x)+g(x)\\bigr)=L+M$",
-    "idea": "If two functions approach known numbers, you can add their limits to find the limit of their sum.",
+    "idea": "For a polynomial, these laws reduce the limit to substitution.",
     "parts": [
       {
         "title": "Constants, sums, and differences",
         "kind": "Rule",
         "href": "../lectures/04-limit-laws.html#the-limit-laws",
-        "definition": "A constant has itself as its limit, and $x$ approaches $a$ as $x\\to a$. Finite limits can be added, subtracted, and multiplied by constant factors.",
-        "formula": "$\\lim_{x\\to a}c=c,\\qquad\\lim_{x\\to a}x=a$\n$\\lim_{x\\to a}cf(x)=cL$",
-        "idea": "Take the limit of each term, then add or subtract. A constant keeps its value.",
+        "definition": "Suppose $f(x)\\to L$ and $g(x)\\to M$ as $x\\to a$, with $L,M$ finite. Limits preserve sums, differences, and constant multiples.",
+        "formula": "$f(x)\\pm g(x)\\to L\\pm M,\\qquad cf(x)\\to cL$\n$\\lim_{x\\to a}c=c,\\qquad\\lim_{x\\to a}x=a$",
+        "idea": "As $x\\to2$, the term $-2x$ tends to $-4$.",
         "oldSlugs": [
           "constants-and-linearity"
         ],
@@ -212,9 +212,9 @@
         "title": "Products and quotients",
         "kind": "Rule",
         "href": "../lectures/04-limit-laws.html#the-limit-laws",
-        "definition": "If $f(x)\\to L$ and $g(x)\\to M$ at the same input, their product tends to $LM$. Their quotient tends to $L/M$ when $M\\ne0$.",
+        "definition": "If $f(x)\\to L$ and $g(x)\\to M$ as $x\\to a$, with $L,M$ finite, their product tends to $LM$. Their quotient tends to $L/M$ if $M\\ne0$.",
         "formula": "$\\lim_{x\\to a}f(x)g(x)=LM$\n$\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\frac{L}{M}\\quad(M\\ne0)$",
-        "idea": "Multiply the two limits for a product. For a quotient, check that the bottom limit is nonzero before dividing.",
+        "idea": "A denominator tending to zero requires a separate limit calculation.",
         "oldSlugs": [
           "products",
           "quotients"
@@ -230,9 +230,9 @@
         "title": "Powers and roots",
         "kind": "Rule",
         "href": "../lectures/04-limit-laws.html#the-limit-laws",
-        "definition": "Positive integer powers and roots preserve finite limits wherever the roots are defined.",
+        "definition": "If $f(x)\\to L$ and $n$ is a positive integer, powers and $n$th roots preserve the limit. For even roots, require $f(x)\\ge0$ near $a$ and $L\\ge0$.",
         "formula": "$\\lim_{x\\to a}(f(x))^n=L^n$\n$\\lim_{x\\to a}\\sqrt[n]{f(x)}=\\sqrt[n]{L}$",
-        "idea": "For a square root, start inside. If the inside stays nonnegative and approaches $9$, the root approaches $3$.",
+        "idea": "If $f(x)\\to9$, then $\\sqrt{f(x)}\\to3$.",
         "symbol": "$\\sqrt[n]{L}$",
         "mark": "\\sqrt[n]{L}",
         "theorems": [
@@ -258,17 +258,17 @@
     "title": "Squeeze theorem",
     "kind": "Theorem",
     "href": "../lectures/05-squeeze-theorem.html#the-squeeze-theorem",
-    "definition": "If a function lies between a lower and an upper bound near $a$, and both bounds tend to $L$, then the function tends to $L$.",
+    "definition": "If $\\ell(x)\\le f(x)\\le u(x)$ near $a$ and both bounds tend to $L$ as $x\\to a$, then $f(x)\\to L$.",
     "formula": "$\\ell(x)\\le f(x)\\le u(x)$\n$\\ell(x),u(x)\\to L\\quad\\Longrightarrow\\quad f(x)\\to L$",
-    "idea": "If a graph stays between two curves that approach the same height, it must approach that height too.",
+    "idea": "Near $a$, the upper and lower bounds both approach the same height. The graph between them must follow.",
     "parts": [
       {
         "title": "Squeezing an oscillating function",
         "kind": "Example",
         "href": "../lectures/05-squeeze-theorem.html#the-squeeze-theorem",
-        "definition": "The graph of $x^2\\sin(1/x)$ lies between $-x^2$ and $x^2$. Both bounds approach zero, so the function also approaches zero.",
+        "definition": "For $x\\ne0$, the bounds $-x^2$ and $x^2$ squeeze $x^2\\sin(1/x)$ to zero as $x\\to0$.",
         "formula": "$-x^2\\le x^2\\sin(1/x)\\le x^2$",
-        "idea": "The waves of $x^2\\sin(1/x)$ fit between $-x^2$ and $x^2$. Both bounds shrink to zero.",
+        "idea": "Sine keeps oscillating, but the factor $x^2$ makes the peaks and troughs approach zero.",
         "oldSlugs": [
           "bounds",
           "common-limit"
@@ -291,9 +291,9 @@
         "title": "The fundamental trigonometric limit",
         "kind": "Theorem",
         "href": "../lectures/05-squeeze-theorem.html#the-fundamental-trigonometric-limit",
-        "definition": "For an angle measured in radians, sine divided by its argument tends to one as the angle tends to zero.",
+        "definition": "As $\\theta\\to0$ in radians, $\\sin\\theta/\\theta$ tends to $1$.",
         "formula": "$\\lim_{\\theta\\to0}\\frac{\\sin\\theta}{\\theta}=1$",
-        "idea": "For a small angle in radians, its sine is close to the angle itself. Their ratio approaches $1$.",
+        "idea": "For small angles, the sine is approximately the angle itself.",
         "oldSlugs": [
           "trigonometric-limits"
         ],
@@ -315,9 +315,9 @@
         "title": "Match the argument",
         "kind": "Method",
         "href": "../lectures/05-squeeze-theorem.html#trigonometric-limits",
-        "definition": "To use the sine limit, put the same expression inside sine and in the denominator. Account for any extra factor outside the quotient.",
+        "definition": "To use the sine limit, write the quotient as $\\sin u/u$ times the remaining factor, with $u\\to0$.",
         "formula": "$\\frac{\\sin(5x)}{2x}=\\frac52\\,\\frac{\\sin(5x)}{5x}$",
-        "idea": "To use the sine limit, match the angle downstairs. For $\\sin(5x)$, you want $5x$ in the denominator.",
+        "idea": "Here $u=5x$. The sine quotient tends to $1$, leaving $5/2$.",
         "symbol": "$\\frac{\\sin(5x)}{5x}$",
         "mark": "5x",
         "theorems": [
@@ -343,17 +343,17 @@
     "title": "Continuity",
     "kind": "Definition",
     "href": "../lectures/06-continuity.html#continuity-at-a-point",
-    "definition": "A function is continuous at $a$ when its value $f(a)$ exists and the outputs approach that value as $x$ approaches $a$.",
+    "definition": "A function $f$ is continuous at $a$ if its limit at $a$ exists and equals $f(a)$.",
     "formula": "$\\lim_{x\\to a}f(x)=f(a)$",
-    "idea": "At a continuous point, the height you approach from either side is the height of the filled dot.",
+    "idea": "At a continuous point, substitution gives the limit.",
     "parts": [
       {
         "title": "Check the value and the limit",
         "kind": "Method",
         "href": "../lectures/06-continuity.html#continuity-at-a-point",
-        "definition": "At an interior point $a$, compare the left-hand limit, the right-hand limit, and the value $f(a)$. The function is continuous there exactly when all three exist and agree.",
+        "definition": "At an interior point, continuity requires both one-sided limits and the function value to exist and agree.",
         "formula": "$\\lim_{x\\to-1/2}f(x)=-\\frac72\\ne-3=f(-\\tfrac12)$",
-        "idea": "Find the value at the point, then the height nearby. A mismatch means the function has a break there.",
+        "idea": "Here assigning $f(-\\tfrac12)=-\\tfrac72$ would make the function continuous there.",
         "oldSlugs": [
           "point-value",
           "matching-limit"
@@ -368,9 +368,9 @@
         "title": "One-sided continuity",
         "kind": "Definition",
         "href": "../lectures/06-continuity.html#one-sided-continuity",
-        "definition": "A function is right-continuous at $a$ when its right-hand limit equals $f(a)$. It is left-continuous when its left-hand limit equals $f(a)$.",
+        "definition": "A function is right-continuous at $a$ if its right-hand limit equals $f(a)$. Left-continuity uses the left-hand limit.",
         "formula": "$\\lim_{x\\to a^+}f(x)=f(a)\\quad\\text{(right)}$\n$\\lim_{x\\to a^-}f(x)=f(a)\\quad\\text{(left)}$",
-        "idea": "The graph of $\\sqrt{x}$ starts at zero. To check continuity there, approach from the right.",
+        "idea": "At $0$, the graph of $\\sqrt{x}$ approaches its endpoint from the right.",
         "oldSlugs": [
           "one-sided-and-endpoint-continuity"
         ],
@@ -384,18 +384,18 @@
         "title": "Continuity on an interval",
         "kind": "Definition",
         "href": "../lectures/06-continuity.html#one-sided-continuity",
-        "definition": "A function is continuous on an interval if it is continuous at every interior point, right-continuous at an included left endpoint, and left-continuous at an included right endpoint.",
+        "definition": "Continuity on an interval means continuity at each interior point and one-sided continuity from within at each included endpoint.",
         "formula": "$a<x<b:\\quad\\lim_{t\\to x} f(t)=f(x)$\n$[a,b]:\\quad\\lim_{t\\to a^+}f(t)=f(a),\\quad\\lim_{t\\to b^-}f(t)=f(b)$",
-        "idea": "Check both sides at interior points. At an included endpoint, approach from inside the interval.",
+        "idea": "On $[a,b]$, approach $a$ from the right and $b$ from the left.",
         "mark": "f(a)"
       },
       {
         "title": "Choosing constants for continuity",
         "kind": "Method",
         "href": "../lectures/06-continuity.html#problems-choosing-constants-for-continuity",
-        "definition": "At an interior joining point, set the two one-sided limits equal to the assigned value.",
+        "definition": "At an interior join, choose the constants so both one-sided limits equal the assigned value.",
         "formula": "$P(x)=\\begin{cases}\\dfrac{x^2-4}{x-2},&x<2\\\\ b,&x=2\\\\ mx-1,&x>2\\end{cases}$",
-        "idea": "At the join, set the left limit, the assigned value, and the right limit equal. Solve for the missing constants.",
+        "idea": "At $x=2$, the left branch tends to $4$ and the right branch tends to $2m-1$. Thus $4=b=2m-1$.",
         "oldSlugs": [
           "joining-two-pieces"
         ],
@@ -410,9 +410,9 @@
         "title": "Operations and composition",
         "kind": "Rule",
         "href": "../lectures/06-continuity.html#continuity-and-composition",
-        "definition": "Sums, products, quotients, powers, and roots of continuous functions are continuous wherever defined. If $g(x)\\to L$ and $F$ is continuous at $L$, pass the limit through $F$ wherever the composition is defined near $a$.",
+        "definition": "Sums, differences, products, quotients, integer powers, and roots preserve continuity on their domains. A composition of continuous functions is continuous on its domain.",
         "formula": "$\\lim_{x\\to a}F(g(x))=F(L)$",
-        "idea": "For a function inside another function, find the inner limit first. Substitute it if the outer function is continuous there.",
+        "idea": "If $g(x)\\to L$ and $F$ is continuous at $L$, substitute $L$ into $F$ wherever the composition is defined near $a$.",
         "symbol": "$F(g(x))$",
         "mark": "f\\circ g",
         "theorems": [
@@ -436,17 +436,17 @@
     "title": "Intermediate Value Theorem",
     "kind": "Theorem",
     "href": "../lectures/07-intermediate-value.html#the-intermediate-value-theorem",
-    "definition": "If $f$ is continuous on $[a,b]$, it takes every value between $f(a)$ and $f(b)$ at least once on that interval.",
+    "definition": "If $f$ is continuous on $[a,b]$, then for every $N$ between $f(a)$ and $f(b)$ there is a $c\\in[a,b]$ with $f(c)=N$.",
     "formula": "$f(c)=N,\\qquad c\\in[a,b]$",
-    "idea": "A continuous graph from height $-2$ to height $12$ must pass through every height in between, including zero.",
+    "idea": "Every horizontal line between the endpoint heights meets the graph.",
     "parts": [
       {
         "title": "Does the equation have a solution?",
         "kind": "Example",
         "href": "../lectures/07-intermediate-value.html#the-intermediate-value-theorem",
-        "definition": "If a continuous function has endpoint values of opposite signs, it has a zero between the endpoints.",
+        "definition": "If $f$ is continuous on $[a,b]$ and $f(a)$ and $f(b)$ have opposite signs, then $f(c)=0$ for some $c\\in(a,b)$.",
         "formula": "$f(0)=-2<0<12=f(2)$",
-        "idea": "Look for two inputs where the outputs have opposite signs. A graph continuous between them must cross the horizontal axis.",
+        "idea": "For the polynomial in class, $0$ lies between $f(0)$ and $f(2)$, so a root lies between $0$ and $2$.",
         "oldSlugs": [
           "a-zero",
           "intermediate-height"
@@ -463,12 +463,12 @@
         "title": "Home to campus and back",
         "kind": "Example",
         "href": "../lectures/07-intermediate-value.html#the-intermediate-value-theorem",
-        "definition": "Consider two continuous trips along the same route, one in each direction over the same hour. The travelers must occupy the same position at some common elapsed time.",
-        "formula": "$f(c)=0$",
-        "idea": "Imagine replaying the outbound and return trips together. The travelers swap ends of the same route, so at some instant they must meet.",
+        "definition": "Two continuous trips take the same route in opposite directions over equal times. At some common elapsed time, the positions agree.",
+        "formula": "$f(t)=p_{\\mathrm{out}}(t)-p_{\\mathrm{back}}(t),\\qquad f(c)=0$",
+        "idea": "Subtract the positions measured along the route. Their difference changes sign between departure and arrival.",
         "symbol": "$f(c)=0$",
         "mark": "0",
-        "reasoning": "The difference of the two positions is continuous and has opposite signs at the ends of the hour. The IVT gives a time when the difference is zero, so the travelers are at the same place the same number of minutes after seven.",
+        "reasoning": "The position difference is continuous and changes sign. By the IVT it vanishes at some $c$, so both trips pass the same spot $c$ units of time after departure.",
         "theorems": [
           "limits-ivt"
         ]
@@ -480,7 +480,7 @@
       "alt": "A horizontal line at height N lies between the endpoint heights. It intersects the continuous graph above an input marked c.",
       "prompt": "For a continuous function on $[a,b]$, why must the graph reach a height $N$ between $f(a)$ and $f(b)$?",
       "placement": "solution",
-      "reasoning": "The Intermediate Value Theorem gives an input $c\\in[a,b]$ with $f(c)=N$. On the diagram, the line at height $N$ meets the curve above $c$."
+      "reasoning": "The line $y=N$ meets the curve at $(c,N)$ for some $c\\in[a,b]$. Thus $f(c)=N$."
     },
     "mark": "N",
     "theorems": [
@@ -491,24 +491,24 @@
     "title": "Extreme Value Theorem",
     "href": "../lectures/18-maxima-and-minima.html#extreme-value-theorem",
     "kind": "Theorem",
-    "definition": "A continuous function on a closed interval $[a,b]$ reaches both a smallest value and a largest value somewhere on the interval, possibly at an endpoint.",
-    "formula": "$f(u)\\le f(x)\\le f(v)\\qquad (x\\in[a,b])$",
-    "idea": "A continuous graph on an interval that includes both ends reaches a highest point and a lowest point.",
+    "definition": "If $f$ is continuous on $[a,b]$, it attains a global minimum and a global maximum on $[a,b]$.",
+    "formula": "$u,v\\in[a,b],\\qquad f(u)\\le f(x)\\le f(v)\\quad(x\\in[a,b])$",
+    "idea": "The highest or lowest point can occur at an endpoint or in the interior.",
     "example": "For $f(x)=x^3(4-x)$ on $[-1,4]$, the lowest value is $f(-1)=-5$ and the highest is $f(3)=27$.",
     "parts": [
       {
         "title": "The domain matters",
         "href": "../lectures/exam-3-review.html#the-domain-matters",
         "kind": "Example",
-        "definition": "On $[0,2]$, the function $(x-1)^2$ reaches its maximum of $1$ at both endpoints. On $(0,2)$ it gets arbitrarily close to $1$ and never reaches a maximum.",
+        "definition": "On $[0,2]$, $q(x)=(x-1)^2$ attains its maximum at both endpoints. On $(0,2)$ it has no maximum.",
         "formula": "$q(1)=0,\\qquad q(0)=q(2)=1$",
-        "idea": "If both endpoints of a parabola’s arc are open, its highest height can be missing even though the graph comes arbitrarily close.",
+        "idea": "Removing the endpoints removes the only inputs where $q(x)=1$.",
         "oldSlugs": [
           "closed-interval"
         ],
         "symbol": "$[0,2],\\quad (0,2)$",
         "mark": "[0,2]",
-        "reasoning": "For $q(x)=(x-1)^2$ on $[0,2]$, the minimum is $0$ at $1$ and the maximum is $1$ at both endpoints. On $(0,2)$, the minimum stays $0$ and there is no maximum.",
+        "reasoning": "On both intervals $q(1)=0$ is the minimum. The maximum $1$ on $[0,2]$ is approached but never attained on $(0,2)$.",
         "theorems": [
           "extreme-value"
         ]
@@ -517,9 +517,9 @@
         "title": "Which values are attained?",
         "href": "../lectures/18-maxima-and-minima.html#extreme-value-theorem",
         "kind": "Theorem",
-        "definition": "A continuous function on $[a,b]$ reaches its minimum $m$, its maximum $M$, and every value between them. Its range is $[m,M]$.",
-        "formula": "$m\\le f(x)\\le M\\qquad (a\\le x\\le b)$",
-        "idea": "Once a continuous graph reaches its lowest and highest points, it also reaches every height between them.",
+        "definition": "If $f$ is continuous on $[a,b]$ with minimum $m$ and maximum $M$, its range is $[m,M]$.",
+        "formula": "$f([a,b])=[m,M]$",
+        "idea": "The Extreme Value Theorem gives the two endpoints of the range. The Intermediate Value Theorem fills the interval between them.",
         "oldSlugs": [
           "attainment"
         ],
@@ -541,18 +541,18 @@
     "title": "End behavior and asymptotes",
     "href": "../lectures/19-end-behaviour-and-curve-sketching.html#limits-at-infinity-and-horizontal-asymptotes",
     "kind": "Definition",
-    "definition": "End behavior describes the outputs far to the left or right on a graph. An asymptote at one end is a line whose vertical distance from the graph tends to zero there.",
+    "definition": "End behavior describes what $f(x)$ does as $x$ tends to $+\\infty$ or $-\\infty$.",
     "formula": "$\\lim_{x\\to-\\infty}f(x),\\qquad\\lim_{x\\to+\\infty}f(x)$",
-    "idea": "Follow the graph far to the left or right. If the gap to a line shrinks to zero, that line is an asymptote.",
+    "idea": "Look at each end separately. The graph can approach a different line at each end.",
     "example": "For $f(x)=\\frac{x^2-1}{x}$, the graph follows $y=x$ because $f(x)-x=-\\frac1x\\to0$ at both ends.",
     "parts": [
       {
         "title": "Limit at infinity",
         "kind": "Definition",
         "href": "../lectures/19-end-behaviour-and-curve-sketching.html#limit-at-infinity",
-        "definition": "We write $\\lim_{x\\to+\\infty}f(x)=L$ when $f(x)$ approaches $L$ as $x$ increases without bound. At $-\\infty$, follow $x$ as it decreases without bound.",
+        "definition": "Suppose the domain is unbounded above. The limit at $+\\infty$ is $L$ if $f(x)$ stays arbitrarily close to $L$ for all sufficiently large inputs.",
         "formula": "$\\lim_{x\\to+\\infty} f(x)=L\\qquad\\text{or}\\qquad\\lim_{x\\to-\\infty} f(x)=L$",
-        "idea": "Look far to the right for large positive inputs and far to the left for large negative inputs. Check each end separately.",
+        "idea": "At $-\\infty$, use inputs sufficiently far to the left.",
         "mark": "\\pm\\infty",
         "reasoning": "At $+\\infty$, for every $\\varepsilon>0$ there is an $M$ such that $|f(x)-L|<\\varepsilon$ at all domain points $x>M$, with the domain unbounded above. At $-\\infty$, use a domain unbounded below and $x<M$."
       },
@@ -560,9 +560,9 @@
         "title": "Horizontal asymptote",
         "href": "../lectures/19-end-behaviour-and-curve-sketching.html#horizontal-asymptote",
         "kind": "Definition",
-        "definition": "The line $y=L$ is a horizontal asymptote if $f(x)$ tends to $L$ at either end.",
-        "formula": "$\\lim_{x\\to+\\infty}f(x)=L$\n$\\lim_{x\\to-\\infty}f(x)=L$",
-        "idea": "If the graph settles toward height $L$ at either end, draw the horizontal line $y=L$.",
+        "definition": "The line $y=L$ is a horizontal asymptote if $f(x)\\to L$ as $x\\to+\\infty$ or $x\\to-\\infty$.",
+        "formula": "$\\lim_{x\\to+\\infty}f(x)=L\\quad\\text{or}\\quad\\lim_{x\\to-\\infty}f(x)=L$",
+        "idea": "One finite end limit is enough to give a horizontal asymptote.",
         "symbol": "$y=L$",
         "mark": "y=L",
         "theorems": [
@@ -573,9 +573,9 @@
         "title": "Slant asymptote",
         "href": "../lectures/19-end-behaviour-and-curve-sketching.html#slant-asymptote",
         "kind": "Definition",
-        "definition": "A line $y=mx+b$ with $m\\ne0$ is a slant asymptote if the difference between the function and the line tends to zero at either end.",
-        "formula": "$f(x)-(mx+b)\\longrightarrow 0$",
-        "idea": "Subtract the proposed sloping line from the function. If the difference approaches zero at one end, the graph follows that line there.",
+        "definition": "The line $y=mx+b$, with $m\\ne0$, is a slant asymptote if $f(x)-(mx+b)\\to0$ at either infinite end.",
+        "formula": "$f(x)-(mx+b)\\to0\\quad(x\\to+\\infty\\ \\text{or}\\ x\\to-\\infty)$",
+        "idea": "Compare the curve and the line at the same input. Their vertical distance must tend to zero.",
         "symbol": "$y=mx+b$",
         "mark": "mx+b",
         "theorems": [
@@ -593,9 +593,9 @@
         "title": "Two different horizontal asymptotes",
         "href": "../lectures/19-end-behaviour-and-curve-sketching.html#nonrational-examples",
         "kind": "Example",
-        "definition": "The two ends of one graph can approach different heights. For $f(x)=\\sqrt{4x^2+1}/x$, the horizontal asymptote is $y=-2$ on the left and $y=2$ on the right.",
+        "definition": "For $f(x)=\\sqrt{4x^2+1}/x$, the left end approaches $y=-2$ and the right end approaches $y=2$.",
         "formula": "$f(x)=\\frac{|x|}{x}\\sqrt{4+\\frac{1}{x^2}}$",
-        "idea": "Remember that $\\sqrt{x^2}=|x|$. Far to the left, $|x|/x$ is negative. Far to the right, it is positive.",
+        "idea": "Since $\\sqrt{x^2}=|x|$, the factor $|x|/x$ changes sign between the two ends.",
         "oldSlugs": [
           "radicals-at-infinity"
         ],
@@ -614,26 +614,26 @@
     "title": "l’Hospital’s rule",
     "kind": "Theorem",
     "href": "../lectures/lhopitals-rule.html#lhospitals-theorem",
-    "definition": "Suppose a quotient has form $0/0$ or $\\infty/\\infty$ as $x\\to a$. If $f$ and $g$ are differentiable near $a$ with $g'(x)\\ne0$ for $x\\ne a$, the quotient has the same limit as $f'/g'$ whenever that limit exists, finite or infinite.",
+    "definition": "Suppose $f/g$ has form $0/0$ or $\\infty/\\infty$ as $x\\to a$. Assume $f,g$ are differentiable and $g'\\ne0$ near $a$, except possibly at $a$. If $f'/g'$ has a finite or infinite limit, $f/g$ has that limit.",
     "formula": "$\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f'(x)}{g'(x)}$",
-    "idea": "When a quotient gives $0/0$ or $\\infty/\\infty$, taking the derivative of the top and bottom separately can reveal its limit.",
+    "idea": "Differentiate the numerator and denominator separately. The rule also applies to one-sided limits and limits at infinity.",
     "parts": [
       {
         "title": "Indeterminate form",
         "kind": "Definition",
         "href": "../lectures/lhopitals-rule.html#indeterminate-form",
-        "definition": "A quotient has form $0/0$ when its numerator and denominator both tend to zero. It has form $\\infty/\\infty$ when both grow without bound in magnitude.",
+        "definition": "A quotient has form $0/0$ if both terms tend to zero, and form $\\infty/\\infty$ if both tend to infinity in magnitude.",
         "formula": "$0/0:\\quad f(x)\\to0,\\quad g(x)\\to0$\n$\\infty/\\infty:\\quad |f(x)|\\to\\infty,\\quad |g(x)|\\to\\infty$",
-        "idea": "As $x$ approaches zero, $x/x$ approaches $1$ while $x^2/x$ approaches $0$. Both start with the form $0/0$.",
+        "idea": "As $x\\to0$, both $x/x$ and $x^2/x$ have form $0/0$. Their limits are $1$ and $0$.",
         "mark": "\\frac00"
       },
       {
         "title": "Check the form",
         "kind": "Method",
         "href": "../lectures/lhopitals-rule.html#check-the-form",
-        "definition": "Find the numerator and denominator limits separately. l’Hospital’s rule requires $0/0$ or $\\infty/\\infty$.",
+        "definition": "Take the numerator and denominator limits separately before applying l’Hospital’s rule.",
         "formula": "$\\lim_{x\\to1}\\frac{x^2}{x}=1$",
-        "idea": "Check the top and bottom separately. If they both approach $1$, ordinary division already gives the limit.",
+        "idea": "At $x=1$, the quotient $x^2/x$ has form $1/1$. Direct substitution gives $1$.",
         "oldSlugs": [
           "indeterminate-form"
         ],
@@ -648,9 +648,9 @@
         "title": "Zero over zero",
         "kind": "Example",
         "href": "../lectures/lhopitals-rule.html#zero-over-zero",
-        "definition": "When numerator and denominator both approach zero, the symbol $0/0$ leaves the limit undetermined. If l’Hospital’s hypotheses hold, the ratio of their derivatives gives the limit.",
+        "definition": "At $x=2$, the quotient $(x^2-4)/(x-2)$ has form $0/0$.",
         "formula": "$\\lim_{x\\to2}\\frac{x^2-4}{x-2}=\\lim_{x\\to2}\\frac{2x}{1}=4$",
-        "idea": "At $x=2$, the top and bottom of $(x^2-4)/(x-2)$ both vanish. Their derivatives give the simpler quotient $2x/1$.",
+        "idea": "The denominator has derivative $1$, so the new quotient is just $2x$.",
         "oldSlugs": [
           "derivative-ratio"
         ],
@@ -665,9 +665,9 @@
         "title": "Infinity over infinity",
         "kind": "Example",
         "href": "../lectures/lhopitals-rule.html#infinity-over-infinity",
-        "definition": "When numerator and denominator both grow without bound, their ratio depends on their relative growth. For $e^x/x^2$ as $x\\to+\\infty$, two applications of l’Hospital’s rule give a limit of $+\\infty$.",
+        "definition": "As $x\\to+\\infty$, the quotient $e^x/x^2$ has form $\\infty/\\infty$.",
         "formula": "$\\lim_{x\\to\\infty}\\frac{e^x}{x^2}=\\lim_{x\\to\\infty}\\frac{e^x}{2x}$\n$=\\lim_{x\\to\\infty}\\frac{e^x}{2}=+\\infty$",
-        "idea": "For $e^x/x^2$, the first derivatives still give $\\infty/\\infty$. After a second differentiation the denominator is constant.",
+        "idea": "The first derivative quotient still has form $\\infty/\\infty$. Apply the rule again.",
         "symbol": "$\\frac{\\infty}{\\infty}$",
         "mark": "\\frac\\infty\\infty",
         "reasoning": "The first derivative quotient is $\\frac{e^x}{2x}$, again of form $\\infty/\\infty$. The second is $\\frac{e^x}{2}$, whose limit is $+\\infty$.",
@@ -685,18 +685,18 @@
   "derivative": {
     "title": "Derivative at a point",
     "href": "../lectures/09-derivative-at-a-point.html#the-derivative-at-a-point",
-    "definition": "The derivative $f'(a)$ is the instantaneous rate of change of $f$ at $a$. It is the finite limit of the average rates of change between $a$ and $a+h$ as $h$ approaches zero.",
+    "definition": "The derivative $f'(a)$ is the finite limit of the difference quotient as the increment $h$ tends to zero.",
     "formula": "$f'(a)=\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}$\n$=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$",
-    "idea": "The derivative is the slope at one point. Estimate it by drawing a line to a nearby point, then bringing that point closer.",
+    "idea": "The quotients are secant slopes. Their limit is the tangent slope at $a$, the instantaneous rate of change of $f$ there.",
     "example": "For $f(x)=3x-x^2$ at $x=1$, the secant slopes approach $1$.",
     "parts": [
       {
         "title": "Difference quotient",
         "kind": "Definition",
         "href": "../lectures/09-derivative-at-a-point.html#instantaneous-velocity-and-tangent-lines",
-        "definition": "Between inputs $a$ and $a+h$, the output changes by $f(a+h)-f(a)$. Dividing by the nonzero input change $h$ gives the average rate of change, or slope of the secant line.",
+        "definition": "The difference quotient is the change in output divided by the nonzero change in input.",
         "formula": "$\\frac{\\Delta y}{\\Delta x}=\\frac{f(a+h)-f(a)}{h}$",
-        "idea": "Pick two points. Divide the change in height by the change in input to get the slope between them.",
+        "idea": "It is the slope of the secant through $(a,f(a))$ and $(a+h,f(a+h))$.",
         "oldSlugs": [
           "secant-slope"
         ],
@@ -718,9 +718,9 @@
         "title": "Computing a derivative from the definition",
         "kind": "Example",
         "href": "../lectures/09-derivative-at-a-point.html#computing-derivatives-from-the-definition",
-        "definition": "For $f(x)=\\sqrt{x+5}$, the secant slopes from $x=4$ approach $1/6$. This limiting slope is $f'(4)$.",
+        "definition": "For $f(x)=\\sqrt{x+5}$, the limit of the difference quotient at $4$ is $f'(4)=1/6$.",
         "formula": "$f'(4)=\\lim_{x\\to4}\\frac{\\sqrt{x+5}-3}{x-4}$",
-        "idea": "For the slope at $4$, simplify the fraction while $x$ is still different from $4$, then take the limit.",
+        "idea": "Multiplying by the conjugate exposes the factor $x-4$ that cancels.",
         "example": "The simplified quotient is $\\frac{1}{\\sqrt{x+5}+3}$, so $f'(4)=\\frac16$.",
         "symbol": "$f'(4)=\\frac16$",
         "mark": "f'(4)",
@@ -737,9 +737,9 @@
         "title": "When the derivative does not exist",
         "kind": "Example",
         "href": "../lectures/09-derivative-at-a-point.html#computing-derivatives-from-the-definition",
-        "definition": "At a corner, slopes from the two sides approach different numbers. For $f(x)=|x|$ at zero, the left slope is $-1$ and the right slope is $1$, so $f'(0)$ does not exist.",
+        "definition": "For $f(x)=|x|$, the left slope at $0$ is $-1$ and the right slope is $1$. Thus $f'(0)$ does not exist.",
         "formula": "$f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$",
-        "idea": "At a sharp corner, slopes from the left and right disagree. There is no single slope at the corner.",
+        "idea": "A corner gives two different limiting secant slopes.",
         "oldSlugs": [
           "limiting-slope"
         ],
@@ -768,18 +768,18 @@
   "derivative2": {
     "title": "Derivative function",
     "href": "../lectures/10-derivative-function.html#section-3.2-the-derivative-function",
-    "definition": "The derivative function $f'$ assigns to each input $x$ the instantaneous rate of change of $f$ there. Its domain consists of the inputs where the derivative exists.",
+    "definition": "The derivative function $f'$ assigns to each $x$ where $f$ is differentiable its slope $f'(x)$.",
     "formula": "$f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}$",
-    "idea": "Pick an input. The height of the derivative graph there tells you the slope of the original graph at that input.",
+    "idea": "A height on the graph of $f'$ gives a tangent slope on the graph of $f$.",
     "example": "For $f(x)=3x-x^2$, the derivative function is $f'(x)=3-2x$.",
     "parts": [
       {
         "title": "Finding the derivative function",
         "kind": "Example",
         "href": "../lectures/10-derivative-function.html#section-3.2-the-derivative-function",
-        "definition": "Leaving the starting input $x$ variable gives a formula for the slope at every differentiable point. For $f(x)=3x-x^2$, that formula is $f'(x)=3-2x$.",
+        "definition": "For $f(x)=3x-x^2$, the difference quotient approaches $3-2x$ as $h\\to0$. Thus $f'(x)=3-2x$.",
         "formula": "$\\frac{f(x+h)-f(x)}{h}=3-2x-h\\quad(h\\ne0)$",
-        "idea": "Keep the starting input as $x$ while you find the slope. The result gives a slope for each input where the derivative exists.",
+        "idea": "Keep $x$ fixed while taking the limit in $h$. Then vary $x$ to get other slopes.",
         "oldSlugs": [
           "at-one-point",
           "across-inputs"
@@ -792,9 +792,9 @@
         "title": "Higher-order derivatives",
         "kind": "Definition",
         "href": "../lectures/10-derivative-function.html#higher-order-derivatives",
-        "definition": "Differentiate $f'$ to get the second derivative $f''$. Repeating this process gives the third derivative and, in general, the $n$th derivative where it exists.",
+        "definition": "The second derivative $f''$ is the derivative of $f'$. Each further differentiation gives the next higher derivative wherever it exists.",
         "formula": "$f''=(f')',\\quad f'''=(f'')'$\n$f^{(n)}=(f^{(n-1)})'\\quad(n\\ge2)$",
-        "idea": "Differentiate position once to get velocity and twice to get acceleration.",
+        "idea": "For position, the first derivative gives velocity and the second gives acceleration.",
         "mark": "f'''",
         "reasoning": "$f'(x)=3-2x$, $f''(x)=-2$, and $f'''(x)=0$."
       },
@@ -802,9 +802,9 @@
         "title": "Prime and Leibniz notation",
         "kind": "Definition",
         "href": "../lectures/10-derivative-function.html#notation",
-        "definition": "If $y=f(x)$, both $f'(x)$ and $dy/dx$ denote the derivative with respect to $x$. Evaluating either one at $x=a$ gives the slope at that particular input.",
+        "definition": "For $y=f(x)$, both $f'(x)$ and $dy/dx$ denote the derivative of $y$ with respect to $x$.",
         "formula": "$\\frac{df}{dx}=f'(x)$\n$\\left.\\frac{df}{dx}\\right|_{x=a}=f'(a)$",
-        "idea": "Read $dy/dx$ as “how fast $y$ changes with $x$.” A vertical bar marked $x=a$ means to evaluate that rate at $a$.",
+        "idea": "The vertical bar at $x=a$ means to evaluate the derivative at $a$.",
         "oldSlugs": [
           "derivative-notation"
         ],
@@ -814,9 +814,9 @@
         "title": "Differentiability implies continuity",
         "kind": "Theorem",
         "href": "../lectures/10-derivative-function.html#differentiability-implies-continuity",
-        "definition": "If $f'(a)$ exists, then $f$ is continuous at $a$.",
+        "definition": "If $f$ is differentiable at $a$, then $f$ is continuous at $a$.",
         "formula": "$f'(a)\\text{ exists}\\quad\\Longrightarrow\\quad\\lim_{x\\to a}f(x)=f(a)$",
-        "idea": "A hole or jump rules out a derivative there. A graph that joins at a sharp corner can still lack a slope.",
+        "idea": "The converse fails at a corner, as $f(x)=|x|$ shows at $0$.",
         "oldSlugs": [
           "differentiability-and-continuity"
         ],
@@ -830,9 +830,9 @@
         "title": "Reading the derivative graph",
         "kind": "Method",
         "href": "../lectures/exam-2-review.html#derivative-graph",
-        "definition": "The height of the graph of $f'$ gives the tangent slope of $f$ at the same input.",
+        "definition": "At input $a$, the height $f'(a)$ is the tangent slope of $f$.",
         "formula": "$f'(a)=0\\quad\\Longrightarrow\\quad\\text{horizontal tangent at }a$",
-        "idea": "Where the derivative graph lies above the horizontal axis, the original graph rises. Where it lies below, the original graph falls.",
+        "idea": "On intervals where $f'$ is above the axis, $f$ increases. Where $f'$ is below, $f$ decreases.",
         "symbol": "$y=f'(x)$",
         "mark": "f'",
         "theorems": [
@@ -858,18 +858,18 @@
   "tangent": {
     "title": "Tangent line",
     "href": "../lectures/11-differentiation-rules.html#tangent-lines-and-prescribed-slopes",
-    "definition": "At a point where $f$ is differentiable, the tangent line is the line through $(a,f(a))$ with slope $f'(a)$.",
+    "definition": "If $f$ is differentiable at $a$, its tangent line at $(a,f(a))$ has slope $f'(a)$.",
     "formula": "$y-f(a)=f'(a)(x-a)$",
-    "idea": "Zoom in on a smooth curve at a point. Its tangent line goes through that point and follows the same slope there.",
+    "idea": "For a small input change $h$, the tangent predicts an output change of $f'(a)h$.",
     "example": "For $f(x)=\\frac3{x^2}+1$ at $x=1$, the tangent line is $y-4=-6(x-1)$.",
     "parts": [
       {
         "title": "Point-slope form",
         "kind": "Method",
         "href": "../lectures/11-differentiation-rules.html#tangent-lines-and-prescribed-slopes",
-        "definition": "To find a tangent line at $x=a$, compute the point $(a,f(a))$ and the slope $f'(a)$.",
+        "definition": "Insert the point $(a,f(a))$ and slope $f'(a)$ into the point-slope equation of a line.",
         "formula": "$y-f(a)=f'(a)(x-a)$",
-        "idea": "Use the function to find a point on the line. Use the derivative there to find the line’s slope.",
+        "idea": "For $f(x)=3/x^2+1$ at $x=1$, the point is $(1,4)$ and the slope is $-6$.",
         "oldSlugs": [
           "point-of-contact",
           "tangent-slope"
@@ -885,9 +885,9 @@
         "title": "Prescribed slopes",
         "kind": "Method",
         "href": "../lectures/11-differentiation-rules.html#tangent-lines-and-prescribed-slopes",
-        "definition": "To find points where the tangent has slope $m$, solve $f'(x)=m$. Pair each solution $x$ with its height $f(x)$.",
+        "definition": "Tangents of slope $m$ occur at the points $(a,f(a))$ where $f'(a)=m$.",
         "formula": "$f'(x)=m$",
-        "idea": "Given a slope, solve $f'(x)=m$ for the inputs. Plug each input into $f$ to find the points.",
+        "idea": "A horizontal tangent corresponds to $m=0$.",
         "mark": "f'(a)",
         "reasoning": "For $f(x)=x^3-3x^2+2$, the horizontal tangents occur at $(0,2)$ and $(2,-2)$.",
         "theorems": [
@@ -898,9 +898,9 @@
         "title": "Zooming in at a point",
         "kind": "Example",
         "href": "../lectures/01-introduction.html#what-is-calculus",
-        "definition": "Near a point of differentiability, the tangent line gives a linear approximation to the curve.",
+        "definition": "At a point of differentiability, the tangent line gives a linear approximation to $f$ nearby.",
         "formula": "$f(x)\\approx f(a)+f'(a)(x-a)$",
-        "idea": "Near the point of contact, you can estimate a height on the curve using the height on its tangent line.",
+        "idea": "Zoom in at the point of tangency. The graph looks increasingly straight.",
         "oldSlugs": [
           "local-linear-approximation"
         ],
@@ -928,18 +928,18 @@
   "motion": {
     "title": "Motion",
     "href": "../lectures/12-rates-of-change.html#from-derivatives-to-motion",
-    "definition": "If $s(t)$ is position at time $t$, velocity measures how fast position changes, including direction. Acceleration measures how fast velocity changes.",
+    "definition": "For motion along a line, velocity is the derivative of position and acceleration is the derivative of velocity.",
     "formula": "$v(t)=s'(t),\\qquad a(t)=v'(t)$",
-    "idea": "Velocity tells how fast position changes and in which direction. Acceleration tells how fast velocity changes.",
+    "idea": "If position is in meters and time in seconds, velocity is in m/s and acceleration in m/s².",
     "example": "For $s(t)=3t-t^2$, the velocity is $3-2t$ and the acceleration is $-2$. At $t=\\frac32$ the particle reverses direction.",
     "parts": [
       {
         "title": "Average and instantaneous velocity",
         "kind": "Definition",
         "href": "../lectures/09-derivative-at-a-point.html#instantaneous-velocity-and-tangent-lines",
-        "definition": "Average velocity is displacement divided by elapsed time. Instantaneous velocity at time $t$ is the limit of those averages as the elapsed time tends to zero.",
+        "definition": "Average velocity is displacement divided by elapsed time. Its limit as the time interval shrinks to an instant is instantaneous velocity.",
         "formula": "$v(t)=\\lim_{h\\to0}\\frac{s(t+h)-s(t)}{h}$",
-        "idea": "Average velocity uses a whole time interval. Shorten that interval to estimate velocity at one instant.",
+        "idea": "On a position graph, average velocity is a secant slope and instantaneous velocity is a tangent slope.",
         "symbol": "$v=s'$",
         "mark": "v",
         "theorems": [
@@ -950,9 +950,9 @@
         "title": "Direction and speed",
         "kind": "Definition",
         "href": "../lectures/12-rates-of-change.html#from-derivatives-to-motion",
-        "definition": "For motion on a line, positive velocity means motion in the positive direction, and negative velocity means motion in the opposite direction. Speed is the magnitude of velocity.",
+        "definition": "The sign of velocity gives the direction of motion. Speed is its absolute value.",
         "formula": "$v(t)=s'(t),\\qquad \\mathrm{speed}=|v(t)|$",
-        "idea": "A velocity of $-5$ meters per second means a speed of $5$ meters per second in the negative direction.",
+        "idea": "A velocity of $-5$ m/s means motion in the negative direction at a speed of $5$ m/s.",
         "oldSlugs": [
           "speed"
         ],
@@ -973,9 +973,9 @@
         "title": "Speeding up and slowing down",
         "kind": "Method",
         "href": "../lectures/12-rates-of-change.html#from-derivatives-to-motion",
-        "definition": "Speed increases when velocity and acceleration have the same sign. It decreases when they have opposite signs.",
+        "definition": "Speed increases when velocity and acceleration have the same sign. It decreases when their signs differ and both are nonzero.",
         "formula": "$v(t)a(t)>0\\quad\\text{speeding up}$\n$v(t)a(t)<0\\quad\\text{slowing down}$",
-        "idea": "A particle whose velocity becomes more negative is speeding up in the negative direction.",
+        "idea": "A velocity becoming more negative has increasing magnitude.",
         "oldSlugs": [
           "speeding-up"
         ],
@@ -989,9 +989,9 @@
         "title": "Read the event before substituting",
         "kind": "Method",
         "href": "../lectures/12-rates-of-change.html#read-the-event-before-substituting",
-        "definition": "At the origin, position is zero. At rest, velocity is zero. At impact with the ground, height is zero.",
+        "definition": "At the origin, position is zero. At rest, velocity is zero. At ground level, height above ground is zero.",
         "formula": "$s(t)=0,\\qquad v(t)=0,\\qquad H(t)=0$",
-        "idea": "“When the ball hits the ground” gives a height. Set the height equal to zero to find the time.",
+        "idea": "To find impact velocity, first solve for the time of impact. Then evaluate velocity at that time.",
         "oldSlugs": [
           "origin-rest-and-reversal"
         ],
@@ -1004,9 +1004,9 @@
         "title": "Newton’s law of motion",
         "kind": "Example",
         "href": "../lectures/01-introduction.html#differential-equations",
-        "definition": "For an object of constant mass on a line, force equals mass times acceleration.",
+        "definition": "For motion along a line with constant mass, net force equals mass times acceleration.",
         "formula": "$F=ma=m\\frac{d^2x}{dt^2}$",
-        "idea": "For an object of fixed mass, doubling the net force doubles its acceleration.",
+        "idea": "The sign of the net force gives the direction of acceleration.",
         "oldSlugs": [
           "differential-equations"
         ],
@@ -1026,18 +1026,18 @@
   "rules": {
     "title": "Differentiation rules",
     "href": "../lectures/11-differentiation-rules.html#section-3.3-the-rules-we-will-use",
-    "definition": "These rules express the derivative of a combination of functions in terms of the original functions and their derivatives. The operation joining the functions determines which rule applies.",
+    "definition": "Sums differentiate term by term. Products and quotients have rules involving both functions and their derivatives.",
     "formula": "$(f+g)'=f'+g',\\qquad (cf)'=cf'$",
-    "idea": "Look at how the formula is built. A sum can be differentiated term by term. Two factors multiplied together call for the product rule.",
+    "idea": "For $x(3-x)$, use the product rule directly or expand to $3x-x^2$ and differentiate term by term.",
     "example": "For $x(3-x)$, expanding first or using the product rule gives the same derivative, $3-2x$.",
     "parts": [
       {
         "title": "Sums and constant multiples",
         "kind": "Rule",
         "href": "../lectures/11-differentiation-rules.html#sums-constant-multiples-and-powers",
-        "definition": "Differentiate each term and carry its constant factor. The derivative of a constant is zero.",
+        "definition": "For differentiable functions, differentiate a sum term by term and retain each constant factor. A constant has derivative zero.",
         "formula": "$(cf+g)'=cf'+g',\\qquad (c)'=0$",
-        "idea": "Differentiate each term separately and keep its constant multiplier. Adding a constant to a function leaves its slopes unchanged.",
+        "idea": "Adding a constant shifts a graph vertically and preserves its slopes.",
         "oldSlugs": [
           "constants-and-linear-combinations"
         ],
@@ -1052,9 +1052,9 @@
         "title": "Power rule",
         "kind": "Rule",
         "href": "../lectures/11-differentiation-rules.html#sums-constant-multiples-and-powers",
-        "definition": "To differentiate a power of $x$, multiply by the exponent and lower it by one. For a real exponent $n$, this always works at $x>0$. For integer powers, the rule also holds at other inputs where both sides are defined. A constant has derivative zero.",
+        "definition": "For real $n$, the power rule holds on $x>0$. For integer $n$, it also holds wherever both sides are defined. For $n=0$, use the constant rule.",
         "formula": "$\\frac{d}{dx}x^n=nx^{n-1}$",
-        "idea": "Bring the exponent down and subtract one from it. For example, $x^3$ has derivative $3x^2$.",
+        "idea": "The exponent becomes a coefficient and then decreases by one. For $x^3$, this gives $3x^2$.",
         "mark": "x^n",
         "reasoning": "$\\frac{d}{dx}(3x^{-1})=-3x^{-2}$ for $x\\ne0$.",
         "theorems": [
@@ -1065,9 +1065,9 @@
         "title": "Product rule",
         "kind": "Rule",
         "href": "../lectures/11-differentiation-rules.html#products-one-derivative-at-a-time",
-        "definition": "The derivative of a product is the derivative of the first factor times the second, plus the first factor times the derivative of the second.",
+        "definition": "For differentiable $f$ and $g$, the derivative of $fg$ is $f'g+fg'$.",
         "formula": "$(fg)'=f'g+fg'$",
-        "idea": "Differentiate the first factor and keep the second. Then keep the first and differentiate the second. Add the two terms.",
+        "idea": "Each term accounts for the change in one factor while holding the other fixed.",
         "mark": "fg",
         "theorems": [
           "d-product"
@@ -1085,9 +1085,9 @@
         "title": "Quotient rule",
         "kind": "Rule",
         "href": "../lectures/11-differentiation-rules.html#quotients-and-negative-powers",
-        "definition": "For differentiable $f$ and $g$ with $g(x)\\ne0$, the numerator of the derivative is $g f'-f g'$. Divide by the square of the original denominator.",
+        "definition": "For differentiable $f$ and $g$ with $g(x)\\ne0$, the quotient rule gives the derivative of $f/g$ at $x$.",
         "formula": "$\\left(\\frac{f}{g}\\right)'=\\frac{gf'-fg'}{g^2}$",
-        "idea": "Start with the bottom times the derivative of the top. Subtract the top times the derivative of the bottom, then divide by the bottom squared.",
+        "idea": "The order matters in the numerator. The term $gf'$ comes first.",
         "symbol": "$\\left(\\frac{f}{g}\\right)'$",
         "mark": "\\frac fg",
         "theorems": [
@@ -1107,18 +1107,18 @@
   "chain": {
     "title": "Chain rule",
     "href": "../lectures/14-chain-rule.html#the-chain-rule",
-    "definition": "To differentiate $f(g(x))$ at $a$, multiply the outer derivative at $g(a)$ by the inner derivative at $a$. Both derivatives must exist at those inputs.",
+    "definition": "For $f\\circ g$, multiply the outer derivative at $g(a)$ by the inner derivative at $a$, provided both exist.",
     "formula": "$(f\\circ g)'(a)=f'(g(a))\\,g'(a)$",
-    "idea": "When one function feeds into another, multiply the outer slope by the inner slope. In $\\sin(2x)$, the inner function contributes a factor of $2$.",
+    "idea": "For $\\sin(2x)$, the outer derivative gives $\\cos(2x)$ and the inner derivative supplies the factor $2$.",
     "example": "For $y=(\\cos x)^4$, this gives $y'=-4\\cos^3 x\\sin x$.",
     "parts": [
       {
         "title": "Inner and outer functions",
         "kind": "Method",
         "href": "../lectures/14-chain-rule.html#differentiating-composite-functions",
-        "definition": "Write $F(x)=f(g(x))$. The inner function $g$ supplies the input to the outer function $f$.",
+        "definition": "In $F(x)=f(g(x))$, the inner function $g$ supplies the input to the outer function $f$.",
         "formula": "$F(x)=\\sin(2x),\\qquad g(x)=2x,\\quad f(u)=\\sin u$",
-        "idea": "In $\\sin(2x)$, first double the input, then take its sine. Doubling is the inner step and sine is the outer step.",
+        "idea": "To evaluate $\\sin(2x)$, double $x$ first and take the sine second.",
         "oldSlugs": [
           "inner-change",
           "outer-change"
@@ -1134,9 +1134,9 @@
         "title": "Using a table",
         "kind": "Example",
         "href": "../lectures/14-chain-rule.html#using-the-chain-rule-with-a-table",
-        "definition": "The chain rule uses two different rows if $g(a)\\ne a$. Read $g(a)$ and $g'(a)$ at input $a$, then read $f'$ at input $g(a)$.",
+        "definition": "Read $g(a)$ and $g'(a)$ at input $a$. Read $f'$ at input $g(a)$.",
         "formula": "$(f\\circ g)'(0)=f'(g(0))\\,g'(0)$",
-        "idea": "Find $g(0)$ first. That number tells you where to look up $f'$. Multiply by $g'(0)$.",
+        "idea": "If $g(0)=1$, the outer derivative comes from the row for $1$.",
         "mark": "g'(a)",
         "reasoning": "In the class table, $(f\\circ g)'(0)=f'(1)g'(0)=5(-2)=-10$.",
         "theorems": [
@@ -1147,9 +1147,9 @@
         "title": "Powers of functions",
         "kind": "Rule",
         "href": "../lectures/14-chain-rule.html#powers-of-functions",
-        "definition": "Differentiate the outer power and multiply by the derivative of the inside function, wherever both derivatives exist.",
+        "definition": "For a constant exponent $n$, apply the chain rule to the outer power wherever both derivatives exist.",
         "formula": "$\\frac{d}{dx}[g(x)]^n=n[g(x)]^{n-1}g'(x)$",
-        "idea": "Read $(\\cos x)^4$ as “cosine raised to the fourth power.” Differentiate the fourth power, then multiply by the derivative of cosine.",
+        "idea": "In $(\\cos x)^4$, the inner derivative contributes the factor $-\\sin x$.",
         "symbol": "$[g(x)]^n$",
         "mark": "u^n",
         "reasoning": "$\\frac{d}{dx}\\cos^4x=-4\\cos^3x\\sin x$.",
@@ -1161,9 +1161,9 @@
         "title": "Three or more layers",
         "kind": "Method",
         "href": "../lectures/14-chain-rule.html#three-or-more-layers",
-        "definition": "Each layer of a composition contributes one derivative factor. Evaluate each factor at the expression that enters that layer.",
+        "definition": "Apply the chain rule from the outside inward. Evaluate each derivative at the input to its layer.",
         "formula": "$y=[\\sin(\\cos(2x))]^3$",
-        "idea": "Start with the outermost function and work inward. Each layer contributes one derivative factor.",
+        "idea": "For $[\\sin(\\cos(2x))]^3$, the four layers are the cube, sine, cosine, and $2x$.",
         "oldSlugs": [
           "several-layers"
         ],
@@ -1184,18 +1184,18 @@
   "implicit": {
     "title": "Implicit differentiation",
     "href": "../lectures/16-implicit-differentiation.html#title-block-header",
-    "definition": "When an equation relates $x$ and $y$, differentiate both sides with respect to $x$, treating $y$ as a function of $x$. The resulting equation relates $dy/dx$ to $x$ and $y$.",
+    "definition": "On a differentiable branch $y=y(x)$, differentiate the defining equation with respect to $x$ and solve for $dy/dx$.",
     "formula": "$x^2+y^2=1$\n$2x+2yy'=0$",
-    "idea": "A circle has two heights for many inputs. You can find its slope at a point by differentiating the circle’s equation directly.",
+    "idea": "The circle equation gives the slope directly on either branch where $y\\ne0$.",
     "example": "On the unit circle, $y'=-x/y$ when $y\\ne0$.",
     "parts": [
       {
         "title": "Explicit and implicit equations",
         "kind": "Definition",
         "href": "../lectures/16-implicit-differentiation.html",
-        "definition": "An explicit formula gives $y$ as a function of $x$. An implicit equation relates $x$ and $y$ and may describe several branches.",
+        "definition": "An explicit equation gives $y$ as a function of $x$. An implicit equation relates the two coordinates.",
         "formula": "$y=f(x)\\qquad F(x,y)=0$",
-        "idea": "At $x=0$, the unit circle has heights $1$ and $-1$. A separate function describes each half.",
+        "idea": "The unit circle has two branches, $y=\\sqrt{1-x^2}$ and $y=-\\sqrt{1-x^2}$.",
         "mark": "y'",
         "aliases": "explicit equation implicit equation branch"
       },
@@ -1203,9 +1203,9 @@
         "title": "Differentiate both sides",
         "kind": "Method",
         "href": "../lectures/16-implicit-differentiation.html#title-block-header",
-        "definition": "Treat $y$ as a function of $x$. Use the chain rule wherever $y$ appears, then collect the terms containing $y'$.",
+        "definition": "Differentiate both sides with respect to $x$, using the chain rule on functions of $y$.",
         "formula": "$x^2+y^2=1\\quad\\Longrightarrow\\quad 2x+2yy'=0$",
-        "idea": "As you move along the circle, $y$ changes with $x$. That is why differentiating $y^2$ gives $2y\\,y'$.",
+        "idea": "The factor $y'$ in $2yy'$ appears because $y$ changes with $x$.",
         "oldSlugs": [
           "chain-rule-for-y",
           "isolate-the-slope"
@@ -1221,9 +1221,9 @@
         "title": "Finding a tangent slope",
         "kind": "Example",
         "href": "../lectures/16-implicit-differentiation.html#tangent-slopes-and-vertical-tangents",
-        "definition": "On an implicitly defined curve, the derivative can depend on both coordinates. For $x^2+xy+y^2=13$, the slope at $(1,3)$ is $-5/7$.",
+        "definition": "On $x^2+xy+y^2=13$, implicit differentiation gives slope $-5/7$ at $(1,3)$.",
         "formula": "$y+xy'+2yy'=-2x$\n$y'=\\frac{-2x-y}{x+2y}$",
-        "idea": "Differentiate the equation, collect the terms containing $y'$, then plug in the point to find its slope.",
+        "idea": "The derivative of $xy$ is $y+xy'$ by the product rule.",
         "symbol": "$y'(1)=-\\frac57$",
         "mark": "-\\frac57",
         "reasoning": "On $x^2+xy+y^2=13$ at $(1,3)$, $y'=-(2x+y)/(x+2y)=-5/7$.",
@@ -1236,9 +1236,9 @@
         "title": "Horizontal tangents",
         "kind": "Method",
         "href": "../lectures/16-implicit-differentiation.html#example-the-curve-x2xyy23",
-        "definition": "A horizontal tangent has slope zero. When $dy/dx$ is a quotient, look for points on the curve where the numerator is zero and the denominator is nonzero.",
+        "definition": "A horizontal tangent has $dy/dx=0$. For a quotient, its numerator must vanish and its denominator must be nonzero.",
         "formula": "$\\frac{dy}{dx}=-\\frac{2x+y}{x+2y}$",
-        "idea": "A horizontal tangent has slope zero. Look for points on the curve where the slope fraction has zero on top and a nonzero denominator.",
+        "idea": "On $x^2+xy+y^2=3$, solve $2x+y=0$ together with the curve equation.",
         "symbol": "$\\frac{dy}{dx}=0$",
         "mark": "\\frac{dy}{dx}",
         "reasoning": "On $x^2+xy+y^2=3$, substituting $y=-2x$ gives the points $(1,-2)$ and $(-1,2)$.",
@@ -1250,9 +1250,9 @@
         "title": "Vertical tangents",
         "kind": "Method",
         "href": "../lectures/16-implicit-differentiation.html#example-the-curve-x2xyy23",
-        "definition": "At a vertical tangent, horizontal change per unit of vertical change tends to zero. If the curve is given locally by $x$ as a differentiable function of $y$, look for points on the curve where $dx/dy=0$.",
+        "definition": "On a branch $x=x(y)$, the tangent is vertical where $dx/dy=0$.",
         "formula": "$\\frac{dx}{dy}=-\\frac{x+2y}{2x+y}$",
-        "idea": "At a vertical tangent, horizontal change per unit of vertical change is zero. Try solving for $dx/dy$.",
+        "idea": "On $x^2+xy+y^2=3$, solve $x+2y=0$ on the curve and check $2x+y\\ne0$.",
         "symbol": "$\\frac{dx}{dy}=0$",
         "figure": {
           "file": "october-21-figure-10.svg",
@@ -1274,18 +1274,18 @@
   "rates": {
     "title": "Related rates",
     "href": "../lectures/related-rates.html#the-three-steps",
-    "definition": "Two quantities change with the same time variable. An equation relating their values lets us relate their rates and find an unknown rate at a particular instant.",
+    "definition": "A related rates problem uses an equation between changing quantities to determine one rate from another at the same instant.",
     "formula": "$y(t)=f(x(t))$\n$\\frac{dy}{dt}=f'(x)\\frac{dx}{dt}$",
-    "idea": "As a cone fills, the water gets both deeper and wider. An equation linking those measurements also links how fast they change.",
+    "idea": "Similar triangles relate water radius to water depth in a conical tank. Differentiating relates their rates.",
     "example": "On $y=x^2$, when $x=3$ and $\\frac{dx}{dt}=2$, the rate $\\frac{dy}{dt}$ is $12$.",
     "parts": [
       {
         "title": "Understand the situation",
         "kind": "Method",
         "href": "../lectures/related-rates.html#the-three-steps",
-        "definition": "Label the changing quantities, record the given rate, and identify the rate to find.",
+        "definition": "Label the changing quantities, the given rate, and the requested rate, with units.",
         "formula": "$x=x(t),\\qquad y=y(t)$",
-        "idea": "Label the changing lengths on a sketch. Mark which rate you know and which one you need.",
+        "idea": "A length of $3$ meters specifies a value. A rate of $2$ meters per second specifies a derivative.",
         "oldSlugs": [
           "relate-quantities"
         ],
@@ -1301,9 +1301,9 @@
         "title": "Relate rates",
         "kind": "Method",
         "href": "../lectures/related-rates.html#the-three-steps",
-        "definition": "Write an equation relating the quantities, then differentiate with respect to time.",
+        "definition": "Differentiate the equation relating the quantities with respect to time.",
         "formula": "$y=x^2\\quad\\Longrightarrow\\quad \\frac{dy}{dt}=2x\\frac{dx}{dt}$",
-        "idea": "Write an equation that holds throughout the motion. Differentiate both sides with respect to time to link the rates.",
+        "idea": "Since $x$ depends on time, differentiating $x^2$ gives $2x\\,dx/dt$.",
         "symbol": "$\\frac{dy}{dt}=2x\\frac{dx}{dt}$",
         "mark": "\\frac{dy}{dt}",
         "theorems": [
@@ -1314,9 +1314,9 @@
         "title": "Plug in",
         "kind": "Method",
         "href": "../lectures/related-rates.html#parabola",
-        "definition": "After differentiating with respect to time, substitute the values and the known rate at the instant in question. Then solve for the unknown rate.",
+        "definition": "After differentiating, substitute the measurements and rates at the given instant. Solve for the unknown rate.",
         "formula": "$\\left.\\frac{dy}{dt}\\right|_{t_0}=2(3)(2)=12$",
-        "idea": "If a length is $3$ at one instant, keep it variable while differentiating. Plug in $3$ afterward.",
+        "idea": "A changing length can equal $3$ at one instant and still have a nonzero derivative.",
         "oldSlugs": [
           "evaluate-at-the-instant"
         ],
@@ -1331,9 +1331,9 @@
         "title": "Similar triangles",
         "kind": "Theorem",
         "href": "../lectures/related-rates.html#similar-triangles",
-        "definition": "Suppose two triangles have equal corresponding angles. If their corresponding sides are $a,b,c$ and $A,B,C$, the ratios $a/A$, $b/B$, and $c/C$ have one common value, the scale factor from the second triangle to the first.",
+        "definition": "If two triangles have equal corresponding angles, their corresponding sides are proportional. The common ratio $k$ scales the triangle with sides $A,B,C$ to the one with sides $a,b,c$.",
         "formula": "$\\frac{a}{A}=\\frac{b}{B}=\\frac{c}{C}=k$",
-        "idea": "Match the water’s radius to the tank’s radius and its depth to the tank’s height. The two ratios are equal.",
+        "idea": "In the conical tank, water radius divided by water depth equals tank radius divided by tank height.",
         "mark": "\\frac aA",
         "reasoning": "The tank is 6 m tall with radius 2 m, so $r/h=2/6$ and $r=h/3$.",
         "theorems": [
@@ -1358,18 +1358,18 @@
   "inverse": {
     "title": "Inverse functions",
     "href": "../lectures/15-inverse-functions.html#inverse-functions",
-    "definition": "If $f$ is one-to-one and $f(a)=b$, its inverse sends $b$ back to $a$. The outputs of $f$ form the domain of its inverse.",
+    "definition": "For a one-to-one function $f$, its inverse sends each output $b=f(a)$ back to the unique input $a$.",
     "formula": "$f^{-1}(f(x))=x,\\qquad f(f^{-1}(y))=y$",
-    "idea": "An inverse works backward. If a function sends $2$ to $5$, its inverse sends $5$ to $2$.",
+    "idea": "The range of $f$ is the domain of $f^{-1}$.",
     "example": "Restrict $f(x)=x^2$ to $x\\ge0$. Its inverse is $f^{-1}(x)=\\sqrt{x}$.",
     "parts": [
       {
         "title": "One-to-one and domain restrictions",
         "kind": "Definition",
         "href": "../lectures/00-functions.html#one-to-one-functions-and-domain-restrictions",
-        "definition": "A function is one-to-one if different inputs always give different outputs. Restricting its domain to a one-to-one interval gives that branch an inverse.",
+        "definition": "A function is one-to-one if distinct inputs have distinct outputs.",
         "formula": "$f(u)=f(v)\\quad\\Longrightarrow\\quad u=v$",
-        "idea": "Both $2$ and $-2$ square to $4$. Restricting squaring to nonnegative inputs gives its inverse just one answer.",
+        "idea": "Squaring takes $2$ and $-2$ to $4$. Restricting to $x\\ge0$ gives the inverse $\\sqrt{x}$.",
         "symbol": "$f^{-1}(x)=\\sqrt{x}$",
         "mark": "f^{-1}",
         "reasoning": "On $x\\ge0$, the inverse of $x^2$ is $\\sqrt{x}$.",
@@ -1381,9 +1381,9 @@
         "title": "The graph of an inverse",
         "kind": "Method",
         "href": "../lectures/15-inverse-functions.html#inverse-functions",
-        "definition": "A point on the graph of $f$ gives a point on the graph of $f^{-1}$ by exchanging its coordinates.",
+        "definition": "The graph of $f^{-1}$ is the reflection of the graph of $f$ across $y=x$.",
         "formula": "$(a,b)\\longleftrightarrow(b,a)$",
-        "idea": "Swap the coordinates of each point. This reflects the graph across the line $y=x$.",
+        "idea": "A point $(2,5)$ on the original graph becomes $(5,2)$ on the inverse graph.",
         "oldSlugs": [
           "corresponding-points"
         ],
@@ -1404,9 +1404,9 @@
         "title": "The inverse-function derivative",
         "kind": "Theorem",
         "href": "../lectures/15-inverse-functions.html#the-inverse-function-derivative",
-        "definition": "Suppose $f$ is continuous and one-to-one on an open interval containing $a$, with $f'(a)$ defined and nonzero. At $b=f(a)$ the inverse has slope $1/f'(a)$.",
+        "definition": "Suppose $f$ is continuous and one-to-one on an open interval containing $a$, with $f'(a)$ defined and nonzero. Its inverse has derivative $1/f'(a)$ at $b=f(a)$.",
         "formula": "$(f^{-1})'(b)=\\frac{1}{f'(a)}$",
-        "idea": "Find the original input that gives the desired output. The inverse slope is the reciprocal of the nonzero slope there.",
+        "idea": "Reflection across $y=x$ exchanges rise and run, giving reciprocal slopes.",
         "oldSlugs": [
           "reciprocal-slope"
         ],
@@ -1428,18 +1428,18 @@
   "exp": {
     "title": "Exponentials and logarithms",
     "href": "../lectures/17-exponential-logarithmic.html#the-natural-exponential-and-logarithm",
-    "definition": "The derivative of the natural exponential equals the exponential itself. Its inverse, the natural logarithm, has derivative $1/x$ for $x>0$.",
+    "definition": "The natural exponential $e^x$ is its own derivative. Its inverse, $\\ln x$, has derivative $1/x$ for $x>0$.",
     "formula": "$\\frac{d}{dx}e^x=e^x$\n$\\frac{d}{dx}\\ln x=\\frac1x\\quad(x>0)$",
-    "idea": "On the graph of $e^x$, the slope equals the height. Its inverse, $\\ln x$, tells you which exponent gives $x$.",
+    "idea": "At every point on $y=e^x$, the tangent slope equals the height.",
     "example": "At $(0,1)$ on $y=e^x$, the tangent slope is $1$ and the tangent line is $y=1+x$.",
     "parts": [
       {
         "title": "Exponential and logarithmic functions",
         "kind": "Definition",
         "href": "../lectures/17-exponential-logarithmic.html#review",
-        "definition": "For a base $a>0$, $a\\ne1$, the logarithm $\\log_a x$ is the exponent that produces $x$ from $a$. It is defined for $x>0$ and inverts the function $a^x$.",
+        "definition": "For $a>0$, $a\\ne1$, and $x>0$, the logarithm $\\log_a x$ is the unique exponent $y$ such that $a^y=x$.",
         "formula": "$y=\\log_a x\\quad\\Longleftrightarrow\\quad a^y=x$",
-        "idea": "A logarithm answers “Which exponent?” Since $2^3=8$, the base-two logarithm of $8$ is $3$.",
+        "idea": "Since $2^3=8$, we have $\\log_2 8=3$.",
         "mark": "a^x",
         "aliases": "logarithm base exponential domain range",
         "figure": {
@@ -1452,9 +1452,9 @@
         "title": "The number e",
         "kind": "Definition",
         "href": "../lectures/17-exponential-logarithmic.html#what-is-e",
-        "definition": "Among the exponential curves $y=a^x$ with $a>0$, the base $e$ is the unique one whose tangent at $(0,1)$ has slope $1$.",
+        "definition": "The number $e$ is the unique base $a>0$ for which $y=a^x$ has slope $1$ at $x=0$.",
         "formula": "$F(a)=\\lim_{h\\to0}\\frac{a^h-1}{h},\\qquad F(e)=1$",
-        "idea": "Every exponential $a^x$ passes through $(0,1)$. The base $e$ gives slope $1$ there.",
+        "idea": "Every exponential $y=a^x$ with $a>0$ passes through $(0,1)$. Its slope there depends on the base.",
         "symbol": "$F(e)=1$",
         "mark": "e",
         "theorems": [
@@ -1465,9 +1465,9 @@
         "title": "The natural exponential and logarithm",
         "kind": "Rule",
         "href": "../lectures/17-exponential-logarithmic.html#the-natural-exponential-and-logarithm",
-        "definition": "The natural exponential is its own derivative. The natural logarithm has derivative $1/x$ for $x>0$. With an inner function $u(x)$, the chain rule contributes the factor $u'(x)$.",
+        "definition": "For differentiable $u=u(x)$, apply the chain rule to $e^u$ or $\\ln u$. The logarithm requires $u>0$.",
         "formula": "$\\frac{d}{dx}e^u=e^u u'$\n$\\frac{d}{dx}\\ln u=\\frac{u'}{u}\\quad(u>0)$",
-        "idea": "In $e^{x^2}$, the exponent changes too. Its derivative contributes a factor of $2x$.",
+        "idea": "For $e^{x^2}$ the inner derivative is $2x$, so the derivative is $2xe^{x^2}$.",
         "oldSlugs": [
           "log-of-a-function"
         ],
@@ -1483,9 +1483,9 @@
         "title": "Relative growth",
         "kind": "Definition",
         "href": "../lectures/17-exponential-logarithmic.html#relative-growth",
-        "definition": "Relative growth rate is the instantaneous rate of change divided by the current amount. A positive exponential quantity $P(t)=P_0e^{kt}$ has constant relative growth rate $k$.",
+        "definition": "For a positive quantity $P(t)$, its relative growth rate is $P'(t)/P(t)$.",
         "formula": "$P'(t)=kP(t),\\qquad \\frac{P'(t)}{P(t)}=k$",
-        "idea": "Divide the growth rate by the amount present. This tells you how fast each unit of the amount is growing.",
+        "idea": "For $P(t)=P_0e^{kt}$ with $P_0>0$, that rate is the constant $k$.",
         "mark": "\\frac{y'}{y}",
         "theorems": [
           "d-relative"
@@ -1495,9 +1495,9 @@
         "title": "Other bases",
         "kind": "Rule",
         "href": "../lectures/17-exponential-logarithmic.html#other-bases",
-        "definition": "For $a>0$, differentiating $a^x$ contributes a factor $\\ln a$. For $\\log_a x$, also require $a\\ne1$ and $x>0$.",
+        "definition": "For $a>0$, differentiating $a^x$ gives the factor $\\ln a$. The derivative of $\\log_a x$ also requires $a\\ne1$ and $x>0$.",
         "formula": "$\\frac{d}{dx}a^x=a^x\\ln a$\n$\\frac{d}{dx}\\log_a x=\\frac{1}{x\\ln a}$",
-        "idea": "The derivative of $a^x$ is a constant times $a^x$. The base determines that constant, $\\ln a$.",
+        "idea": "Rewriting $a^x=e^{x\\ln a}$ explains the factor $\\ln a$.",
         "oldSlugs": [
           "general-base",
           "logarithms-in-other-bases"
@@ -1511,9 +1511,9 @@
         "title": "Logarithm laws",
         "kind": "Rule",
         "href": "../lectures/17-exponential-logarithmic.html#algebraic-laws",
-        "definition": "For positive $u,v$, a logarithm turns a product into a sum, a quotient into a difference, and a power into a multiple.",
+        "definition": "For positive $u,v$, logarithms turn products into sums, quotients into differences, and powers into multiples.",
         "formula": "$\\ln(uv)=\\ln u+\\ln v$\n$\\ln\\!\\left(\\frac{u}{v}\\right)=\\ln u-\\ln v$\n$\\ln(u^r)=r\\ln u$",
-        "idea": "For positive factors, a logarithm turns a product into a sum. It also lets you bring an exponent out in front.",
+        "idea": "In $\\ln(x^x)$ with $x>0$, the power law brings the exponent down to give $x\\ln x$.",
         "mark": "\\ln",
         "theorems": [
           "d-loglaws"
@@ -1538,18 +1538,18 @@
   "logdiff": {
     "title": "Logarithmic differentiation",
     "href": "../lectures/17-exponential-logarithmic.html#logarithmic-differentiation",
-    "definition": "For a positive function $y$, taking logarithms can turn products into sums and exponents into factors. Differentiate the resulting equation and multiply by $y$ to recover $y'$.",
+    "definition": "For $y>0$, take logarithms, simplify, then differentiate implicitly and solve for $y'$.",
     "formula": "$\\frac{d}{dx}\\ln y=\\frac{y'}{y}$",
-    "idea": "In $y=x^x$, both the base and exponent change. Taking logs gives $\\ln y=x\\ln x$, a product you can differentiate.",
+    "idea": "A variable exponent becomes a factor. For $x>0$, $\\ln(x^x)=x\\ln x$.",
     "example": "For $y=x^x$ with $x>0$, the result is $y'=x^x(\\ln x+1)$.",
     "parts": [
       {
         "title": "Taking logarithms",
         "kind": "Example",
         "href": "../lectures/17-exponential-logarithmic.html#logarithmic-differentiation",
-        "definition": "Let $y=x^x$ for $x>0$. Taking logarithms gives $\\ln y=x\\ln x$.",
+        "definition": "For $y=x^x$ with $x>0$, taking logarithms gives $\\ln y=x\\ln x$.",
         "formula": "$\\frac{y'}{y}=\\ln x+1$\n$y'=x^x(\\ln x+1)$",
-        "idea": "Differentiating $\\ln y$ gives $y'/y$. Multiply by $y$ to get the derivative you wanted.",
+        "idea": "Differentiating the left side gives $y'/y$ by the chain rule. Multiply by $y$ to recover $y'$.",
         "oldSlugs": [
           "bring-down-the-exponent",
           "recover-the-derivative"
@@ -1566,9 +1566,9 @@
         "title": "Variable base and exponent",
         "kind": "Method",
         "href": "../lectures/17-exponential-logarithmic.html#the-general-calculation",
-        "definition": "With a positive base, the logarithm brings a variable exponent down as a factor. Both the base and the exponent can then be differentiated with the product and chain rules.",
+        "definition": "For differentiable $f,g$ with $f>0$, set $y=f^g$. Then $\\ln y=g\\ln f$.",
         "formula": "$\\frac{y'}{y}=g'(x)\\ln f(x)+g(x)\\frac{f'(x)}{f(x)}$",
-        "idea": "Take logs to turn a changing exponent into a factor. Then use the product rule to account for both changes.",
+        "idea": "The product rule accounts for both changes, one in the exponent and one in the base.",
         "symbol": "$y=f(x)^{g(x)}$",
         "mark": "f^g",
         "theorems": [
@@ -1581,7 +1581,7 @@
         "href": "../lectures/17-exponential-logarithmic.html#the-power-rule-for-real-exponents",
         "definition": "For every real constant $r$, the derivative of $x^r$ is $rx^{r-1}$ on $x>0$.",
         "formula": "$\\frac{d}{dx}x^r=rx^{r-1}$",
-        "idea": "For $x>0$, taking logs of $y=x^r$ gives $\\ln y=r\\ln x$, even when the fixed exponent is a fraction.",
+        "idea": "Taking logarithms turns $y=x^r$ into $\\ln y=r\\ln x$, with $r$ constant.",
         "oldSlugs": [
           "real-exponents"
         ],
@@ -1601,18 +1601,18 @@
   "trig": {
     "title": "Trigonometric derivatives",
     "href": "../lectures/13-trigonometric-derivatives.html#trigonometric-notation-we-will-use",
-    "definition": "With angles measured in radians, the six trigonometric derivative formulas apply on the domain of each function.",
+    "definition": "With angles in radians, sine differentiates to cosine and cosine to negative sine.",
     "formula": "$\\frac{d}{dx}\\sin x=\\cos x$\n$\\frac{d}{dx}\\cos x=-\\sin x$",
-    "idea": "With angles in radians, cosine gives the slope of the sine graph. At a peak of sine, cosine is zero.",
+    "idea": "The other four derivatives follow by writing the functions as quotients or reciprocals of sine and cosine.",
     "example": "A mass on a spring with position $s(t)=\\cos t$ has velocity $v(t)=-\\sin t$ and acceleration $a(t)=-\\cos t$.",
     "parts": [
       {
         "title": "Sine and cosine",
         "kind": "Rule",
         "href": "../lectures/13-trigonometric-derivatives.html#trigonometric-notation-we-will-use",
-        "definition": "With angles measured in radians, the derivative of sine is cosine, and the derivative of cosine is negative sine.",
+        "definition": "For $x$ in radians, the slope of the sine graph at $x$ is $\\cos x$. The slope of the cosine graph is $-\\sin x$.",
         "formula": "$\\frac{d}{dx}\\sin x=\\cos x$\n$\\frac{d}{dx}\\cos x=-\\sin x$",
-        "idea": "For a spring with position $\\cos t$, velocity is $-\\sin t$. At the top and bottom of each swing the spring pauses.",
+        "idea": "For the spring position $s(t)=\\cos t$, velocity vanishes at the peaks and troughs.",
         "oldSlugs": [
           "fundamental-limit"
         ],
@@ -1627,9 +1627,9 @@
         "title": "Tangent and cotangent",
         "kind": "Rule",
         "href": "../lectures/13-trigonometric-derivatives.html#using-quotients-to-explain-the-new-formulas",
-        "definition": "On their domains, tangent differentiates to secant squared and cotangent to negative cosecant squared.",
+        "definition": "In radians, the tangent derivative holds where $\\cos x\\ne0$ and the cotangent derivative where $\\sin x\\ne0$.",
         "formula": "$\\frac{d}{dx}\\tan x=\\sec^2 x$\n$\\frac{d}{dx}\\cot x=-\\csc^2 x$",
-        "idea": "Write tangent as sine divided by cosine. The quotient rule gives its derivative wherever cosine is nonzero.",
+        "idea": "Write $\\tan x=\\sin x/\\cos x$ and apply the quotient rule.",
         "mark": "\\tan",
         "theorems": [
           "d-trig",
@@ -1640,9 +1640,9 @@
         "title": "Secant and cosecant",
         "kind": "Rule",
         "href": "../lectures/13-trigonometric-derivatives.html#trigonometric-notation-we-will-use",
-        "definition": "The derivative of secant is secant times tangent. The derivative of cosecant is negative cosecant times cotangent. These formulas use radians and apply wherever the function is defined.",
+        "definition": "In radians, the secant derivative holds where $\\cos x\\ne0$ and the cosecant derivative where $\\sin x\\ne0$.",
         "formula": "$\\frac{d}{dx}\\sec x=\\sec x\\tan x$\n$\\frac{d}{dx}\\csc x=-\\csc x\\cot x$",
-        "idea": "Secant is the reciprocal of cosine, and cosecant is the reciprocal of sine. Use these to recover their derivatives.",
+        "idea": "Use $\\sec x=1/\\cos x$ and $\\csc x=1/\\sin x$ to recover the formulas.",
         "mark": "\\sec",
         "theorems": [
           "d-trig",
@@ -1653,9 +1653,9 @@
         "title": "Choose the rule from the structure",
         "kind": "Method",
         "href": "../lectures/13-trigonometric-derivatives.html#choose-the-rule-from-the-structure",
-        "definition": "Identify the outer operation before differentiating a trigonometric expression.",
+        "definition": "Choose the differentiation rule from the outermost operation.",
         "formula": "$\\frac{d}{dx}(x^3\\cot x)=3x^2\\cot x-x^3\\csc^2x$",
-        "idea": "In $x^3\\cot x$, two functions are multiplied. Start with the product rule, then differentiate each factor.",
+        "idea": "In $x^3\\cot x$ the outer operation is multiplication, so start with the product rule.",
         "oldSlugs": [
           "an-inside-angle"
         ],
@@ -1678,18 +1678,18 @@
     "title": "Second derivative",
     "href": "../lectures/10-derivative-function.html#higher-order-derivatives",
     "kind": "Definition",
-    "definition": "The second derivative $f''$ measures how fast the first derivative $f'$ changes. On a graph, it measures how the tangent slope changes as the input increases.",
+    "definition": "The second derivative $f''$ is the derivative of $f'$ wherever $f'$ is differentiable.",
     "formula": "$f''(x)=\\frac{d}{dx}f'(x)$",
-    "idea": "The first derivative gives the slope. The second derivative tells whether that slope is getting larger or smaller as you move right.",
+    "idea": "It gives the rate at which tangent slope changes with $x$.",
     "example": "For $f(x)=3x-x^2$, the slope is $f'(x)=3-2x$, so $f''(x)=-2$.",
     "parts": [
       {
         "title": "Differentiate again",
         "href": "../lectures/10-derivative-function.html#higher-order-derivatives",
         "kind": "Method",
-        "definition": "Use the derivative definition with $f'$ in place of $f$.",
+        "definition": "Apply the difference quotient to $f'$ and take its limit as $h\\to0$, when the limit exists.",
         "formula": "$f''(x)=\\lim_{h\\to0}\\frac{f'(x+h)-f'(x)}h$",
-        "idea": "Use the slope as your new function and differentiate it. For a parabola, this gives a constant.",
+        "idea": "The numerator measures the change in slope over a step of length $h$.",
         "oldSlugs": [
           "slope-changing"
         ],
@@ -1708,9 +1708,9 @@
         "title": "At a horizontal tangent",
         "href": "../lectures/section-4-3.html#second-derivative-test",
         "kind": "Theorem",
-        "definition": "Suppose $f'(c)=0$ and $f''$ is continuous near $c$. A positive second derivative at $c$ gives a local minimum, and a negative one gives a local maximum.",
-        "formula": "$f''(c)>0\\ \\Rightarrow\\ \\text{local minimum}$",
-        "idea": "At a horizontal tangent, a positive second derivative means the graph bends up into a valley.",
+        "definition": "Suppose $f'(c)=0$ and $f''$ is continuous near $c$. If $f''(c)>0$, $f(c)$ is a local minimum. If $f''(c)<0$, it is a local maximum.",
+        "formula": "$f''(c)>0\\Rightarrow\\text{local minimum}$\n$f''(c)<0\\Rightarrow\\text{local maximum}$",
+        "idea": "When $f''(c)>0$, the slope increases through zero, so $f$ falls and then rises.",
         "oldSlugs": [
           "stationary-point-test"
         ],
@@ -1732,18 +1732,18 @@
     "title": "Increasing and decreasing",
     "href": "../lectures/section-4-3.html#the-first-derivative-test",
     "kind": "Definition",
-    "definition": "A function is increasing on an interval if each larger input gives a larger output. It is decreasing if each larger input gives a smaller output. Both comparisons use any two inputs $u<v$ in the interval.",
-    "formula": "$f(u)<f(v)\\quad\\text{(increasing)}$\n$f(u)>f(v)\\quad\\text{(decreasing)}$",
-    "idea": "Read a graph from left to right. Where its slope stays positive, it rises. Where its slope stays negative, it falls.",
+    "definition": "On an interval, $f$ is increasing if larger inputs always give larger outputs, and decreasing if larger inputs always give smaller outputs.",
+    "formula": "$u<v\\implies f(u)<f(v)\\quad\\text{(increasing)}$\n$u<v\\implies f(u)>f(v)\\quad\\text{(decreasing)}$",
+    "idea": "An increasing function can have a horizontal tangent. For $f(x)=x^3$, the only such point is the origin.",
     "example": "For $f(x)=4x^3-12x+12$ on $[-2,3]$, the derivative has signs $+,-,+$ on the intervals cut by $-1$ and $1$.",
     "parts": [
       {
         "title": "The sign of the derivative",
         "href": "../lectures/section-4-3.html#the-first-derivative-test",
         "kind": "Rule",
-        "definition": "A positive derivative throughout an interval implies increase there. A negative derivative throughout the interval implies decrease.",
+        "definition": "If $f'>0$ throughout an interval, $f$ is increasing there. If $f'<0$ throughout, $f$ is decreasing.",
         "formula": "$f'>0\\ \\Rightarrow\\ f\\text{ increases}$\n$f'<0\\ \\Rightarrow\\ f\\text{ decreases}$",
-        "idea": "Look at the sign of the first derivative across an interval to decide whether the function rises or falls there.",
+        "idea": "A zero derivative at one point is possible even when the function increases through it.",
         "oldSlugs": [
           "increasing",
           "decreasing",
@@ -1760,9 +1760,9 @@
         "title": "Drawing a sign graph",
         "href": "../lectures/curve-sketching.html#curve-sketching-steps",
         "kind": "Method",
-        "definition": "A sign graph records where an expression is positive, negative, zero, or undefined. For the derivative, its signs tell us where the original graph rises or falls.",
+        "definition": "A sign graph marks the zeros and undefined inputs of an expression and gives its sign between them.",
         "formula": "$f'(x)=12(x-1)(x+1)$",
-        "idea": "Mark where the derivative is zero or undefined. Test the sign between consecutive marks to see which way the graph goes.",
+        "idea": "For $12(x-1)(x+1)$, the factors have opposite signs only between $-1$ and $1$.",
         "symbol": "$f'=12(x-1)(x+1)$",
         "mark": "\\pm",
         "reasoning": "For $f'(x)=12(x-1)(x+1)$ on $(-2,3)$, the signs are $+,-,+$ on the intervals cut by $-1$ and $1$.",
@@ -1788,18 +1788,18 @@
     "title": "Concavity",
     "href": "../lectures/section-4-3.html#concavity",
     "kind": "Definition",
-    "definition": "A differentiable graph is concave up on an interval when its tangent slopes increase from left to right. It is concave down when its tangent slopes decrease.",
+    "definition": "On an interval where $f$ is differentiable, its graph is concave up if $f'$ is increasing and concave down if $f'$ is decreasing.",
     "formula": "$f'\\text{ increasing}\\ \\Rightarrow\\ \\text{concave up}$\n$f'\\text{ decreasing}\\ \\Rightarrow\\ \\text{concave down}$",
-    "idea": "Watch the slopes as you move right. If they get larger, the graph bends up. If they get smaller, it bends down.",
+    "idea": "A falling curve can be concave up. Its negative slopes then become less steep.",
     "example": "For $g(x)=x^3+1$, the slopes $g'(x)=3x^2$ decrease up to $0$ and increase after $0$.",
     "parts": [
       {
         "title": "Tangent slopes",
         "href": "../lectures/section-4-3.html#concavity",
         "kind": "Definition",
-        "definition": "To compare slopes, take any two inputs $u<v$ in the interval. If the slope at $v$ is always greater than at $u$, the graph is concave up. If it is always smaller, the graph is concave down.",
+        "definition": "On a differentiable curve, compare $f'(u)$ and $f'(v)$ for every pair $u<v$ in the interval. Increasing slopes give concavity up, decreasing slopes give concavity down.",
         "formula": "$f'(u)<f'(v)\\quad\\text{(concave up)}$\n$f'(u)>f'(v)\\quad\\text{(concave down)}$",
-        "idea": "A slope that goes from $-5$ to $-2$ has increased. A graph can fall while bending upward.",
+        "idea": "A change in slope from $-5$ to $-2$ is an increase.",
         "oldSlugs": [
           "concave-up",
           "concave-down",
@@ -1815,9 +1815,9 @@
         "title": "Concavity test",
         "href": "../lectures/section-4-3.html#concavity-test",
         "kind": "Theorem",
-        "definition": "If $f''>0$ throughout an interval, the graph is concave up there. If $f''<0$ throughout the interval, it is concave down.",
+        "definition": "If $f''>0$ throughout an interval, the graph is concave up there. If $f''<0$ throughout, it is concave down.",
         "formula": "$f''>0\\ \\Rightarrow\\ \\text{concave up}$\n$f''<0\\ \\Rightarrow\\ \\text{concave down}$",
-        "idea": "A positive second derivative means the slopes are increasing, so the graph bends upward on that interval.",
+        "idea": "Apply the increase and decrease rule to $f'$.",
         "symbol": "$f''>0,\\quad f''<0$",
         "mark": "f''",
         "theorems": [
@@ -1841,18 +1841,18 @@
     "title": "Inflection points",
     "href": "../lectures/section-4-3.html#inflection-point",
     "kind": "Definition",
-    "definition": "An inflection point is a point $(c,f(c))$ where $f$ is continuous and the graph changes concavity as $x$ passes through $c$.",
-    "formula": "$\\text{concave up}\\ \\longleftrightarrow\\ \\text{concave down}$",
-    "idea": "Follow the curve through a point. If it switches from bending down to bending up, or vice versa, that is an inflection point.",
+    "definition": "An inflection point is a point $(c,f(c))$ where $f$ is continuous and its graph changes concavity.",
+    "formula": "$g(x)=x^3+1,\\qquad g''(x)=6x$",
+    "idea": "A curve can change concavity while it keeps increasing, as $g(x)=x^3+1$ does at $0$.",
     "example": "The graph of $g(x)=x^3+1$ changes from concave down to concave up at $(0,1)$.",
     "parts": [
       {
         "title": "Where does concavity change?",
         "href": "../lectures/section-4-3.html#inflection-point",
         "kind": "Method",
-        "definition": "Make a sign graph for $f''$. Look for adjacent intervals with opposite concavities and verify continuity at their common input.",
+        "definition": "At a point of continuity, opposite signs of $f''$ on the two adjacent intervals give an inflection point.",
         "formula": "$g(x)=x^3+1,\\qquad g''(x)=6x$",
-        "idea": "Look for a change in the sign of the second derivative. Find the height on the original graph and check continuity there.",
+        "idea": "For $g(x)=x^3+1$, $g''$ changes sign at $0$. The point on the graph is $(0,1)$.",
         "oldSlugs": [
           "candidate",
           "change-of-sign"
@@ -1868,12 +1868,12 @@
         "title": "A break in the domain",
         "href": "../lectures/curve-sketching.html#example-1",
         "kind": "Example",
-        "definition": "An inflection point must be a point on the graph. The branches of $f(x)=x/(x+1)$ bend in opposite directions across $x=-1$, where the function is undefined.",
+        "definition": "For $f(x)=x/(x+1)$, the two branches have opposite concavities on either side of $x=-1$.",
         "formula": "$f''(x)=-\\frac{2}{(x+1)^3}$",
-        "idea": "Opposite bends on either side of a vertical asymptote belong to separate branches. There is no point joining them.",
+        "idea": "There is no point on the graph at $x=-1$ to mark as an inflection point.",
         "symbol": "$x\\ne-1$",
         "mark": "x\\ne-1",
-        "reasoning": "For $f(x)=\\frac{x}{x+1}$ the left branch is concave up and the right branch is concave down. The input $-1$ is excluded, so the graph has no inflection point.",
+        "reasoning": "$f(x)=x/(x+1)$ is concave up for $x<-1$ and concave down for $x>-1$. At $-1$ there is no graph point.",
         "theorems": [
           "concavity-test"
         ]
@@ -1895,18 +1895,18 @@
     "title": "Critical numbers",
     "href": "../lectures/18-maxima-and-minima.html#critical-number",
     "kind": "Definition",
-    "definition": "A critical number of $f$ is an input $c$ in its domain where the derivative is zero or does not exist. The corresponding output $f(c)$ is a critical value.",
-    "formula": "$c\\in D$\n$f'(c)=0\\quad\\text{or}\\quad f'(c)\\text{ does not exist}$",
-    "idea": "Look for points on the graph with a horizontal tangent or no derivative. These are places to check for peaks and valleys.",
+    "definition": "A critical number of $f$ is an input $c$ in its domain where $f'(c)=0$ or $f'(c)$ does not exist.",
+    "formula": "$c\\in\\operatorname{dom}(f),\\qquad f'(c)=0\\ \\text{or}\\ f'(c)\\text{ does not exist}$",
+    "idea": "Every interior local extremum occurs at a critical number. The converse fails for $f(x)=x^3$ at $0$.",
     "example": "For $f(x)=2+|x|$, $0$ is a critical number and $f(0)=2$ is the corresponding critical value.",
     "parts": [
       {
         "title": "A zero derivative",
         "href": "../lectures/18-maxima-and-minima.html#fermat",
         "kind": "Example",
-        "definition": "A differentiable function can pass through a horizontal tangent and keep increasing.",
+        "definition": "For $f(x)=x^3$, the origin has a horizontal tangent and $0$ is a critical number.",
         "formula": "$f(x)=x^3,\\qquad f'(0)=0$",
-        "idea": "The graph of $x^3$ flattens at zero and keeps rising. A zero slope alone does not guarantee a peak or valley.",
+        "idea": "The cubic keeps increasing through zero, so it has no local extremum there.",
         "oldSlugs": [
           "stationary-input"
         ],
@@ -1915,7 +1915,7 @@
           "alt": "The graph of the cubic passes through the origin with a horizontal tangent and keeps increasing.",
           "prompt": "For $f(x)=x^3$, is $0$ a critical number? Does $f(0)$ give a local extremum?",
           "placement": "solution",
-          "reasoning": "$f'(0)=0$, so $0$ is critical. The outputs just left of $0$ are negative and those just right are positive. The origin gives neither a local maximum nor a local minimum."
+          "reasoning": "$f'(0)=0$, so $0$ is critical. Since $x^3<0$ to the left and $x^3>0$ to the right, $f(0)=0$ is neither extremum."
         },
         "symbol": "$f'(0)=0$",
         "mark": "f'(0)",
@@ -1929,9 +1929,9 @@
         "title": "An undefined derivative",
         "href": "../lectures/18-maxima-and-minima.html#worked-examples",
         "kind": "Example",
-        "definition": "For $f(x)=2+|x|$, the left slope at $0$ is $-1$ and the right slope is $1$. The derivative at $0$ does not exist.",
+        "definition": "For $f(x)=2+|x|$, the one-sided slopes at $0$ are $-1$ and $1$. Thus $0$ is a critical number.",
         "formula": "$f(0)=2,\\qquad f'(0)\\text{ does not exist}$",
-        "idea": "A sharp corner can be the bottom of a valley. Include it when looking for possible extrema.",
+        "idea": "A corner can give a minimum even though the derivative is undefined there.",
         "oldSlugs": [
           "undefined-derivative"
         ],
@@ -1947,9 +1947,9 @@
         "title": "Critical number and critical value",
         "href": "../lectures/18-maxima-and-minima.html#critical-number",
         "kind": "Definition",
-        "definition": "A critical number is an input. Evaluating the original function there gives its critical value.",
+        "definition": "If $c$ is a critical number of $f$, its critical value is $f(c)$.",
         "formula": "$c\\quad\\longmapsto\\quad f(c)$",
-        "idea": "The critical number is the input. Plug it into the original function to get the critical value, the height.",
+        "idea": "On the graph, the critical number is the horizontal coordinate and the critical value is the height.",
         "oldSlugs": [
           "critical-value"
         ],
@@ -1972,18 +1972,18 @@
     "title": "Global extrema",
     "href": "../lectures/18-maxima-and-minima.html#global-extrema",
     "kind": "Definition",
-    "definition": "A global maximum is the greatest output a function actually reaches on its domain. A global minimum is the least output it reaches.",
-    "formula": "$\\text{maximum:}\\quad f(c)\\ge f(x)$\n$\\text{minimum:}\\quad f(c)\\le f(x)$",
-    "idea": "Compare heights across the whole graph. The greatest height the graph reaches is its global maximum.",
+    "definition": "On a domain $D$, $f(c)$ is a global maximum if $c\\in D$ and $f(x)\\le f(c)$ for every $x\\in D$. Reverse the inequality for a global minimum.",
+    "formula": "$f(c)=\\max_{x\\in D} f(x)\\quad\\text{or}\\quad f(c)=\\min_{x\\in D}f(x),\\qquad D=\\operatorname{dom}(f)$",
+    "idea": "A global maximum is a height the graph reaches. It may reach that height at several inputs.",
     "example": "For $f(x)=1-x^2$ on $[-1,3]$, the global maximum is $1$ at $x=0$ and the global minimum is $-8$ at $x=3$.",
     "parts": [
       {
         "title": "Closed-interval method",
         "href": "../lectures/18-maxima-and-minima.html#closed-interval-method",
         "kind": "Method",
-        "definition": "For a continuous function on $[a,b]$, list both endpoints and every interior critical number. Compare the function values at these inputs.",
+        "definition": "For continuous $f$ on $[a,b]$, compare its values at both endpoints and all interior critical numbers. The greatest and least are the global extrema.",
         "formula": "$f(a),\\quad f(c_1),\\ \\ldots,\\ f(c_k),\\quad f(b)$",
-        "idea": "For a continuous function on a closed interval, compare the heights at both endpoints and at every interior critical number.",
+        "idea": "The Extreme Value Theorem guarantees both values. Fermat’s theorem gives the interior candidates.",
         "oldSlugs": [
           "global-maximum",
           "global-minimum"
@@ -2000,9 +2000,9 @@
         "title": "Check the endpoints",
         "href": "../lectures/18-maxima-and-minima.html#worked-examples",
         "kind": "Example",
-        "definition": "The function $f(x)=x+2$ on $[-1,1]$ has no interior critical numbers because $f'(x)=1$ throughout.",
+        "definition": "For $f(x)=x+2$ on $[-1,1]$, the derivative is positive throughout the interior. Both global extrema occur at endpoints.",
         "formula": "$f(-1)=1,\\qquad f(1)=3$",
-        "idea": "If a graph rises across a closed interval, its lowest point is the left endpoint and its highest is the right endpoint.",
+        "idea": "The line rises from $f(-1)=1$ to $f(1)=3$.",
         "symbol": "$f(-1)=1,\\quad f(1)=3$",
         "mark": "f(b)",
         "reasoning": "For $f(x)=x+2$ on $[-1,1]$, $f'(x)=1$ everywhere. The minimum is $f(-1)=1$ and the maximum is $f(1)=3$.",
@@ -2022,18 +2022,18 @@
     "title": "Local extrema",
     "href": "../lectures/18-maxima-and-minima.html#local-extrema",
     "kind": "Definition",
-    "definition": "A function has a local maximum at $c$ if every sufficiently nearby input in its domain has output less than or equal to $f(c)$. For a local minimum, all those outputs are greater than or equal to $f(c)$.",
+    "definition": "At a domain point $c$, $f(c)$ is a local maximum if $f(x)\\le f(c)$ for every sufficiently nearby domain point $x$. Reverse the inequality for a local minimum.",
     "formula": "$\\text{maximum:}\\quad f(x)\\le f(c)$\n$\\text{minimum:}\\quad f(x)\\ge f(c)$",
-    "idea": "Zoom in around one point. A local maximum is at least as high as every nearby point. A local minimum is at least as low.",
+    "idea": "For $f(x)=4x^3-12x+12$, the local maximum $f(-1)=20$ is smaller than $f(3)=84$.",
     "example": "For $f(x)=4x^3-12x+12$ on $[-2,3]$, the graph rises and then falls at $x=-1$, giving a local maximum of $f(-1)=20$.",
     "parts": [
       {
         "title": "What counts as nearby?",
         "href": "../lectures/18-maxima-and-minima.html#local-extrema",
         "kind": "Definition",
-        "definition": "Choose an open interval around $c$ and restrict the comparison to domain points in that interval. At an included endpoint, compare on the side belonging to the domain.",
+        "definition": "For some $\\delta>0$, compare $f(c)$ with every $f(x)$ for $x$ in the domain $D$ within distance $\\delta$ of $c$.",
         "formula": "$x\\in D\\cap(c-\\delta,c+\\delta)$",
-        "idea": "Look only at points close to the input. At an included endpoint, the nearby points can all be on one side.",
+        "idea": "At the left endpoint of a closed interval, only points to its right enter the comparison.",
         "oldSlugs": [
           "local-maximum",
           "local-minimum"
@@ -2045,9 +2045,9 @@
         "title": "Classifying a critical number",
         "href": "../lectures/section-4-3.html#the-first-derivative-test",
         "kind": "Method",
-        "definition": "Check whether a continuous graph rises or falls throughout each side of an interior critical number, sufficiently close to it.",
-        "formula": "$\\text{rises then falls}\\ \\Rightarrow\\ \\text{local maximum}$\n$\\text{falls then rises}\\ \\Rightarrow\\ \\text{local minimum}$",
-        "idea": "Read the graph from left to right. Rising then falling makes a peak. Falling then rising makes a valley.",
+        "definition": "Suppose $c$ is an interior critical number and $f$ is continuous there. Rising then falling gives a local maximum at $c$. Falling then rising gives a local minimum.",
+        "formula": "$f'>0\\ \\text{then}\\ f'<0\\quad\\Rightarrow\\quad\\text{local maximum}$\n$f'<0\\ \\text{then}\\ f'>0\\quad\\Rightarrow\\quad\\text{local minimum}$",
+        "idea": "Read the signs of $f'$ just before and just after the critical number.",
         "symbol": "$+\\ \\longrightarrow\\ -$",
         "mark": "+\\to-",
         "reasoning": "For $p(x)=\\cos x$, $p'(x)=-\\sin x$ changes from positive to negative at $0$. The local maximum is $p(0)=1$.",
@@ -2068,18 +2068,18 @@
     "title": "Optimization",
     "href": "../lectures/optimization.html#primer",
     "kind": "Method",
-    "definition": "Optimization means finding the largest or smallest value of an objective function among all choices that satisfy the constraints.",
+    "definition": "To optimize an objective function is to find its greatest or least value among the inputs satisfying the constraints.",
     "formula": "$\\left\\{\\begin{aligned}\\text{maximize or minimize}\\quad &F(x,y)\\\\ \\text{subject to}\\quad &(x,y)\\in S\\end{aligned}\\right.$",
-    "idea": "Choose what to maximize or minimize. For a folded box, the question is which corner cut gives the greatest volume.",
+    "idea": "For a folded box, the cut size is the input and the volume is the quantity to maximize.",
     "example": "Among pairs $x,y\\ge0$ with $x+y=6$, the product $xy$ has global maximum $9$ at $(3,3)$.",
     "parts": [
       {
         "title": "Objective function and constraints",
         "href": "../lectures/optimization.html#primer",
         "kind": "Method",
-        "definition": "The objective function gives the quantity being maximized or minimized. A constraint restricts which inputs are allowed. For two numbers with a fixed sum, the product can be the objective and the sum the constraint.",
+        "definition": "The objective is the quantity to maximize or minimize. The constraints specify the allowed inputs.",
         "formula": "$\\left\\{\\begin{aligned}\\text{maximize}\\quad &P(x,y)=xy\\\\ \\text{subject to}\\quad &x+y=6,\\quad x,y\\ge 0\\end{aligned}\\right.$",
-        "idea": "For two numbers that add to $6$, choosing $x$ fixes the other number at $6-x$. Their product is now a function of $x$ alone.",
+        "idea": "If $x+y=6$ and $x,y\\ge0$, their product is $x(6-x)$ with $0\\le x\\le6$.",
         "oldSlugs": [
           "objective",
           "constraint"
@@ -2095,9 +2095,9 @@
         "title": "Folding a box",
         "href": "../lectures/optimization.html#optimization-problems",
         "kind": "Example",
-        "definition": "Cutting squares of side $x$ from a 12-inch square gives a box of height $x$ and base side $12-2x$. Maximizing its volume means choosing $x$ in the interval $0<x<6$.",
+        "definition": "Cutting squares of side $x$ from the corners of a $12$-inch square gives a box of height $x$ and base side $12-2x$.",
         "formula": "$V(x)=x(12-2x)^2,\\qquad 0<x<6$",
-        "idea": "A corner cut of length $x$ removes $x$ from both ends of each base edge. The height of the folded box is $x$.",
+        "idea": "The height and base must both be positive, so the allowable cuts satisfy $0<x<6$.",
         "oldSlugs": [
           "feasible-inputs"
         ],
@@ -2120,9 +2120,9 @@
         "title": "Fitting a line",
         "href": "../lectures/optimization.html#optimization-problems",
         "kind": "Example",
-        "definition": "In a least-squares fit, the objective is the sum of the squared vertical distances from the data points to the line. Here the intercept is fixed at $2$, so the slope is the only quantity we choose.",
+        "definition": "Least squares chooses the line that minimizes the sum of squared vertical errors at the data points.",
         "formula": "$E(m)=5(m-1)^2+9$",
-        "idea": "With the intercept fixed, change the slope to make the sum of the squared errors as small as possible.",
+        "idea": "Here the intercept is fixed at $2$, so the squared error depends only on the slope $m$.",
         "oldSlugs": [
           "gradient-descent"
         ],
@@ -2149,18 +2149,18 @@
     "title": "Curve sketching",
     "href": "../lectures/curve-sketching.html#curve-sketching-steps",
     "kind": "Method",
-    "definition": "A curve sketch combines the features that determine a graph’s shape. Domain, intercepts, and asymptotes locate the branches. The signs of the first and second derivatives tell how each branch rises, falls, and bends.",
+    "definition": "Use the domain, intercepts, symmetry, asymptotes, and derivative signs to sketch each branch of $y=f(x)$.",
     "formula": "$f(x),\\qquad f'(x),\\qquad f''(x)$",
-    "idea": "The first derivative tells you where to draw the graph rising or falling. The second tells you which way to bend it.",
+    "idea": "The sign of $f'$ gives the direction of a branch. The sign of $f''$ gives its concavity.",
     "example": "For $f(x)=\\frac{x}{x+1}$, both branches increase. Only the right branch passes through the origin.",
     "parts": [
       {
         "title": "Domain and intercepts",
         "href": "../lectures/curve-sketching.html#curve-sketching-steps",
         "kind": "Method",
-        "definition": "Find the domain first. Solve $f(x)=0$ within that domain for the $x$-intercepts. If $0$ is in the domain, the $y$-intercept is $(0,f(0))$.",
+        "definition": "The $x$-intercepts are $(r,0)$ with $f(r)=0$. The $y$-intercept is $(0,f(0))$ when $0$ belongs to the domain.",
         "formula": "$f(r)=0\\ \\Rightarrow\\ (r,0)\\text{ is on the graph}$",
-        "idea": "Find where the graph meets each axis. Leave out any input where the original function is undefined.",
+        "idea": "Check each proposed intercept in the original function.",
         "oldSlugs": [
           "holes-in-a-sketch"
         ],
@@ -2172,9 +2172,9 @@
         "title": "Symmetry and periodicity",
         "href": "../lectures/curve-sketching.html#curve-sketching-steps",
         "kind": "Method",
-        "definition": "On a domain symmetric about $0$, an even function has $y$-axis symmetry and an odd function has origin symmetry. A period $T>0$ shifts the domain onto itself and repeats every output.",
+        "definition": "On a domain symmetric about $0$, even and odd functions satisfy the identities below. A period $T>0$ shifts the domain onto itself and repeats every output.",
         "formula": "$\\text{even: }f(-x)=f(x),\\quad\\text{odd: }f(-x)=-f(x)$\n$\\text{period }T:\\quad f(x+T)=f(x)$",
-        "idea": "Test whether a reflection, a half-turn about the origin, or a horizontal shift copies the graph onto itself.",
+        "idea": "Even symmetry reflects the graph across the $y$-axis. Odd symmetry rotates it halfway around the origin.",
         "symbol": "$f(-x)=f(x)$",
         "mark": "f(-x)",
         "reasoning": "For $f(x)=\\frac{2x^2}{x^2-1}$, the domain is symmetric about zero and $f(-x)=f(x)$. Reflect the sketch across the $y$-axis."
@@ -2183,9 +2183,9 @@
         "title": "Asymptotes",
         "href": "../lectures/curve-sketching.html#example-1",
         "kind": "Method",
-        "definition": "Check one-sided limits at breaks for vertical asymptotes. At each infinite end, look for a horizontal or slant asymptote.",
+        "definition": "At $x=a$, an infinite one-sided limit gives a vertical asymptote. At either infinite end, test for a horizontal or slant asymptote.",
         "formula": "$\\frac{x}{x+1}=1-\\frac{1}{x+1}$",
-        "idea": "Check near a missing input for a vertical asymptote. Far left and far right, look for a line the graph approaches.",
+        "idea": "In $x/(x+1)=1-1/(x+1)$, the fraction $1/(x+1)$ tends to zero at both ends.",
         "symbol": "$x=-1,\\quad y=1$",
         "mark": "y=1",
         "reasoning": "For $f(x)=\\frac{x}{x+1}=1-\\frac1{x+1}$, the vertical asymptote is $x=-1$ and the horizontal asymptote is $y=1$.",
@@ -2198,15 +2198,15 @@
         "title": "Increase, decrease, and local extrema",
         "href": "../lectures/curve-sketching.html#example-8",
         "kind": "Method",
-        "definition": "Use the sign graph for $f'$ to locate intervals of increase and decrease. At an interior critical number, check whether the direction changes.",
+        "definition": "On each interval, a positive $f'$ gives increase and a negative $f'$ gives decrease. At an interior critical number where $f$ is continuous, check for a sign change.",
         "formula": "$f(x)=\\frac{2x^2}{x^2-1}$\n$f'(x)=\\frac{-4x}{(x^2-1)^2}$",
-        "idea": "Use the sign of the derivative to draw each rising or falling stretch. At a break, start a separate branch.",
+        "idea": "A break in the domain starts a new branch. Split the sign graph there too.",
         "oldSlugs": [
           "first-derivative-chart"
         ],
         "symbol": "$f'(x)$",
         "mark": "f'",
-        "reasoning": "For $f(x)=\\frac{2x^2}{x^2-1}$, split at $-1,0,1$. The excluded inputs separate branches. At $0$ the derivative changes from positive to negative, giving a local maximum of $0$.",
+        "reasoning": "Split at $-1,0,1$. The domain excludes $\\pm1$. At $0$, $f'$ changes from positive to negative, giving the local maximum $f(0)=0$.",
         "theorems": [
           "increasing-decreasing",
           "first-derivative",
@@ -2217,9 +2217,9 @@
         "title": "Concavity and inflection points",
         "href": "../lectures/curve-sketching.html#example-1",
         "kind": "Method",
-        "definition": "Use the sign graph for $f''$ to determine how each branch bends. Mark an inflection point when concavity changes at a point of continuity.",
+        "definition": "Positive $f''$ gives concavity up on an interval. Negative $f''$ gives concavity down. A change of concavity at a point of continuity gives an inflection point.",
         "formula": "$f(x)=\\frac{x}{x+1}$\n$f''(x)=-\\frac{2}{(x+1)^3}$",
-        "idea": "Use the sign of the second derivative to bend each branch. An inflection point needs a change of bend on a continuous curve.",
+        "idea": "For $x/(x+1)$, the opposite signs of $f''$ belong to different branches.",
         "oldSlugs": [
           "second-derivative-chart"
         ],
@@ -2234,9 +2234,9 @@
         "title": "Sketch the branches",
         "href": "../lectures/curve-sketching.html#example-1",
         "kind": "Example",
-        "definition": "Start each branch at a known feature such as an intercept or asymptote. Trace it through each interval in the direction given by the first derivative, with the bend given by the second.",
+        "definition": "Draw the asymptotes and intercepts, then trace each branch using its direction and concavity.",
         "formula": "$x=-1,\\qquad y=1,\\qquad (0,0)$",
-        "idea": "Plot the intercepts and draw the asymptotes first. Then use the signs of the derivatives to shape each branch.",
+        "idea": "For $x/(x+1)$, the left branch lies above $y=1$ and the right branch passes through the origin.",
         "oldSlugs": [
           "assembling-the-sketch"
         ],
@@ -2267,17 +2267,17 @@
     "title": "Functions, domain, and range",
     "kind": "Definition",
     "href": "../lectures/00-functions.html#functions-domain-and-range",
-    "definition": "A function assigns exactly one output to each allowed input. The domain is the set of allowed inputs. The range is the set of outputs the function actually reaches.",
+    "definition": "A function assigns exactly one output to each input in its domain. Its range is the set of outputs it takes.",
     "formula": "$y=f(x)$",
-    "idea": "The domain lists the inputs you may use. The range lists the outputs you can actually get.",
+    "idea": "On the graph, read the domain along the horizontal axis and the range along the vertical axis.",
     "parts": [
       {
         "title": "Finding real domains",
         "kind": "Method",
         "href": "../lectures/00-functions.html#finding-real-domains",
-        "definition": "Find all real inputs for which the original formula is defined.",
+        "definition": "When no domain is specified, take all real inputs for which the formula gives a real output.",
         "formula": "$u(x)=\\sqrt{x-3},\\qquad x\\in[3,\\infty)$",
-        "idea": "For $\\sqrt{x-3}$, the number under the root must be nonnegative. That tells you which inputs are allowed.",
+        "idea": "For $\\sqrt{x-3}$, the condition $x-3\\ge0$ gives $x\\ge3$.",
         "oldSlugs": [
           "real-domains-and-exclusions"
         ],
@@ -2291,9 +2291,9 @@
         "title": "Composition of functions",
         "kind": "Definition",
         "href": "../lectures/00-functions.html#composition-of-functions",
-        "definition": "The composition $g\\circ h$ sends $x$ first to $h(x)$ and then to $g(h(x))$. It is defined when $h(x)$ exists and belongs to the domain of $g$.",
+        "definition": "The composition $g\\circ h$ applies $h$ first, then $g$. Its domain consists of the inputs of $h$ for which $g(h(x))$ is defined.",
         "formula": "$(g\\circ h)(x)=g(h(x))$",
-        "idea": "In $g(h(x))$, start with $h$. Feed its output into $g$.",
+        "idea": "For $g(x)=x+3$ and $h(x)=x^2$, the two orders give $x^2+3$ and $(x+3)^2$.",
         "oldSlugs": [
           "composition"
         ],
@@ -2305,9 +2305,9 @@
         "illustrativeFormula": true,
         "kind": "Definition",
         "href": "../lectures/00-functions.html#piecewise-defined-functions",
-        "definition": "A piecewise-defined function uses different formulas on different parts of its domain.",
+        "definition": "A piecewise-defined function specifies a rule on each part of its domain.",
         "formula": "$r(x)=\\begin{cases}2x+1&x<2\\\\4&x=2\\\\6-x&x>2\\end{cases}$",
-        "idea": "Find the condition that includes your input, then use that line of the formula. Look for the equality sign at a boundary.",
+        "idea": "At $x=2$, only the middle rule applies, so $r(2)=4$.",
         "oldSlugs": [
           "piecewise-functions"
         ],
@@ -2318,9 +2318,9 @@
         "title": "Simplification and excluded inputs",
         "kind": "Method",
         "href": "../lectures/00-functions.html#simplification-and-excluded-inputs",
-        "definition": "Keep the original domain when canceling a common factor.",
+        "definition": "Canceling a common factor preserves the values on the original domain.",
         "formula": "$\\frac{x^2-9}{x-3}=x+3,\\qquad x\\ne3$",
-        "idea": "Canceling $x-3$ simplifies the fraction for nearby inputs. The original graph still has a hole at $3$.",
+        "idea": "The graph is the line $y=x+3$ with the point $(3,6)$ removed.",
         "symbol": "$x\\ne3$",
         "mark": "x\\ne3",
         "theorems": [
@@ -2339,9 +2339,9 @@
     "title": "Radians and the unit circle",
     "kind": "Definition",
     "href": "../lectures/00-functions.html#radians-and-the-unit-circle",
-    "definition": "The radian measure of a central angle is the length of its intercepted arc divided by the circle’s radius. On the unit circle, one radian spans an arc of length one.",
-    "formula": "$2\\pi\\text{ radians}=360^\\circ$",
-    "idea": "Start at $(1,0)$ on a circle of radius one. After turning through an angle, read cosine horizontally and sine vertically.",
+    "definition": "The radian measure of a central angle is its signed arc length divided by the radius. Counterclockwise angles are positive.",
+    "formula": "$\\theta=\\dfrac{s}{r},\\qquad 2\\pi\\text{ radians}=360^\\circ$",
+    "idea": "On the unit circle, the angle in radians equals the signed arc length from $(1,0)$.",
     "parts": [
       {
         "title": "Degrees and radians",
@@ -2349,7 +2349,7 @@
         "href": "../lectures/00-functions.html#radians-and-the-unit-circle",
         "definition": "A half-turn measures $\\pi$ radians or $180^\\circ$.",
         "formula": "$\\text{degrees}=\\text{radians}\\cdot\\frac{180^\\circ}{\\pi}$",
-        "idea": "Half a turn is both $180^\\circ$ and $\\pi$ radians. Use that pair to convert between the two units.",
+        "idea": "Thus $\\pi/3$ radians is one third of a half-turn, or $60^\\circ$.",
         "symbol": "$\\pi\\text{ radians}=180^\\circ$",
         "mark": "\\pi",
         "theorems": [
@@ -2360,9 +2360,9 @@
         "title": "Unit-circle coordinates",
         "kind": "Definition",
         "href": "../lectures/00-functions.html#radians-and-the-unit-circle",
-        "definition": "For an angle $\\theta$ measured from the positive horizontal axis, the point on the unit circle has horizontal coordinate $\\cos\\theta$ and vertical coordinate $\\sin\\theta$.",
+        "definition": "The terminal point of angle $\\theta$ in standard position on the unit circle has coordinates $(\\cos\\theta,\\sin\\theta)$.",
         "formula": "$(\\cos\\theta,\\sin\\theta)$",
-        "idea": "At the bottom of the unit circle, the point is $(0,-1)$. Its cosine is $0$ and its sine is $-1$.",
+        "idea": "At $3\\pi/2$, the point is $(0,-1)$, so its horizontal coordinate gives $\\cos(3\\pi/2)=0$.",
         "symbol": "$(\\cos\\theta,\\sin\\theta)$",
         "mark": "\\theta",
         "theorems": [
@@ -2374,9 +2374,9 @@
         "title": "Tangent, cotangent, secant, and cosecant",
         "kind": "Definition",
         "href": "../lectures/13-trigonometric-derivatives.html#trigonometric-notation-we-will-use",
-        "definition": "Tangent and cotangent are ratios of sine and cosine. Secant is the reciprocal of cosine. Cosecant is the reciprocal of sine.",
+        "definition": "These four functions are quotients of unit-circle coordinates. Each is defined wherever its denominator is nonzero.",
         "formula": "$\\tan x=\\frac{\\sin x}{\\cos x},\\quad\\sec x=\\frac{1}{\\cos x}\\quad(\\cos x\\ne0)$\n$\\cot x=\\frac{\\cos x}{\\sin x},\\quad\\csc x=\\frac{1}{\\sin x}\\quad(\\sin x\\ne0)$",
-        "idea": "Tangent is the vertical coordinate divided by the horizontal coordinate. At the top of the circle that division is undefined.",
+        "idea": "At $(0,1)$ the horizontal coordinate is zero, so tangent and secant are undefined.",
         "mark": "\\sin",
         "aliases": "trigonometric functions ratios reciprocal"
       },
@@ -2385,9 +2385,9 @@
         "illustrativeFormula": true,
         "kind": "Definition",
         "href": "../lectures/00-functions.html#sine-graphs-amplitude-and-period",
-        "definition": "For a sinusoidal graph, amplitude is the distance from the midline to a peak. The period is the smallest positive horizontal shift that repeats the entire graph.",
-        "formula": "$y=A\\sin x,\\qquad A\\ne0$",
-        "idea": "Compared with sine, $3\\sin x$ reaches three times as high. Its peaks are still one full turn apart.",
+        "definition": "Amplitude is the distance from the midline to a peak. The period is the smallest positive horizontal shift that repeats the graph.",
+        "formula": "$y=A\\sin x,\\quad A\\ne0:\\qquad\\text{amplitude}=|A|,\\quad\\text{period}=2\\pi$",
+        "idea": "Both $\\sin x$ and $3\\sin x$ complete a cycle in $2\\pi$. Their amplitudes are $1$ and $3$.",
         "symbol": "$y=3\\sin x$",
         "mark": "\\sin",
         "theorems": [
@@ -2406,18 +2406,18 @@
     "title": "Infinite limits and vertical asymptotes",
     "kind": "Definition",
     "href": "../lectures/03-infinite-limits.html#infinite-limits-and-vertical-asymptotes",
-    "definition": "An infinite limit describes outputs that grow beyond every positive bound or fall below every negative bound as the input approaches a point. If this happens from either side of $a$, the line $x=a$ is a vertical asymptote.",
+    "definition": "The limit at $a$ is $+\\infty$ if $f(x)$ exceeds any prescribed bound for all $x\\ne a$ sufficiently close to $a$. For $-\\infty$, it falls below any prescribed bound.",
     "formula": "$\\lim_{x\\to a}f(x)=+\\infty\\quad\\text{or}\\quad-\\infty$",
-    "idea": "As you approach a fixed input, the graph can climb above every height or fall below every height. This gives an infinite limit.",
+    "idea": "An infinite limit from either side gives the vertical asymptote $x=a$.",
     "parts": [
       {
         "title": "Vertical asymptote",
         "illustrativeFormula": true,
         "kind": "Definition",
         "href": "../lectures/03-infinite-limits.html#infinite-limits-and-vertical-asymptotes",
-        "definition": "The line $x=a$ is a vertical asymptote if at least one one-sided limit at $a$ is infinite.",
+        "definition": "The line $x=a$ is a vertical asymptote if at least one one-sided limit at $a$ is $+\\infty$ or $-\\infty$.",
         "formula": "$\\lim_{x\\to-1^-}\\frac{1}{x+1}=-\\infty$\n$\\lim_{x\\to-1^+}\\frac{1}{x+1}=+\\infty$",
-        "idea": "If the graph shoots upward or downward as you approach $a$ from even one side, $x=a$ is a vertical asymptote.",
+        "idea": "At $x=-1$, the two branches of $1/(x+1)$ approach the same vertical line in opposite directions.",
         "symbol": "$x=-1$",
         "mark": "x=-1",
         "theorems": [
@@ -2436,9 +2436,9 @@
         "illustrativeFormula": true,
         "kind": "Rule",
         "href": "../lectures/03-infinite-limits.html#infinite-limits-and-vertical-asymptotes",
-        "definition": "In $\\frac{1}{(x-a)^n}$, a positive even power makes the denominator positive on both sides. A positive odd power preserves its sign.",
+        "definition": "For $1/(x-a)^n$ with $n$ a positive integer, an even power gives a positive denominator on both sides of $a$. An odd power preserves the sign of $x-a$.",
         "formula": "$\\lim_{x\\to a}\\frac{1}{(x-a)^2}=+\\infty$",
-        "idea": "Just left of $a$, $x-a$ is negative. Squaring makes it positive, while cubing keeps it negative.",
+        "idea": "From the left, the reciprocal square tends to $+\\infty$ and the reciprocal cube tends to $-\\infty$.",
         "symbol": "$\\frac1{(x-a)^n}$",
         "mark": "x^n",
         "theorems": [
@@ -2463,17 +2463,17 @@
     "title": "Limit strategies",
     "kind": "Method",
     "href": "../lectures/04-limit-laws.html#three-possibilities-when-we-substitute",
-    "definition": "Try substitution first and check the hypotheses of the limit laws. The resulting form tells you what to try next.",
+    "definition": "For a rational function, substitute first. A nonzero denominator gives the limit. If the denominator vanishes, inspect the numerator.",
     "formula": "$\\frac{c}{d}\\ (d\\ne0),\\qquad\\frac{c}{0}\\ (c\\ne0),\\qquad\\frac00$",
-    "idea": "Try plugging in the input first. If a fraction gives $0/0$, look for a way to simplify it before trying again.",
+    "idea": "A nonzero numerator calls for a sign check on each side. The form $0/0$ calls for simplification.",
     "parts": [
       {
         "title": "Direct substitution",
         "kind": "Method",
         "href": "../lectures/04-limit-laws.html#three-possibilities-when-we-substitute",
-        "definition": "For a polynomial or rational function, substitute directly at any point in its domain.",
+        "definition": "A polynomial or rational function has limit $f(a)$ at every $a$ in its domain.",
         "formula": "$\\lim_{x\\to2}\\frac{x^2-2x+1}{x^2-1}=\\frac13$",
-        "idea": "For a fraction of polynomials, plug in the input. If the denominator is nonzero, the resulting number is the limit.",
+        "idea": "At $x=2$ the denominator is $3$, so the quotient law applies.",
         "symbol": "$f(a)$",
         "mark": "f(a)",
         "theorems": [
@@ -2485,9 +2485,9 @@
         "title": "Check signs on each side",
         "kind": "Method",
         "href": "../lectures/04-limit-laws.html#three-possibilities-when-we-substitute",
-        "definition": "When the numerator tends to a nonzero number and the denominator tends to zero, check each one-sided limit.",
+        "definition": "If the numerator tends to a nonzero number and the denominator tends to zero, the magnitude of the quotient grows without bound.",
         "formula": "$f(x)=\\frac{x^2-2x+1}{(x-1)(x+1)}$",
-        "idea": "If the top approaches a nonzero number and the bottom approaches zero, check the sign of the fraction on each side.",
+        "idea": "Near $-1$ the numerator is positive. The factor $x+1$ changes sign while $x-1$ stays negative.",
         "oldSlugs": [
           "nonzero-over-zero"
         ],
@@ -2503,9 +2503,9 @@
         "title": "Factor and cancel",
         "kind": "Method",
         "href": "../lectures/04-limit-laws.html#three-possibilities-when-we-substitute",
-        "definition": "If substitution gives $0/0$, look for a common factor. Cancel only at nearby inputs where that factor is nonzero.",
+        "definition": "Cancel a common factor wherever it is nonzero. The simplified expression has the same limit if the two agree near the point.",
         "formula": "$\\frac{(x-1)^2}{(x-1)(x+1)}=\\frac{x-1}{x+1}\\quad(x\\ne\\pm1)$",
-        "idea": "Factor the top and bottom. Cancel a common factor at nearby inputs, then try the limit again.",
+        "idea": "After canceling $x-1$, substitution at $1$ gives $0/2=0$.",
         "oldSlugs": [
           "factoring-and-cancellation"
         ],
@@ -2522,9 +2522,9 @@
         "title": "Multiply by the conjugate",
         "kind": "Method",
         "href": "../lectures/04-limit-laws.html#indeterminate-forms-and-simplifying",
-        "definition": "Multiply a radical difference by its conjugate to expose a factor that cancels.",
+        "definition": "Multiply the numerator and denominator by the conjugate of the radical expression. The difference of squares can expose a common factor.",
         "formula": "$(\\sqrt{x+4}-3)(\\sqrt{x+4}+3)=x-5$",
-        "idea": "For a difference with a square root, multiply top and bottom by its conjugate. The opposite sign makes a difference of squares.",
+        "idea": "Here the product gives the factor $x-5$. Canceling it leaves $1/(\\sqrt{x+4}+3)$.",
         "oldSlugs": [
           "conjugates"
         ],
@@ -2539,9 +2539,9 @@
         "title": "Expand or remove denominators",
         "kind": "Method",
         "href": "../lectures/04-limit-laws.html#indeterminate-forms-and-simplifying",
-        "definition": "For a difference quotient of form $0/0$, expand the numerator or combine its fractions.",
+        "definition": "In a difference quotient of form $0/0$, expand or combine fractions to expose a common factor of the increment.",
         "formula": "$\\frac{(2+h)^2-4}{h}=4+h\\quad(h\\ne0)$",
-        "idea": "Expanding $(2+h)^2-4$ gives $4h+h^2$. Now the common factor of $h$ is visible.",
+        "idea": "Here $(2+h)^2-4=h(4+h)$, so the quotient tends to $4$.",
         "symbol": "$4+h$",
         "mark": "h",
         "theorems": [
@@ -2553,9 +2553,9 @@
         "title": "Choosing a limit method",
         "kind": "Method",
         "href": "../lectures/exam-3-review.html#choosing-a-limit-method",
-        "definition": "Identify the form first. Use algebra, a bound, or l’Hospital’s rule as the expression allows.",
+        "definition": "The form of a limit guides the method. Simplify algebraically, bound an oscillating term, or apply l’Hospital’s rule when its hypotheses hold.",
         "formula": "$\\frac{2x+\\sin x}{x}=2+\\frac{\\sin x}{x}\\quad(x\\ne0)$",
-        "idea": "A sine stays between $-1$ and $1$. Dividing it by a growing positive $x$ squeezes that term toward zero.",
+        "idea": "As $x\\to+\\infty$, $|\\sin x/x|\\le1/x\\to0$. The displayed expression therefore tends to $2$.",
         "symbol": "$2+\\frac{\\sin x}{x}$",
         "mark": "\\frac{\\sin x}{x}",
         "theorems": [
@@ -2577,17 +2577,17 @@
     "title": "Discontinuities",
     "kind": "Definition",
     "href": "../lectures/06-continuity.html#types-of-discontinuities",
-    "definition": "At a point approached from both sides, continuity requires the finite limit and $f(a)$ to exist and agree. A missing value, a missing finite limit, or two different values give a discontinuity.",
-    "formula": "$\\lim_{x\\to a}f(x)\\ne f(a)\\quad\\text{when both exist}$",
-    "idea": "Compare the heights from the left and right with the value at the point. This helps distinguish a hole from a jump.",
+    "definition": "For $f$ defined near $a$, a discontinuity occurs if the finite limit or $f(a)$ is missing, or if they differ.",
+    "formula": "$\\lim_{x\\to a^-}f(x),\\qquad\\lim_{x\\to a^+}f(x),\\qquad f(a)$",
+    "idea": "Compare the two one-sided limits first. If they agree at a finite height, check the value there.",
     "parts": [
       {
         "title": "Removable discontinuity",
         "kind": "Definition",
         "href": "../lectures/06-continuity.html#types-of-discontinuities",
-        "definition": "The finite limit exists, but the value at $a$ is missing or differs from that limit.",
+        "definition": "A discontinuity at $a$ is removable if the finite limit $L$ exists and $f(a)$ is undefined or differs from $L$.",
         "formula": "$\\lim_{x\\to a}f(x)=L$",
-        "idea": "If both sides approach the same finite height, you can repair the break by placing one filled dot there.",
+        "idea": "Setting $f(a)=L$ fills the hole.",
         "symbol": "$f(a)=L$",
         "aliases": "hole",
         "mark": "L",
@@ -2599,9 +2599,9 @@
         "title": "Jump discontinuity",
         "kind": "Definition",
         "href": "../lectures/06-continuity.html#types-of-discontinuities",
-        "definition": "Both one-sided limits exist as finite numbers and give different heights.",
+        "definition": "A jump occurs at $a$ when the one-sided limits are finite and unequal.",
         "formula": "$\\lim_{x\\to a^-}f(x)\\ne\\lim_{x\\to a^+}f(x)$",
-        "idea": "When the two sides approach different finite heights, moving the dot at the input cannot join the branches.",
+        "idea": "Each branch approaches its own height. Changing $f(a)$ leaves both heights fixed.",
         "symbol": "$x\\to a^-,\\quad x\\to a^+$",
         "mark": "L^\\pm",
         "theorems": [
@@ -2612,9 +2612,9 @@
         "title": "Infinite discontinuity",
         "kind": "Definition",
         "href": "../lectures/06-continuity.html#types-of-discontinuities",
-        "definition": "A function has an infinite discontinuity at $a$ if at least one one-sided limit there is $+\\infty$ or $-\\infty$.",
+        "definition": "A discontinuity at $a$ is infinite if at least one one-sided limit there is $+\\infty$ or $-\\infty$.",
         "formula": "$\\lim_{x\\to a^+}f(x)=+\\infty$",
-        "idea": "If a branch climbs or falls without bound near an input, a single filled dot cannot repair the break.",
+        "idea": "The line $x=a$ is then a vertical asymptote.",
         "symbol": "$x=a$",
         "mark": "\\infty",
         "theorems": [
@@ -2628,7 +2628,7 @@
       "alt": "At 0 there is an open circle below a filled point. At 2 the two branches approach different heights. As x approaches 4 from the left, the graph rises indefinitely.",
       "prompt": "Classify the breaks at $0$, $2$, and $4$. Which one could you repair by moving a single point?",
       "placement": "question",
-      "reasoning": "The break at $0$ is removable, the break at $2$ is a jump, and the break at $4$ is infinite. Only the hole at $0$ can be repaired by assigning its limiting height."
+      "reasoning": "The discontinuity is removable at $0$, a jump at $2$, and infinite at $4$. Assigning the limiting height at $0$ fills the hole."
     },
     "mark": "\\ne",
     "theorems": [
@@ -2639,18 +2639,18 @@
     "title": "Inverse trigonometric derivatives",
     "illustrativeFormula": true,
     "href": "../lectures/15-inverse-functions.html#derivatives-of-inverse-trigonometric-functions",
-    "definition": "An inverse trigonometric function returns an angle on a chosen branch. Its slope is the reciprocal of the original trigonometric function’s slope at that angle, provided that slope is nonzero.",
+    "definition": "On an inverse trigonometric branch, the derivative is the reciprocal of the original slope at the corresponding angle, provided that slope is nonzero. Angles are in radians.",
     "formula": "$\\theta=\\sin^{-1}x$\n$\\frac{d\\theta}{dx}=\\frac1{\\cos\\theta}\\quad(-1<x<1)$",
-    "idea": "An inverse trig function returns an angle. Its derivative tells how fast that angle changes as the input changes.",
+    "idea": "For inverse sine, find the angle whose sine is $x$. Its cosine gives the original slope.",
     "example": "For $\\theta=\\sin^{-1}x$, the slope of the inverse is $\\frac{1}{\\sqrt{1-x^2}}$.",
     "parts": [
       {
         "title": "Inverse sine and inverse cosine",
         "kind": "Rule",
         "href": "../lectures/15-inverse-functions.html#derivatives-of-inverse-trigonometric-functions",
-        "definition": "Both formulas hold for $-1<x<1$, with angles measured in radians.",
+        "definition": "On $-1<x<1$, inverse sine and inverse cosine have derivatives of equal magnitude and opposite sign.",
         "formula": "$\\frac{d}{dx}\\sin^{-1}x=\\frac{1}{\\sqrt{1-x^2}}$\n$\\frac{d}{dx}\\cos^{-1}x=-\\frac{1}{\\sqrt{1-x^2}}$",
-        "idea": "Near the top of the sine curve, a small change in height takes a large change in angle. Inverse sine is steep there.",
+        "idea": "As $x\\to1^-$, the angle $\\sin^{-1}x$ tends to $\\pi/2$. Sine flattens there, so its inverse grows steeper.",
         "oldSlugs": [
           "arcsine-and-arccosine"
         ],
@@ -2674,9 +2674,9 @@
         "title": "Inverse tangent and inverse cotangent",
         "kind": "Rule",
         "href": "../lectures/15-inverse-functions.html#derivatives-of-inverse-trigonometric-functions",
-        "definition": "Both formulas hold for every real $x$. The lecture takes $\\cot^{-1}x$ in $(0,\\pi)$.",
+        "definition": "Inverse tangent and inverse cotangent are differentiable for every real $x$, with $\\cot^{-1}x$ in $(0,\\pi)$.",
         "formula": "$\\frac{d}{dx}\\tan^{-1}x=\\frac{1}{1+x^2}$\n$\\frac{d}{dx}\\cot^{-1}x=-\\frac{1}{1+x^2}$",
-        "idea": "As the input grows, inverse tangent levels off toward $\\pi/2$. Its derivative tells how small the slope becomes.",
+        "idea": "As $x$ increases toward infinity, the graph of inverse tangent levels off toward $\\pi/2$.",
         "oldSlugs": [
           "arctangent-and-arccotangent"
         ],
@@ -2691,9 +2691,9 @@
         "title": "Inverse secant and inverse cosecant",
         "kind": "Rule",
         "href": "../lectures/15-inverse-functions.html#derivatives-of-inverse-trigonometric-functions",
-        "definition": "These derivative formulas hold for $|x|>1$ on the branches given in the lecture.",
+        "definition": "On $|x|>1$, inverse secant has positive derivative and inverse cosecant has negative derivative on their usual branches.",
         "formula": "$\\frac{d}{dx}\\sec^{-1}x=\\frac{1}{|x|\\sqrt{x^2-1}}$\n$\\frac{d}{dx}\\csc^{-1}x=-\\frac{1}{|x|\\sqrt{x^2-1}}$",
-        "idea": "Check the input before differentiating. Inverse secant and inverse cosecant have finite derivatives only when $|x|>1$.",
+        "idea": "The factor $|x|$ comes from $\\sqrt{x^2}$ and is positive on both intervals.",
         "oldSlugs": [
           "arcsecant-and-arccosecant"
         ],
@@ -2716,18 +2716,18 @@
     "title": "First and second derivative tests",
     "href": "../lectures/section-4-3.html#the-first-derivative-test",
     "kind": "Method",
-    "definition": "The first derivative test classifies a critical number by comparing signs of $f'$ on its two sides. At a stationary point, the second derivative test can classify it from the sign of $f''$.",
+    "definition": "At an interior critical number $c$ where $f$ is continuous, the first derivative test compares the signs of $f'$ on either side. When $f'(c)=0$, the second derivative test checks $f''(c)$.",
     "formula": "$f'(x)\\text{ on either side of }c$\n$f''(c)\\text{ when }f'(c)=0$",
-    "idea": "At a critical number, ask whether the graph turns. A change from rising to falling gives a peak, and falling to rising gives a valley.",
+    "idea": "The first test asks whether the graph turns. The second asks which way it bends at a horizontal tangent.",
     "example": "For $f(x)=x\\tan x$, $f'(0)=0$ and $f''(0)=2$. The second derivative test gives a local minimum at $(0,0)$.",
     "parts": [
       {
         "title": "Fermat’s theorem",
         "href": "../lectures/18-maxima-and-minima.html#fermat",
         "kind": "Theorem",
-        "definition": "If $f$ has a local extremum at an interior point $c$ where it is differentiable, the tangent at $c$ is horizontal.",
+        "definition": "If $f$ has a local extremum at an interior point $c$ and $f'(c)$ exists, then $f'(c)=0$.",
         "formula": "$f'(c)=0$",
-        "idea": "At a smooth interior peak or valley, the tangent is horizontal. That makes zero slope a clue when searching for extrema.",
+        "idea": "Search for interior extrema at horizontal tangents and at domain points where the derivative is undefined.",
         "symbol": "$f'(c)=0$",
         "aliases": "Fermat's theorem Fermats",
         "mark": "f'(c)",
@@ -2739,9 +2739,9 @@
         "title": "First derivative test",
         "href": "../lectures/section-4-3.html#first-derivative-test",
         "kind": "Theorem",
-        "definition": "Suppose $f$ is continuous at an interior critical number $c$ and differentiable on both sides nearby. If $f'$ changes from positive to negative at $c$, then $f(c)$ is a local maximum. A change from negative to positive gives a local minimum.",
+        "definition": "Suppose $f$ is continuous at an interior critical number $c$ and $f'$ has a fixed nonzero sign on each side near $c$. A change from positive to negative gives a local maximum. Negative to positive gives a local minimum.",
         "formula": "$+\\ \\longrightarrow\\ -\\quad\\text{local maximum}$\n$-\\ \\longrightarrow\\ +\\quad\\text{local minimum}$",
-        "idea": "Check the slope on each side. A change from positive to negative gives a local maximum.",
+        "idea": "If the sign stays the same, $f$ keeps rising or keeps falling through $c$.",
         "figure": {
           "file": "first-derivative-test-maximum.svg",
           "alt": "A sign graph for the derivative changes from positive to negative at zero. Next to it, the parabola rises to (0,1) and then falls.",
@@ -2759,9 +2759,9 @@
         "title": "Second derivative test",
         "href": "../lectures/section-4-3.html#second-derivative-test",
         "kind": "Theorem",
-        "definition": "Suppose $f'(c)=0$ and $f''$ is continuous near $c$. If $f''(c)>0$, the graph has a local minimum at $c$. If $f''(c)<0$, it has a local maximum. If $f''(c)=0$, the test is inconclusive.",
+        "definition": "Suppose $f'(c)=0$ and $f''$ is continuous near $c$. Positive $f''(c)$ gives a local minimum, negative $f''(c)$ a local maximum.",
         "formula": "$f''(c)>0\\ \\Rightarrow\\ \\text{local minimum}$\n$f''(c)<0\\ \\Rightarrow\\ \\text{local maximum}$",
-        "idea": "At a horizontal tangent, a positive second derivative gives a valley and a negative one gives a peak. Zero leaves the test undecided.",
+        "idea": "If $f''(c)=0$, use the first derivative test or compare nearby values.",
         "symbol": "$f''(c)$",
         "mark": "f''(c)",
         "theorems": [
@@ -2772,7 +2772,7 @@
           "alt": "Three graphs near zero. The first passes through the origin, the second has a minimum there, and the third has a maximum.",
           "prompt": "The first and second derivatives of $x^2\\tan x$, $x^4$, and $-x^4$ all vanish at zero. What happens at the origin for each graph?",
           "placement": "solution",
-          "reasoning": "The second derivative test is inconclusive for all three. The first function changes sign through zero, the second has a local minimum there, and the third has a local maximum."
+          "reasoning": "At $0$, $x^2\\tan x$ changes sign, $x^4$ has a local minimum, and $-x^4$ has a local maximum. All three have $f''(0)=0$."
         }
       }
     ],
@@ -2787,18 +2787,18 @@
     "title": "End behavior of rational functions",
     "href": "../lectures/19-end-behaviour-and-curve-sketching.html#leading-terms",
     "kind": "Theorem",
-    "definition": "At either infinite end, the limit of a ratio of polynomials equals the limit of the ratio of their leading terms. In the formula, $m,n$ are the degrees and $a_m,b_n$ are the leading coefficients.",
+    "definition": "If $p$ and $q$ have leading terms $a_mx^m$ and $b_nx^n$, then $p/q$ has the same limit at each infinite end as their quotient.",
     "formula": "$\\lim_{x\\to\\pm\\infty}\\frac{p(x)}{q(x)}=\\lim_{x\\to\\pm\\infty}\\frac{a_m}{b_n}x^{m-n}$",
-    "idea": "Far to the left or right, the highest power in each polynomial matters most. Compare those terms to see where each tail goes.",
+    "idea": "Factor out the highest power in each polynomial. Lower powers contribute terms that tend to zero inside the parentheses.",
     "example": "The leading terms of $\\frac{1-x^3}{2x^3+x-1}$ give $\\frac{-x^3}{2x^3}=-\\frac12$. The horizontal asymptote is $y=-\\frac12$.",
     "parts": [
       {
         "title": "Compare the leading terms",
         "href": "../lectures/19-end-behaviour-and-curve-sketching.html#leading-terms",
         "kind": "Method",
-        "definition": "If $m<n$ the limit is zero. If $m=n$ it is the ratio of leading coefficients. If $m>n$ the sign of the leading-term quotient determines the infinite limit at each end.",
+        "definition": "Divide the leading terms of numerator and denominator. A smaller numerator degree gives limit zero. Equal degrees give the ratio of leading coefficients.",
         "formula": "$\\frac{a_m}{b_n}x^{m-n}$",
-        "idea": "Divide the two leading terms. If their powers match, the quotient of their coefficients gives the height of the horizontal asymptote.",
+        "idea": "For a larger numerator degree, check the sign of the remaining power and its coefficient at each end.",
         "oldSlugs": [
           "degree-comparison"
         ],
@@ -2813,9 +2813,9 @@
         "title": "Slant asymptote by division",
         "href": "../lectures/19-end-behaviour-and-curve-sketching.html#slant-by-division",
         "kind": "Theorem",
-        "definition": "If the numerator’s degree is one greater than the denominator’s, polynomial division gives a linear quotient. The remaining fraction tends to zero at each end, so the quotient gives the slant asymptote.",
+        "definition": "If the numerator degree exceeds the denominator degree by one, the linear quotient $mx+b$ from polynomial division gives the slant asymptote $y=mx+b$.",
         "formula": "$\\frac{P(x)}{Q(x)}=mx+b+\\frac{R(x)}{Q(x)}$",
-        "idea": "When the top degree is one higher, divide the polynomials. The linear quotient gives the slant asymptote.",
+        "idea": "The remaining fraction tends to zero because its numerator has smaller degree than its denominator.",
         "oldSlugs": [
           "polynomial-division"
         ],
@@ -2845,17 +2845,17 @@
     "title": "Rewriting indeterminate forms",
     "kind": "Method",
     "href": "../lectures/lhopitals-rule.html#products",
-    "definition": "An indeterminate form signals that the limits of the individual pieces do not determine the limit of the whole expression. A product, difference, or power can often be rewritten as a quotient to which l’Hospital’s rule applies.",
-    "formula": "$0\\cdot\\infty,\\quad\\infty-\\infty$\n$1^\\infty,\\quad\\infty^0,\\quad0^0$",
-    "idea": "l’Hospital’s rule needs a quotient. If you have a product, difference, or power, rewrite it first, then check the form.",
+    "definition": "A form is indeterminate when the limits of its terms alone do not determine the limit of the expression.",
+    "formula": "$0/0,\\quad\\infty/\\infty,\\quad0\\cdot\\infty,\\quad\\infty-\\infty$\n$1^\\infty,\\quad\\infty^0,\\quad0^0$",
+    "idea": "Before using l’Hospital’s rule, rewrite the expression as a quotient and check for $0/0$ or $\\infty/\\infty$.",
     "parts": [
       {
         "title": "Products",
         "kind": "Method",
         "href": "../lectures/lhopitals-rule.html#products",
-        "definition": "Rewrite a product of form $0\\cdot\\infty$ as a quotient.",
+        "definition": "Rewrite a product of form $0\\cdot\\infty$ by dividing one factor by the reciprocal of the other.",
         "formula": "$x\\ln x=\\frac{\\ln x}{1/x}$",
-        "idea": "To rewrite $x\\ln x$ as a quotient, divide $\\ln x$ by $1/x$. Now check the top and bottom separately.",
+        "idea": "As $x\\to0^+$, the numerator $\\ln x$ tends to $-\\infty$ and the denominator $1/x$ tends to $+\\infty$.",
         "symbol": "$x\\ln x$",
         "mark": "0\\cdot\\infty",
         "theorems": [
@@ -2868,7 +2868,7 @@
         "href": "../lectures/lhopitals-rule.html#differences",
         "definition": "For a difference of form $\\infty-\\infty$, combine fractions or multiply by a conjugate.",
         "formula": "$\\frac1x-\\frac1{e^x-1}=\\frac{e^x-1-x}{x(e^x-1)}$",
-        "idea": "If two fractions both grow without bound, put them over a common denominator to see what survives the subtraction.",
+        "idea": "A common denominator turns the difference into a single quotient whose form you can check.",
         "symbol": "$\\infty-\\infty$",
         "mark": "\\infty-\\infty",
         "theorems": [
@@ -2879,9 +2879,9 @@
         "title": "Indeterminate powers",
         "kind": "Method",
         "href": "../lectures/lhopitals-rule.html#indeterminate-powers",
-        "definition": "For a positive base, take the logarithm of $y=f(x)^{g(x)}$ to bring down the exponent.",
+        "definition": "For $y=f(x)^{g(x)}$ with $f(x)>0$, take logarithms to bring down the exponent.",
         "formula": "$\\ln y=g(x)\\ln f(x),\\qquad y=e^{\\ln y}$",
-        "idea": "For a positive base with a changing exponent, take a logarithm to bring the exponent down. Exponentiate after finding the limit.",
+        "idea": "If $\\ln y\\to L$ for a finite $L$, then $y\\to e^L$.",
         "symbol": "$\\ln y=g(x)\\ln f(x)$",
         "mark": "1^\\infty",
         "theorems": [

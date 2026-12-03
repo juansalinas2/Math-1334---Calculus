@@ -6,13 +6,13 @@ description: "See how the main ideas of differential calculus connect."
 
 ```{=html}
 <a class="atlas-launch" href="../map/">
-  <span><strong>Explore the full course map</strong><small>Pan, zoom, and follow a concept across lectures.</small></span>
+  <span><strong>Explore the full course map</strong></span>
   <span class="atlas-launch-arrow" aria-hidden="true">↗</span>
 </a>
 ```
 
 ::: {.source-note}
-**An optional guide to the big ideas.** Select a concept to see what it means, a class example, and its connections. Follow a connection or open the lecture notes. On a narrow screen, scroll sideways to see each map.
+Select a concept for its definition and connections. On a small screen, scroll each diagram sideways.
 :::
 
 ```{=html}
@@ -63,121 +63,114 @@ description: "See how the main ideas of differential calculus connect."
 
 ## 1. Limits, continuity, and the derivative
 
-How do we describe a function near a point, and how does that lead to a derivative?
-
 ```{=html}
 <div class="idea-map" aria-hidden="true" data-idea-map="0"><svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="idea-arrow-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" style="fill: var(--reading-muted, #555); stroke: none"/></marker></defs>
-<g class="idea-edge" data-from="limit" data-to="derivative"><path d="M310 80 L170 170" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="198" y="118">defines via a difference quotient</text></g>
-<g class="idea-edge" data-from="limit" data-to="continuity"><path d="M410 80 L550 170" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="535" y="118">compares with the point value</text></g>
+<g class="idea-edge" data-from="limit" data-to="derivative"><path d="M310 80 L170 170" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="198" y="118">limit of secant slopes</text></g>
+<g class="idea-edge" data-from="limit" data-to="continuity"><path d="M410 80 L550 170" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="535" y="118">compare the limit with f(a)</text></g>
 <g class="idea-edge" data-from="derivative" data-to="continuity"><path d="M220 205 L500 205" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="360" y="194">differentiability implies continuity</text></g>
-<g class="idea-edge" data-from="derivative" data-to="lhospital"><path d="M120 240 L120 325" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="120" y="284">is used in</text></g>
-<g class="idea-edge" data-from="continuity" data-to="ivt"><path d="M600 240 L600 325" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="600" y="284">on a closed interval, enables</text></g>
+<g class="idea-edge" data-from="derivative" data-to="lhospital"><path d="M120 240 L120 325" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="120" y="284">take the limit of f′/g′</text></g>
+<g class="idea-edge" data-from="continuity" data-to="ivt"><path d="M600 240 L600 325" marker-end="url(#idea-arrow-0)"/><text class="edge-label" x="600" y="284">continuous on [a, b]</text></g>
 <g class="idea-node" data-concept="limit"><rect x="260" y="10" width="200" height="70" rx="5"/><text class="node-title" x="360" y="39">Limit</text><text class="node-sub" x="360" y="61">behavior near a point</text></g>
-<g class="idea-node" data-concept="derivative"><rect x="20" y="170" width="200" height="70" rx="5"/><text class="node-title" x="120" y="199">Derivative</text><text class="node-sub" x="120" y="221">instantaneous rate</text></g>
+<g class="idea-node" data-concept="derivative"><rect x="20" y="170" width="200" height="70" rx="5"/><text class="node-title" x="120" y="199">Derivative</text><text class="node-sub" x="120" y="221">instantaneous rate of change</text></g>
 <g class="idea-node" data-concept="continuity"><rect x="500" y="170" width="200" height="70" rx="5"/><text class="node-title" x="600" y="199">Continuity</text><text class="node-sub" x="600" y="221">limit equals function value</text></g>
-<g class="idea-node" data-concept="lhospital"><rect x="20" y="325" width="200" height="70" rx="5"/><text class="node-title" x="120" y="354">l’Hospital’s rule</text><text class="node-sub" x="120" y="376">some indeterminate limits</text></g>
-<g class="idea-node" data-concept="ivt"><rect x="500" y="325" width="200" height="70" rx="5"/><text class="node-title" x="600" y="354">Intermediate Value</text><text class="node-sub" x="600" y="376">Theorem: values between</text></g>
+<g class="idea-node" data-concept="lhospital"><rect x="20" y="325" width="200" height="70" rx="5"/><text class="node-title" x="120" y="354">l’Hospital’s rule</text><text class="node-sub" x="120" y="376">quotients of form 0/0 or ∞/∞</text></g>
+<g class="idea-node" data-concept="ivt"><rect x="500" y="325" width="200" height="70" rx="5"/><text class="node-title" x="600" y="354" style="font-size:14px">Intermediate value theorem</text><text class="node-sub" x="600" y="376">heights between f(a) and f(b)</text></g>
 </svg></div>
 <div class="idea-detail" hidden aria-live="polite"></div>
 ```
-- A [limit](../lectures/02-limits.qmd) of difference quotients defines the [derivative](../lectures/09-derivative-at-a-point.qmd).
-- [Continuity](../lectures/06-continuity.qmd) at a point means the limit equals the function value. Differentiability implies continuity; the converse need not hold.
-- Continuity on a closed interval allows us to apply the [Intermediate Value Theorem](../lectures/07-intermediate-value.qmd).
-- For certain indeterminate limits, [l’Hospital’s rule](../lectures/lhopitals-rule.qmd) uses derivatives to help evaluate the limit.
+
+- The [derivative](../lectures/09-derivative-at-a-point.qmd) at $a$ is the [limit](../lectures/02-limits.qmd) of the secant slopes $\frac{f(a+h)-f(a)}{h}$ as $h\to0$, when this limit is finite.
+- Differentiability at $a$ implies [continuity](../lectures/06-continuity.qmd) there, so $\lim_{x\to a}f(x)=f(a)$.
+- By the [Intermediate Value Theorem](../lectures/07-intermediate-value.qmd), a function continuous on $[a,b]$ takes every value between $f(a)$ and $f(b)$.
+- Suppose $f/g$ has form $0/0$ or $\infty/\infty$ and $f,g$ are differentiable near the limiting input, with $g'\ne0$ there. If $f'/g'$ has a finite or infinite limit, [l’Hospital’s rule](../lectures/lhopitals-rule.qmd) gives the same limit for $f/g$.
 
 ## 2. Computing and interpreting derivatives
-
-The derivative has several meanings. The rules give us ways to calculate it.
 
 ```{=html}
 <div class="idea-map" aria-hidden="true" data-idea-map="1"><svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="idea-arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" style="fill: var(--reading-muted, #555); stroke: none"/></marker></defs>
-<g class="idea-edge" data-from="derivative2" data-to="tangent"><path d="M310 80 L170 160" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="185" y="117">gives the slope of a</text></g>
-<g class="idea-edge" data-from="derivative2" data-to="motion"><path d="M360 80 L360 160" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="360" y="120">describes</text></g>
-<g class="idea-edge" data-from="derivative2" data-to="rules"><path d="M410 80 L550 160" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="540" y="117">is calculated using</text></g>
-<g class="idea-edge" data-from="rules" data-to="chain"><path d="M550 230 L420 315" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="535" y="273">include the</text></g>
-<g class="idea-edge" data-from="chain" data-to="rates"><path d="M260 350 H220" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="240" y="337">used in</text></g>
-<g class="idea-node" data-concept="derivative2"><rect x="260" y="10" width="200" height="70" rx="5"/><text class="node-title" x="360" y="39">Derivative</text><text class="node-sub" x="360" y="61">instantaneous rate</text></g>
+<g class="idea-edge" data-from="derivative2" data-to="tangent"><path d="M310 80 L170 160" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="185" y="117">f′(a) gives the slope</text></g>
+<g class="idea-edge" data-from="derivative2" data-to="motion"><path d="M360 80 L360 160" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="360" y="120">s′ = v, v′ = a</text></g>
+<g class="idea-edge" data-from="derivative2" data-to="rules"><path d="M410 80 L550 160" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="540" y="117">compute f′</text></g>
+<g class="idea-edge" data-from="rules" data-to="chain"><path d="M550 230 L420 315" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="535" y="273">for a composition</text></g>
+<g class="idea-edge" data-from="chain" data-to="rates"><path d="M300 315 V282 H185 V315" marker-end="url(#idea-arrow-1)"/><text class="edge-label" x="242" y="277">differentiate with respect to time</text></g>
+<g class="idea-node" data-concept="derivative2"><rect x="260" y="10" width="200" height="70" rx="5"/><text class="node-title" x="360" y="39">Derivative function</text><text class="node-sub" x="360" y="61">x ↦ f′(x)</text></g>
 <g class="idea-node" data-concept="tangent"><rect x="20" y="160" width="200" height="70" rx="5"/><text class="node-title" x="120" y="189">Tangent line</text><text class="node-sub" x="120" y="211">slope at a point</text></g>
 <g class="idea-node" data-concept="motion"><rect x="260" y="160" width="200" height="70" rx="5"/><text class="node-title" x="360" y="189">Motion</text><text class="node-sub" x="360" y="211">velocity and acceleration</text></g>
-<g class="idea-node" data-concept="rules"><rect x="500" y="160" width="200" height="70" rx="5"/><text class="node-title" x="600" y="189">Differentiation rules</text><text class="node-sub" x="600" y="211">calculate derivatives</text></g>
+<g class="idea-node" data-concept="rules"><rect x="500" y="160" width="200" height="70" rx="5"/><text class="node-title" x="600" y="189">Differentiation rules</text><text class="node-sub" x="600" y="211">sums, products, quotients</text></g>
 <g class="idea-node" data-concept="chain"><rect x="260" y="315" width="200" height="70" rx="5"/><text class="node-title" x="360" y="344">Chain rule</text><text class="node-sub" x="360" y="366">differentiate a composition</text></g>
-<g class="idea-node" data-concept="rates"><rect x="20" y="315" width="200" height="70" rx="5"/><text class="node-title" x="120" y="344">Related rates</text><text class="node-sub" x="120" y="366">relate changing quantities</text></g>
+<g class="idea-node" data-concept="rates"><rect x="20" y="315" width="200" height="70" rx="5"/><text class="node-title" x="120" y="344">Related rates</text><text class="node-sub" x="120" y="366">quantities linked by an equation</text></g>
 </svg></div>
 <div class="idea-detail" hidden aria-live="polite"></div>
 ```
-- The [derivative](../lectures/09-derivative-at-a-point.qmd) gives the slope of a [tangent line](../lectures/11-differentiation-rules.qmd) and describes instantaneous rates of change, including [velocity and acceleration](../lectures/12-rates-of-change.qmd).
-- [Differentiation rules](../lectures/11-differentiation-rules.qmd) calculate derivatives. The [chain rule](../lectures/14-chain-rule.qmd) handles compositions and is used in [implicit differentiation](../lectures/16-implicit-differentiation.qmd) and [related rates](../lectures/related-rates.qmd).
+
+- The [derivative](../lectures/09-derivative-at-a-point.qmd) $f'(a)$ is the slope of the [tangent line](../lectures/11-differentiation-rules.qmd) at $(a,f(a))$. For position $s(t)$, [velocity and acceleration](../lectures/12-rates-of-change.qmd) are $s'(t)$ and $s''(t)$.
+- Choose a [differentiation rule](../lectures/11-differentiation-rules.qmd) from the outermost operation. In [implicit differentiation](../lectures/16-implicit-differentiation.qmd) and [related rates](../lectures/related-rates.qmd), the [chain rule](../lectures/14-chain-rule.qmd) accounts for variables that depend on $x$ or $t$.
 
 ## 3. Using derivatives to understand functions
-
-How does information about derivatives help us answer questions about the original function?
 
 ```{=html}
 <div class="idea-map" aria-hidden="true" data-idea-map="2"><svg viewBox="0 0 720 555" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="idea-arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" style="fill: var(--reading-muted, #555); stroke: none"/></marker></defs>
-<g class="idea-edge" data-from="derivatives" data-to="monotonic"><path d="M310 80 L170 160" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="185" y="117">first derivative describes</text></g>
-<g class="idea-edge" data-from="derivatives" data-to="concavity"><path d="M360 80 L360 160" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="360" y="120">second derivative describes</text></g>
-<g class="idea-edge" data-from="derivatives" data-to="critical"><path d="M410 80 L550 160" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="542" y="117">help us find</text></g>
-<g class="idea-edge" data-from="monotonic" data-to="sketch"><path d="M120 230 L200 315" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="125" y="272">helps with</text></g>
-<g class="idea-edge" data-from="concavity" data-to="sketch"><path d="M360 230 L290 315" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="360" y="272">helps with</text></g>
-<g class="idea-edge" data-from="critical" data-to="optimization"><path d="M600 230 L585 315" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="608" y="272">help locate extrema for</text></g>
-<g class="idea-edge" data-from="endbehavior" data-to="sketch"><path d="M120 465 L190 385" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="115" y="428">helps with</text></g>
-<g class="idea-node" data-concept="derivatives"><rect x="260" y="10" width="200" height="70" rx="5"/><text class="node-title" x="360" y="39">Derivatives</text><text class="node-sub" x="360" y="61">first and second</text></g>
-<g class="idea-node" data-concept="monotonic"><rect x="20" y="160" width="200" height="70" rx="5"/><text class="node-title" x="120" y="189">Increasing / decreasing</text><text class="node-sub" x="120" y="211">sign of the first derivative</text></g>
-<g class="idea-node" data-concept="concavity"><rect x="260" y="160" width="200" height="70" rx="5"/><text class="node-title" x="360" y="189">Concavity</text><text class="node-sub" x="360" y="211">sign of the second derivative</text></g>
-<g class="idea-node" data-concept="critical"><rect x="500" y="160" width="200" height="70" rx="5"/><text class="node-title" x="600" y="189">Critical numbers</text><text class="node-sub" x="600" y="211">candidates for extrema</text></g>
-<g class="idea-node" data-concept="sketch"><rect x="135" y="315" width="200" height="70" rx="5"/><text class="node-title" x="235" y="344">Curve sketching</text><text class="node-sub" x="235" y="366">combine information about f</text></g>
+<g class="idea-edge" data-from="derivative2" data-to="monotonic"><path d="M310 80 L170 160" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="185" y="117">check the sign of f′</text></g>
+<g class="idea-edge" data-from="derivative2" data-to="concavity"><path d="M360 80 L360 160" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="360" y="120">check the sign of f″</text></g>
+<g class="idea-edge" data-from="derivative2" data-to="critical"><path d="M410 80 L550 160" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="542" y="117">f′ is zero or undefined</text></g>
+<g class="idea-edge" data-from="monotonic" data-to="sketch"><path d="M120 230 L200 315" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="125" y="272">where the graph rises or falls</text></g>
+<g class="idea-edge" data-from="concavity" data-to="sketch"><path d="M360 230 L290 315" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="360" y="272">how the graph bends</text></g>
+<g class="idea-edge" data-from="critical" data-to="optimization"><path d="M600 230 L585 315" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="608" y="272">test interior candidates</text></g>
+<g class="idea-edge" data-from="endbehavior" data-to="sketch"><path d="M120 465 L190 385" marker-end="url(#idea-arrow-2)"/><text class="edge-label" x="115" y="428">draw the tails</text></g>
+<g class="idea-node" data-concept="derivative2"><rect x="260" y="10" width="200" height="70" rx="5"/><text class="node-title" x="360" y="39">Derivative function</text><text class="node-sub" x="360" y="61">f′ and its derivative f″</text></g>
+<g class="idea-node" data-concept="monotonic"><rect x="20" y="160" width="200" height="70" rx="5"/><text class="node-title" x="120" y="189">Monotonicity</text><text class="node-sub" x="120" y="211">increasing or decreasing</text></g>
+<g class="idea-node" data-concept="concavity"><rect x="260" y="160" width="200" height="70" rx="5"/><text class="node-title" x="360" y="189">Concavity</text><text class="node-sub" x="360" y="211">increasing or decreasing slopes</text></g>
+<g class="idea-node" data-concept="critical"><rect x="500" y="160" width="200" height="70" rx="5"/><text class="node-title" x="600" y="189">Critical numbers</text><text class="node-sub" x="600" y="211">c belongs to the domain of f</text></g>
+<g class="idea-node" data-concept="sketch"><rect x="135" y="315" width="200" height="70" rx="5"/><text class="node-title" x="235" y="344">Curve sketching</text><text class="node-sub" x="235" y="366">shape of the graph</text></g>
 <g class="idea-node" data-concept="optimization"><rect x="485" y="315" width="200" height="70" rx="5"/><text class="node-title" x="585" y="344">Optimization</text><text class="node-sub" x="585" y="366">find the best feasible value</text></g>
-<g class="idea-node" data-concept="endbehavior"><rect x="20" y="465" width="200" height="70" rx="5"/><text class="node-title" x="120" y="494">End behavior</text><text class="node-sub" x="120" y="516">limits and asymptotes</text></g>
+<g class="idea-node" data-concept="endbehavior"><rect x="20" y="465" width="200" height="70" rx="5"/><text class="node-title" x="120" y="494">End behavior</text><text class="node-sub" x="120" y="516">as x → −∞ or x → ∞</text></g>
 </svg></div>
 <div class="idea-detail" hidden aria-live="polite"></div>
 ```
-- The sign of the first derivative describes where a function is [increasing or decreasing](../lectures/section-4-3.qmd); the sign of the second derivative describes concavity. Both help with [curve sketching](../lectures/curve-sketching.qmd).
-- [Critical numbers](../lectures/18-maxima-and-minima.qmd) are candidates for extrema. Together with endpoints when appropriate, they help us solve [optimization problems](../lectures/optimization.qmd).
-- Limits describe [end behavior and asymptotes](../lectures/19-end-behaviour-and-curve-sketching.qmd), which help us sketch a graph.
+
+- On an open interval, $f'>0$ implies $f$ is [increasing](../lectures/section-4-3.qmd), and $f'<0$ implies it is decreasing. In a [curve sketch](../lectures/curve-sketching.qmd), $f''>0$ gives concavity up and $f''<0$ gives concavity down on that interval.
+- For [optimization](../lectures/optimization.qmd) with a continuous objective on $[a,b]$, compare its values at the endpoints and at all interior [critical numbers](../lectures/18-maxima-and-minima.qmd).
+- A finite limit $\lim_{x\to\infty}f(x)=L$ gives the horizontal asymptote $y=L$ on the right. Use $x\to-\infty$ for the [left end](../lectures/19-end-behaviour-and-curve-sketching.qmd).
 
 ```{=html}
 <details class="map-guide-details"><summary>Methods and worked examples</summary><div class="concept-guides">
 ```
 
-The following optional guides offer more detail on methods from limits and differentiation.
-
 ::: {#route-derivative .concept-guide}
 ### Find a derivative
 
 ::: {.concept-route}
-Limit of a difference quotient → derivative → calculation rules
+At $a$, $f'(a)$ is the limit of the difference quotient.
 :::
 
-**Identify the outermost operation.** The definition explains the derivative; the rules calculate it.
+Choose the rule for the outermost operation. The trigonometric formulas use radians and hold where the function is defined.
 
 | Form you see | Start with |
 |:--|:--|
 | A sum or difference | Differentiate term by term. |
-| A power $x^n$ | Use $nx^{n-1}$ where the rule applies. |
-| Sine or cosine | $(\sin x)'=\cos x$; $(\cos x)'=-\sin x$. |
-| Tangent or cotangent | $(\tan x)'=\sec^2x$; $(\cot x)'=-\csc^2x$. |
-| Secant or cosecant | $(\sec x)'=\sec x\tan x$; $(\csc x)'=-\csc x\cot x$. |
-| An exponential $e^x$ or $a^x$ | Use $e^x$ or $a^x\ln a$, respectively. |
-| A logarithm $\ln x$ or $\log_a x$ | Use $1/x$ or $1/(x\ln a)$, respectively. |
-| A variable power $f(x)^{g(x)}$ | Take logarithms and differentiate implicitly, or rewrite using $e$. |
-| A composition $f(g(x))$ | Differentiate the outer function, keep its input, then multiply by $g'(x)$. |
-| An inverse function | Find the corresponding input of the original function, then use the inverse-function derivative theorem. |
+| A power $x^n$ | $nx^{n-1}$ for $n=1,2,\ldots$ on $\mathbb R$, or for real $n$ on $x>0$. |
+| Sine or cosine | $(\sin x)'=\cos x$, $(\cos x)'=-\sin x$. |
+| Tangent or cotangent | $(\tan x)'=\sec^2x$, $(\cot x)'=-\csc^2x$. |
+| Secant or cosecant | $(\sec x)'=\sec x\tan x$, $(\csc x)'=-\csc x\cot x$. |
+| An exponential $e^x$ or $a^x$ | $e^x$ or $a^x\ln a$, respectively, for $a>0$. |
+| A logarithm $\ln x$ or $\log_a x$ | $1/x$ or $1/(x\ln a)$ for $x>0$, $a>0$, $a\ne1$. |
+| A variable power $f(x)^{g(x)}$ | For $f(x)>0$, write $\ln y=g(x)\ln f(x)$ and differentiate. |
+| A composition $f(g(x))$ | $f'(g(x))g'(x)$. |
+| An inverse function | At $b=f(a)$, use the [inverse derivative formula](#route-inverse). |
 | An equation relating $x$ and $y$ | Differentiate implicitly, treating $y$ as a function of $x$. |
-| A product $u(x)v(x)$ | Write $u'v+uv'$. |
-| A quotient $u(x)/v(x)$ | Write $(vu'-uv')/v^2$, with $v(x)\ne0$. |
+| A product $u(x)v(x)$ | $u'v+uv'$. |
+| A quotient $u(x)/v(x)$ | $(u'v-uv')/v^2$ for $v(x)\ne0$. |
 
-**Example.** For $y=x\sin x$, combine the product rule with a trig derivative:
+**Example.** The product rule applied to $y=x\sin x$ gives
 
 $$
 y'=1\cdot\sin x+x\cos x.
 $$
 
-Differentiate again: $y''=2\cos x-x\sin x$.
-
-**Remember:** Trig formulas use radians and apply where the function is defined. A product needs both terms. A quotient needs the numerator subtraction and the squared denominator; retain the original domain.
+A second differentiation gives $y''=2\cos x-x\sin x$.
 
 [Review the rules](../lectures/11-differentiation-rules.qmd#section-3.3-the-rules-we-will-use) · [Review trig derivatives](../lectures/13-trigonometric-derivatives.qmd) · [Review the chain rule](../lectures/14-chain-rule.qmd) · [Review exponentials and logarithms](../lectures/17-exponential-logarithmic.qmd)
 :::
@@ -186,17 +179,16 @@ Differentiate again: $y''=2\cos x-x\sin x$.
 ### Differentiate a composition
 
 ::: {.concept-route}
-Identify the layers → differentiate from the outside inward → multiply the factors
+Differentiate each layer, from the outside inward.
 :::
 
-A composition has one function inside another: $F(x)=f(g(x))$.
-The chain rule gives
+If $g$ is differentiable at $x$ and $f$ at $g(x)$, then $F=f\circ g$ satisfies
 
 $$
 F'(x)=\textcolor{#0072B2}{f'(g(x))}\,\textcolor{#B44D00}{g'(x)}.
 $$
 
-**Example.** For $y=\cos^4x=(\cos x)^4$, the outer function raises its input to the fourth power; the inner function is cosine.
+**Example.** In $y=(\cos x)^4$, the outer function is $u^4$ and the inner function is $\cos x$.
 
 $$
 \begin{aligned}
@@ -206,11 +198,9 @@ y'&=\underbrace{\textcolor{#0072B2}{4\cos^3x}}_{\text{outer derivative}}
 \end{aligned}
 $$
 
-**For more layers:** repeat the chain rule until every layer has contributed its derivative. The colors run from outside inward: <span class="chain-first">first</span>, <span class="chain-second">second</span>, <span class="chain-third">third</span>, <span class="chain-fourth">fourth</span>.
+For additional layers, multiply by the derivative of each inner function.
 
-**Combine rules when needed.** For $x^3\cos^2x$, start with the product rule, then use the chain rule on $\cos^2x$. To find a tangent line, evaluate the resulting derivative at the given point.
-
-**Remember:** Keep the inner expression unchanged when differentiating the outer function. Include the innermost derivative. Naming the layers with letters is optional; the derivative factors are required.
+For $x^3\cos^2x$, apply the product rule first and the chain rule to $\cos^2x$.
 
 [Review the chain rule](../lectures/14-chain-rule.qmd#the-chain-rule) · [See several layers](../lectures/14-chain-rule.qmd#three-or-more-layers) · [Try the practice](../lectures/14-chain-rule.qmd#practice-1)
 :::
@@ -219,11 +209,10 @@ $$
 ### Differentiate an inverse
 
 ::: {.concept-route}
-Inverse identity → chain rule → reciprocal derivative at the corresponding point
+Find $a=f^{-1}(b)$ before evaluating the derivative at $b$.
 :::
 
-**Find the original input first.** To compute $(f^{-1})'(b)$, find $a$ with $f(a)=b$.
-If $f$ is one-to-one and continuous on an open interval containing $a$, is differentiable at $a$, and $f'(a)\ne0$, then
+Suppose $f$ is continuous and one-to-one on an open interval containing $a$. If $f'(a)$ exists and is nonzero, then
 
 $$
 (f^{-1})'(b)=\frac{1}{f'(a)},\qquad b=f(a).
@@ -232,13 +221,13 @@ $$
 The chain rule applied to $f^{-1}(f(x))=x$ gives
 $(f^{-1})'(f(x))f'(x)=1$.
 
-**Example.** Suppose $f(2)=5$, $f'(2)=-3$, and the theorem's hypotheses hold. The original input corresponding to $5$ is $2$, so
+**Example.** Under these hypotheses, $f(2)=5$ and $f'(2)=-3$ give
 
 $$
 (f^{-1})'(5)=\frac{1}{f'(2)}=-\frac13.
 $$
 
-**For inverse trig functions:** use the appropriate inverse-trig derivative, then the chain rule if its input is another function. For example,
+For the composition $\arctan(\sqrt{x})$, the chain rule gives
 
 $$
 \frac{d}{dx}\arctan\sqrt{x}
@@ -247,8 +236,6 @@ $$
 =\frac{1}{2\sqrt{x}(1+x)},\qquad x>0.
 $$
 
-**Remember:** $f^{-1}$ means the inverse function, not $1/f$. Evaluate $f'$ at $a$, not at $b$, and check the theorem's hypotheses. Inverse-trig formulas have domain and branch restrictions.
-
 [Review the inverse-function derivative](../lectures/15-inverse-functions.qmd#the-inverse-function-derivative) · [Review inverse-trig derivatives](../lectures/15-inverse-functions.qmd#derivatives-of-inverse-trigonometric-functions)
 :::
 
@@ -256,10 +243,10 @@ $$
 ### Differentiate an equation
 
 ::: {.concept-route}
-Equation relating $x$ and $y$ → chain rule with $y=y(x)$ → solve for $y'$
+Treat $y$ as a differentiable function of $x$.
 :::
 
-**Differentiate both sides with respect to $x$.** Treat $y$ as a function of $x$: for example, $(y^2)'=2yy'$ and $(xy)'=y+xy'$. Collect the terms containing $y'$, factor, and solve where the coefficient is nonzero.
+Differentiate both sides in $x$, collect the $y'$ terms, and solve. For example, $(y^2)'=2yy'$ and $(xy)'=y+xy'$.
 
 **Example.** On $x^2+xy+y^2=13$,
 
@@ -271,17 +258,15 @@ y'&=-\frac{2x+y}{x+2y},\qquad x+2y\ne0.
 \end{aligned}
 $$
 
-At $(1,3)$, the slope is $-(2+3)/(1+6)=-5/7$. Thus the tangent line is
+At $(1,3)$ the slope is $-5/7$, so the tangent line is
 
 $$
 y-3=-\frac57(x-1).
 $$
 
-**For horizontal tangents:** set the numerator of $y'$ equal to zero and check that the denominator is nonzero. Solve this condition together with the **original equation** to find the points. If one coordinate has two possible values, substitute each separately to find the other coordinate.
+On this curve, a horizontal tangent requires $2x+y=0$ and $x+2y\ne0$. Solve together with the original equation.
 
-**For vertical tangents:** a zero denominator is a candidate, not a complete conclusion. Check the point on the curve and use $dx/dy$ when appropriate; the lecture examples verify $dx/dy=0$ with a nonzero denominator.
-
-**Remember:** Every derivative of a $y$-expression needs the chain rule. Use the original equation for coordinates and the derivative for slopes.
+For a vertical tangent, regard $x$ as a function of $y$. Here $dx/dy=-(x+2y)/(2x+y)$ vanishes when $x+2y=0$ and $2x+y\ne0$.
 
 [Review implicit differentiation](../lectures/16-implicit-differentiation.qmd) · [See horizontal and vertical tangents](../lectures/16-implicit-differentiation.qmd#example-the-curve-x2xyy23) · [Try the practice](../lectures/16-implicit-differentiation.qmd#practice-the-curve-x2-xyy212)
 :::
@@ -290,10 +275,8 @@ $$
 ### Differentiate exponentials and logs
 
 ::: {.concept-route}
-Identify the base → choose the derivative formula → apply the chain rule to the input
+A power $x^n$ has constant exponent. An exponential $a^x$ has constant base.
 :::
-
-**Keep powers and exponentials distinct.** In $x^n$, the exponent is constant; in $a^x$, the base is constant.
 
 | Function | Derivative |
 |:--|:--|
@@ -303,25 +286,25 @@ Identify the base → choose the derivative formula → apply the chain rule to 
 | $\ln x$ | $1/x$ |
 | $\log_a x$ | $1/(x\ln a)$ |
 
-For arbitrary real $n$, the power rule holds for $x>0$. Exponential bases satisfy $a>0$; logarithms require a positive input and a base other than $1$.
+For any real $n$, the power formula holds on $x>0$. The exponential base must be positive. For $\log_a x$, also require $x>0$ and $a\ne1$.
 
-**Example.** For $y=2^{3x}$, the exponential derivative supplies the first factor and the inner derivative supplies the second:
+**Example.** For $y=2^{3x}$, the chain rule gives
 
 $$
 y'=\textcolor{#0072B2}{2^{3x}\ln2}\cdot\textcolor{#B44D00}{3}
 =3(\ln2)2^{3x}.
 $$
 
-For $y=\ln(2x^3+7)$,
+For $y=\ln(2x^3+7)$ with $2x^3+7>0$,
 
 $$
 y'=\textcolor{#0072B2}{\frac1{2x^3+7}}\,\textcolor{#B44D00}{6x^2}
 =\frac{6x^2}{2x^3+7}.
 $$
 
-**Why these formulas connect:** the defining limit for $e$ gives $(e^x)'=e^x$. Since $\ln x$ is the inverse of $e^x$, the inverse-function derivative theorem gives $(\ln x)'=1/x$. Rewriting $a^x=e^{x\ln a}$ and changing the logarithm's base give the other formulas.
+The choice of $e$ gives $(e^x)'=e^x$. The inverse derivative formula then gives $(\ln x)'=1/x$. For other bases use $a^x=e^{x\ln a}$ and $\log_a x=\ln x/\ln a$.
 
-**For relative growth:** if $P(t)=P_0e^{kt}$, then $P'=kP$, so $P'/P=k$ is constant.
+For $P(t)=P_0e^{kt}$ with $P_0>0$, the relative growth rate is $P'(t)/P(t)=k$.
 
 [Review the natural exponential and logarithm](../lectures/17-exponential-logarithmic.qmd#the-natural-exponential-and-logarithm) · [Review other bases](../lectures/17-exponential-logarithmic.qmd#other-bases) · [See the power-rule proof](../lectures/17-exponential-logarithmic.qmd#the-power-rule-for-real-exponents)
 :::
@@ -330,12 +313,10 @@ $$
 ### Differentiate a variable power
 
 ::: {.concept-route}
-Take logarithms → use product and chain rules → solve for the derivative
+For $y=f(x)^{g(x)}$ with $f(x)>0$, take logarithms to turn the power into a product.
 :::
 
-When both the base and exponent depend on $x$, as in $x^x$, neither the constant-exponent power rule nor the constant-base exponential rule applies by itself.
-
-**Example.** Let $y=x^x$. Taking natural logarithms turns the power into a product:
+**Example.** Let $y=x^x$ for $x>0$. Then
 
 $$
 \begin{aligned}
@@ -345,9 +326,9 @@ y'&=y(\ln x+1)=x^x(\ln x+1).
 \end{aligned}
 $$
 
-The factor $y'$ appears because $y$ depends on $x$: this is implicit differentiation and the chain rule.
+Since $y$ depends on $x$, $(\ln y)'=y'/y$.
 
-**Another option:** write $x^x=e^{x\ln x}$ and apply the chain rule. Both methods give the same derivative.
+Equivalently, differentiate $x^x=e^{x\ln x}$ by the chain rule.
 
 For differentiable $f,g$ with $f(x)>0$, the same calculation gives
 
@@ -356,8 +337,6 @@ $$
 =f(x)^{g(x)}\left(g'(x)\ln f(x)+g(x)\frac{f'(x)}{f(x)}\right).
 $$
 
-**Remember:** substitute the original expression for $y$ after solving for $y'$. Logarithm laws can also simplify products and quotients before differentiation. Taking logarithms is an optional computational strategy; choose the approach that makes the expression easiest to handle.
-
 [Compare both methods for $x^x$](../lectures/17-exponential-logarithmic.qmd#logarithmic-differentiation) · [See the general calculation](../lectures/17-exponential-logarithmic.qmd#the-general-calculation) · [Try the practice](../lectures/17-exponential-logarithmic.qmd#practice-2)
 :::
 
@@ -365,11 +344,11 @@ $$
 ### Describe motion
 
 ::: {.concept-route}
-Position → velocity → acceleration → compare signs
+Velocity is $v=s'$ and acceleration is $a=v'$.
 :::
 
-Compute $v=s'$ and $a=v'$. Mark the zeros of **both** on aligned sign graphs.
-Velocity gives direction; speed is $|v|$. Matching signs of $v$ and $a$ mean speeding up; opposite signs mean slowing down.
+Mark the zeros of $v$ and $a$ on aligned sign graphs.
+The sign of $v$ gives direction. Speed $|v|$ increases when $va>0$ and decreases when $va<0$.
 
 **Example.** For $s(t)=t^3-6t^2+9t+2$, $0\le t\le4$,
 
@@ -379,11 +358,11 @@ $$
 
 ![](../lectures/assets/motion-example-signs.png){fig-alt="Velocity has signs positive, negative, negative, positive on intervals divided by 1, 2, and 3. Acceleration is negative before 2 and positive afterward. Velocity is zero at 1 and 3; acceleration is zero at 2." width=600}
 
-The particle is at rest at $t=1,3$. It moves in the positive direction on $(0,1)$ and $(3,4)$ and in the negative direction on $(1,3)$. It speeds up on $(1,2)$ and $(3,4)$ and slows down on $(0,1)$ and $(2,3)$.
+The particle is at rest at $t=1,3$ and moves in the negative direction on $(1,3)$. It speeds up on $(1,2)$ and $(3,4)$ and slows down on $(0,1)$ and $(2,3)$.
 
-**For a spring:** $s(t)=\cos t$ gives $v(t)=-\sin t$ and $a(t)=-\cos t$. The same sign comparison works; the trig rules supply the derivatives.
+For a spring with $s(t)=\cos t$, compare $v(t)=-\sin t$ and $a(t)=-\cos t$.
 
-**Given an event?** If the question specifies a position or impact, solve for the time first, then evaluate velocity.
+To find velocity at a specified position, solve for the time $t$, then evaluate $v(t)$.
 
 [Review motion and sign graphs](../lectures/12-rates-of-change.qmd) · [Try the motion practice](../lectures/12-rates-of-change.qmd#practice) · [See the spring](../lectures/13-trigonometric-derivatives.qmd)
 :::
@@ -392,12 +371,10 @@ The particle is at rest at $t=1,3$. It moves in the positive direction on $(0,1)
 ### Find a tangent line
 
 ::: {.concept-route}
-Derivative rules → slope at the point → line equation
+The tangent at $(a,f(a))$ has slope $f'(a)$ when that derivative exists.
 :::
 
-1. Find the point: $(a,f(a))$.
-2. Find the slope: compute $f'(x)$, then evaluate $f'(a)$.
-3. Write $y-f(a)=f'(a)(x-a)$.
+Hence its equation is $y-f(a)=f'(a)(x-a)$.
 
 **Example.** For $f(x)=3/x^2+1$ at $a=1$,
 
@@ -407,9 +384,9 @@ $$
 
 So the tangent is $y-4=-6(x-1)$, or $y=-6x+10$.
 
-**Given a slope instead?** Solve $f'(x)=m$, then evaluate $f(x)$ for the heights. Use the derivative for slopes and the original function for points.
+For a prescribed slope $m$, solve $f'(a)=m$. Each solution gives a point $(a,f(a))$.
 
-**For a curve given by an equation:** use [implicit differentiation](#route-implicit) to find the slope. A vertical tangent has equation $x=a$.
+For a curve given implicitly, use [implicit differentiation](#route-implicit). A vertical tangent through $(a,b)$ has equation $x=a$.
 
 [Review tangent lines and prescribed slopes](../lectures/11-differentiation-rules.qmd#tangent-lines-and-prescribed-slopes)
 :::
@@ -418,20 +395,18 @@ So the tangent is $y-4=-6(x-1)$, or $y=-6x+10$.
 ### Find a limit
 
 ::: {.concept-route}
-Nearby behavior → choose a method → compare both sides
+First check whether substitution is justified.
 :::
-
-**Substitute first, then choose the next step.**
 
 | What happens | Next move |
 |:--|:--|
-| The limit laws apply; denominator limit is nonzero | Evaluate using the laws. |
+| The expression is continuous at $a$ | Substitute $a$. |
 | Substitution gives $0/0$ | Factor or rationalize, then simplify for nearby inputs. |
-| Numerator → nonzero; denominator → zero | Check signs on each side; the outputs may be unbounded. |
-| A bounded factor oscillates; another tends to zero | Use bounds with the same limit (squeeze theorem). |
+| Numerator tends to a nonzero value and denominator tends to zero | Check the sign of the quotient on each side. |
+| One factor is bounded and the other tends to zero | The squeeze theorem gives product limit zero. |
 | Different formulas apply on the two sides | Compute the one-sided limits separately. |
 
-**Example.** As $x\to1$, substitution gives $0/0$. Factor:
+**Example.** Substitution gives $0/0$ at $x=1$. Factoring gives
 
 $$
 \begin{gathered}
@@ -440,7 +415,7 @@ $$
 \end{gathered}
 $$
 
-**Remember:** $0/0$ is indeterminate. A finite two-sided limit requires equal finite one-sided limits. The value at the missing point does not affect the limit.
+The value of $f(a)$ does not affect the limit. A finite two-sided limit exists exactly when both one-sided limits have the same finite value.
 
 [Review substitution and its three outcomes](../lectures/04-limit-laws.qmd#three-possibilities-when-we-substitute) · [Review the squeeze theorem](../lectures/05-squeeze-theorem.qmd#the-squeeze-theorem) · [Review infinite limits](../lectures/03-infinite-limits.qmd#infinite-limits-and-vertical-asymptotes)
 :::
@@ -449,10 +424,8 @@ $$
 ### Check continuity
 
 ::: {.concept-route}
-Function value + finite limit → compare them
+Compare the limit with the function value.
 :::
-
-At $a$, check these in order:
 
 1. Is $f(a)$ defined?
 2. Does a finite limit $L=\lim_{x\to a}f(x)$ exist?
@@ -464,9 +437,10 @@ $$
 f(0)=0,\qquad \lim_{x\to0}|x|=0.
 $$
 
-The limit equals the value, so $f$ is continuous at $0$. But the left and right slopes are $-1$ and $1$: there is **no derivative** at $0$.
+Thus $|x|$ is continuous at $0$. Its one-sided slopes are $-1$ and $1$, so the derivative at $0$ does not exist.
 
-**Remember:** Differentiability implies continuity, not the reverse. At an included endpoint, use the appropriate one-sided limit.
+At an endpoint of a closed interval, use the limit from within the interval.
+
 [Review the three continuity conditions](../lectures/06-continuity.qmd#continuity-at-a-point) · [Review differentiability and continuity](../lectures/10-derivative-function.qmd#differentiability-implies-continuity)
 :::
 
@@ -474,7 +448,7 @@ The limit equals the value, so $f$ is continuous at $0$. But the left and right 
 ### Show a value is reached
 
 ::: {.concept-route}
-Continuity on a closed interval + endpoint values → Intermediate Value Theorem
+A continuous function takes every value between its endpoint values.
 :::
 
 1. Identify the target value $N$.
@@ -489,11 +463,10 @@ $$
 
 Continuity on $[0,2]$ and the endpoint values guarantee a $c\in(0,2)$ with $f(c)=0$.
 
-**Remember:** The theorem gives existence, not a location or uniqueness. A sign change across a discontinuity is not enough.
+The theorem guarantees at least one such point. Several points may have the same function value.
 
 [Review the Intermediate Value Theorem and its example](../lectures/07-intermediate-value.qmd#the-intermediate-value-theorem)
 :::
-
 
 ```{=html}
 </div></details>
@@ -530,7 +503,7 @@ Continuity on $[0,2]$ and the endpoint values guarantee a $c\in(0,2)$ with $f(c)
       appendMapNote(panel, concept, 'map-equation', 'h4');
       const related = [...new Set(edges.filter(edge => edge.dataset.from === id || edge.dataset.to === id).map(edge => edge.dataset.from === id ? edge.dataset.to : edge.dataset.from))];
       if (related.length) {
-        addText('p', 'Connected ideas:');
+        addText('p', 'Connections');
         const box = document.createElement('div');
         box.className = 'related-ideas';
         related.forEach(other => {
