@@ -1,0 +1,118 @@
+---
+title: "# Final review {.unnumbered}"
+description: "Linearization, limits, derivatives, and applications, with links to the course notes."
+---
+
+::: {.source-note}
+[Download the final review (PDF)](../downloads/math-1334-final-lecture.pdf)
+:::
+
+Select a topic to open the corresponding course notes.
+
+## [What is calculus?](01-introduction.qmd#what-is-calculus)
+
+- Differential calculus studies how a function behaves near a point.
+- **[Linearization.](01-introduction.qmd#what-is-calculus)** Near $(a,f(a))$, a smooth curve is approximated by its tangent line:
+
+    $$
+    L_{f,a}:\quad y=f(a)+f'(a)(x-a).
+    $$
+
+![](assets/introduction-tangent.svg){fig-alt="The curve near (a, f(a)) is magnified. Its dashed tangent has slope f′(a) and closely follows the curve." width=750}
+
+## [Newton and motion](01-introduction.qmd#how-was-calculus-invented)
+
+- Newton graduated from Cambridge in 1665. During the plague years, he worked on calculus at Woolsthorpe. He was about twenty-three.
+- An apple drops. Let $y=f(x)$ be its height at time $x$. What is its velocity at time $a$?
+
+![](assets/final-review-falling-apple.svg){fig-alt="The apple falls from its release height to lower positions at times a and x. On the adjoining height graph, the secant joins the apple’s heights at those two times." width=620}
+
+- **[Average velocity](09-derivative-at-a-point.qmd#instantaneous-velocity-and-tangent-lines)** from time $a$ to time $x$ is the secant slope $\displaystyle\frac{\Delta y}{\Delta x}=\frac{f(x)-f(a)}{x-a}$.
+- **[Instantaneous velocity](09-derivative-at-a-point.qmd#instantaneous-velocity-and-tangent-lines)** at $a$ is the tangent slope $\displaystyle f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$.
+
+\setlength{\parskip}{4pt}
+
+## [1. Limits](limits-and-continuity.qmd)
+
+- **[Computing limits](02-limits.qmd#limits-and-function-values)**
+
+    - [Limit laws.](04-limit-laws.qmd#the-limit-laws) A table of nearby values can suggest a limit. Use the laws to justify it.
+    - [Choosing a method.](exam-3-review.qmd#choosing-a-limit-method) Substitute first. For $0/0$, try factoring, a conjugate, or a standard trigonometric limit. For $0/0$ or $\infty/\infty$, check whether [l'Hospital's rule](lhopitals-rule.qmd#check-the-form) applies.
+    - [Indeterminate powers.](lhopitals-rule.qmd#indeterminate-powers) For $y=u(x)^{v(x)}$ with $u(x)>0$, take logs. If $v(x)\ln u(x)\to L$, then $y\to e^L$.
+    - [Squeeze Theorem.](05-squeeze-theorem.qmd#the-squeeze-theorem) If $g(x)\le f(x)\le h(x)$ near $a$ (except possibly at $a$) and both outer functions tend to $L$, then $f(x)\to L$.
+    - [Divergent limits.](03-infinite-limits.qmd#infinite-limits-and-vertical-asymptotes) Check for unbounded growth, oscillation, or disagreement between [one-sided limits.](02-limits.qmd#one-sided-limits)
+
+- **[Continuity](06-continuity.qmd#continuity-at-a-point)**
+
+    - $f$ is continuous at $a$ if $f(a)$ is defined and $\displaystyle\lim_{x\to a}f(x)=f(a)$.
+    - [Intermediate Value Theorem.](07-intermediate-value.qmd#the-intermediate-value-theorem) If $f$ is continuous on $[a,b]$, then $f$ takes every value between $f(a)$ and $f(b)$ on that interval.
+
+## [2. The derivative](derivatives.qmd)
+
+- **[Definition.](09-derivative-at-a-point.qmd#the-derivative-at-a-point)** The derivative of $f$ at $a$ is
+
+    $$
+    f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h},
+    $$
+
+    provided the limit exists as a real number.
+- **[Theorem.](10-derivative-function.qmd#differentiability-implies-continuity)** If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+- **[Differentiation rules](11-differentiation-rules.qmd#section-3.3-the-rules-we-will-use)**
+
+    - [Basic rules](11-differentiation-rules.qmd#section-3.3-the-rules-we-will-use): powers, constant multiples, sums, [products](11-differentiation-rules.qmd#products-one-derivative-at-a-time), [quotients](11-differentiation-rules.qmd#quotients-and-negative-powers), and the [chain rule.](14-chain-rule.qmd#the-chain-rule)
+    - [Trigonometric functions.](13-trigonometric-derivatives.qmd#derivatives-of-trigonometric-functions)
+    - [Inverse functions.](15-inverse-functions.qmd#the-inverse-function-derivative) To find $(f^{-1})'(b)$, first find $a=f^{-1}(b)$ by solving $f(a)=b$. Then $(f^{-1})'(b)=1/f'(a)$, provided $f'(a)\ne0$.
+    - [Exponential and logarithmic functions.](17-exponential-logarithmic.qmd#the-natural-exponential-and-logarithm)
+
+- **[Implicit differentiation.](16-implicit-differentiation.qmd)** Differentiate both sides with respect to $x$. Apply the chain rule to terms involving $y=y(x)$ and solve for $dy/dx$.
+
+    - *[Logarithmic differentiation.](17-exponential-logarithmic.qmd#logarithmic-differentiation)* For $y=f(x)^{g(x)}$ with $f(x)>0$, take natural logs to get $\ln y=g(x)\ln f(x)$. Differentiate implicitly and solve for $y'$, substituting $f(x)^{g(x)}$ for $y$.
+
+- **[Rates of change.](12-rates-of-change.qmd#from-derivatives-to-motion)** $f'(a)$ measures the instantaneous rate of change of $y$ with respect to $x$ at $x=a$.
+
+## [3. Applications](applications-of-derivatives.qmd)
+
+- **[Related rates.](related-rates.qmd#the-three-steps)** Suppose $g$ depends on time through $f(t)$, so its value at time $t$ is $g(f(t))$. Given $df/dt$ at $t_0$ (or for all $t$), find $dg/dt$ at $t_0$.
+
+    1. *Understand the situation.* Label a sketch. Record the known values, the given rate with units, and the rate to find.
+    1. *Relate rates.* Write an equation relating the quantities and differentiate with respect to $t$. For the composition above, $\dfrac{dg}{dt}=g'(f(t))\dfrac{df}{dt}$.
+    1. *Plug in.* Substitute the values and rate at $t_0$. Give the requested rate with units.
+
+- **[Extrema.](18-maxima-and-minima.qmd)** Let $f$ be defined on the closed interval $[a,b]$.
+
+    - *[Global extrema.](18-maxima-and-minima.qmd#global-and-local-extrema)* The global maximum is the largest value $f$ takes on $[a,b]$. The global minimum is the smallest.
+    - *[Local extrema.](18-maxima-and-minima.qmd#global-and-local-extrema)* A local maximum at $c$ means $f(c)$ is the largest value of $f$ near $c$. For a local minimum, it is the smallest. At an endpoint, compare values on the side in $[a,b]$.
+    - *[Critical numbers.](18-maxima-and-minima.qmd#finding-global-extrema)* A number $c$ in $[a,b]$ is critical if $f'(c)=0$ or $f'(c)$ does not exist.
+    - *[Fermat's theorem.](18-maxima-and-minima.qmd#finding-global-extrema)* If $f$ has a local maximum or minimum at $c$ on $[a,b]$, then $c$ is a critical number of $f$ or a boundary point ($a$ or $b$).
+    - *[Finding global extrema.](18-maxima-and-minima.qmd#closed-interval-method)* If $f$ is continuous on $[a,b]$, the [Extreme Value Theorem](18-maxima-and-minima.qmd#global-and-local-extrema) guarantees both extrema. Compare $f(a)$, $f(b)$, and $f(c)$ at every interior critical number $c$. Take the largest and smallest values.
+    - *[Finding local extrema.](section-4-3.qmd)* At an interior critical number $c$, use either test when its hypotheses hold.
+
+        - *[First derivative test.](section-4-3.qmd#the-first-derivative-test)* If $f$ is continuous at $c$, read the signs of $f'$ on either side: $+\to-$ gives a local maximum, and $-\to+$ gives a local minimum.
+        - *[Second derivative test.](section-4-3.qmd#the-second-derivative-test)* If $f'(c)=0$, then $f''(c)>0$ gives a local minimum and $f''(c)<0$ gives a local maximum. If $f''(c)=0$, the test is inconclusive.
+
+- **[Optimization.](optimization.qmd)** The objective function is the quantity to maximize or minimize. The constraints determine the set $S$ of allowed choices.
+
+    $$
+    \left\{\begin{aligned}
+    &\text{maximize or minimize} && F(x,y)\\
+    &\text{subject to} && (x,y)\in S.
+    \end{aligned}\right.
+    $$
+
+    1. *Set up.* Label the variables. Write the objective function and the constraints.
+    1. *Reduce to one variable.* Use the constraint to eliminate a variable. State the domain of the resulting function.
+    1. *Find the global extremum.* Check the critical numbers and included endpoints. Justify the global maximum or minimum and report the requested quantities.
+
+- **[Asymptotes and end behavior](19-end-behaviour-and-curve-sketching.qmd#limits-at-infinity-and-horizontal-asymptotes)**
+
+    - [Horizontal asymptotes.](19-end-behaviour-and-curve-sketching.qmd#limits-at-infinity-and-horizontal-asymptotes) Check $x\to\infty$ and $x\to-\infty$ separately. A finite limit $L$ gives $y=L$ at that end. For radicals, $\sqrt{x^2}=|x|$, which equals $-x$ when $x<0$.
+    - For [rational functions](19-end-behaviour-and-curve-sketching.qmd#end-behaviour-of-a-rational-function), use polynomial division to look for a [slant asymptote.](19-end-behaviour-and-curve-sketching.qmd#slant-asymptotes) For $y=mx+b$, check that $f(x)-(mx+b)\to0$ at the end in question.
+
+- **[Curve sketching](curve-sketching.qmd#curve-sketching-steps)**
+
+    - Mark the domain, intercepts, and asymptotes.
+    - [Reading a graph of $f'$.](exam-2-review.qmd#derivative-graph) At $x=a$, the height gives the slope $f'(a)$ of $f$. The tangent slope of $f'$ gives $f''(a)$ when it exists. Where $f'>0$, $f$ increases. Where $f'<0$, $f$ decreases.
+    - Where $f'$ increases, $f$ is concave up. Where $f'$ decreases, $f$ is concave down. On an interval, $f'$ determines $f$ up to a vertical shift. One value of $f$ fixes that shift.
+    - Use a sign chart for $f''$ to find [concavity and inflection points.](section-4-3.qmd#concavity-and-inflection-points) Combine these features in one sketch.
+
+**[A note on disconnected domains.](exam-3-review.qmd#a-missing-point)** For a general function $f$, mark where $f$ is undefined. An excluded input cannot be the location of an extremum. Analyze each interval of the domain and check the one-sided limits at its breaks. If only $f'$ is undefined and $f$ has a value there, keep that input among the critical numbers.

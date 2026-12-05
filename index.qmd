@@ -10,7 +10,7 @@ css: assets/homepage.css
 
 ## Latest class {.unnumbered}
 
-[Exam 3 review](lectures/exam-3-review.qmd)
+[Final review](lectures/final-review.qmd) · [Download the final review (PDF)](downloads/math-1334-final-lecture.pdf)
 
 ## Reference {.unnumbered}
 

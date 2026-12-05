@@ -78,6 +78,7 @@ def rebuild_sidebar(html, page_name):
         + group('Chapter 2', SECTIONS, 'limits-and-continuity.html')
         + group('Chapter 3', DERIVATIVE_SECTIONS, 'derivatives.html')
         + group('Chapter 4', APPLICATION_SECTIONS, 'applications-of-derivatives.html')
+        + leaves['final-review.html']
         + '<li class="book-nav-label">LOOK UP</li>'
         + map_link
         + ''.join(leaves[name] for name in REFERENCE)

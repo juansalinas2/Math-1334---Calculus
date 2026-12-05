@@ -52,6 +52,7 @@ book:
     - lectures/optimization.qmd
     - lectures/lhopitals-rule.qmd
     - lectures/exam-3-review.qmd
+    - lectures/final-review.qmd
     - supplements/limits-map.qmd
     - supplements/worksheets.qmd
     - supplements/definitions.qmd

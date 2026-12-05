@@ -6,6 +6,7 @@ Math 1334 · Seattle University · Fall 2026
 
 | Lecture | PDF | Read online |
 |:--|:--|:--|
+| December 4, 2026 | [Final review (PDF)](downloads/math-1334-final-lecture.pdf) | [Final review](lectures/final-review.qmd) |
 | November 23, 2026 | [Exam 3 review worksheet](downloads/exam-3-review-worksheet.pdf) | [Exam 3 review](lectures/exam-3-review.qmd) |
 | November 18, 2026 | [l’Hospital’s Rule](downloads/lhopitals-rule.pdf) | [l’Hospital’s Rule](lectures/lhopitals-rule.qmd) |
 | November 13, 2026 | [Optimization worksheet](downloads/optimization-worksheet.pdf) | [Optimization](lectures/optimization.qmd) |
@@ -26,6 +27,8 @@ Math 1334 · Seattle University · Fall 2026
 | September 23, 2026 | [An Introduction to Calculus](downloads/september-23-course-introduction.pdf) | [An introduction to calculus](lectures/01-introduction.qmd) |
 
 ## Exam reviews
+
+[Final review (PDF)](downloads/math-1334-final-lecture.pdf) · [Read online](lectures/final-review.qmd).
 
 [Exam 2 review worksheet](downloads/exam-2-review-worksheet.pdf) · [Read online](lectures/exam-2-review.qmd).
 
