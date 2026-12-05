@@ -29,6 +29,7 @@ async function renderMap() {
   const notes = JSON.parse(read("notes.json"));
   const theorems = JSON.parse(read("theorems.json"));
   const lectures = JSON.parse(read("challenge-questions.json"));
+  // Keep deck IDs stable for saved scores and shared races. The labels follow the current book.
   const sections = JSON.parse(read("challenge-sections.json"));
   const additions = fs.readdirSync(path.join(source, "challenge-lectures"))
     .filter(name => name.endsWith("-variety.json")).sort()

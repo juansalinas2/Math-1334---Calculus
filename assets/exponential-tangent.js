@@ -1,4 +1,4 @@
-// Optional Section 3.9 exploration; fixed axes make tangent slopes comparable.
+// Optional Section 2.9 exploration; fixed axes make tangent slopes comparable.
 (() => {
   const card = document.getElementById('exponential-tangent-explorer');
   if (!card) return;

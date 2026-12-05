@@ -4,7 +4,7 @@ description: "Related rates, extrema, optimization, curve sketching, and limits.
 ---
 
 ::: {.source-note}
-Chapter 4 review · [Download the original 8-page worksheet](../downloads/exam-3-review-worksheet.pdf).
+Chapter 3 review · [Download the original 8-page worksheet](../downloads/exam-3-review-worksheet.pdf).
 :::
 
 ## 1. What does the derivative tell us?

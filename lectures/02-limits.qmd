@@ -1,5 +1,5 @@
 ---
-title: "# 2.1 Limits {.unnumbered}"
+title: "# 1.1 Limits {.unnumbered}"
 description: "Approaching a value, reading graphs and tables, and one-sided limits."
 ---
 

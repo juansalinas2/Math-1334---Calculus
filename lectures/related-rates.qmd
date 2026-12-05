@@ -1,5 +1,5 @@
 ---
-title: "# 4.1 Related rates {.unnumbered}"
+title: "# 3.1 Related rates {.unnumbered}"
 description: "Draw the situation, relate the rates, and evaluate at the specified instant."
 ---
 

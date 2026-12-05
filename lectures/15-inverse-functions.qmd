@@ -1,5 +1,5 @@
 ---
-title: "# 3.7 Derivatives of inverse functions {.unnumbered}"
+title: "# 2.7 Derivatives of inverse functions {.unnumbered}"
 css: ../assets/chain-rule.css
 description: "Inverse functions, the inverse-function derivative, inverse trigonometric derivatives, proofs, and practice."
 ---

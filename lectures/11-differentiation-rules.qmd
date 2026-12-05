@@ -1,5 +1,5 @@
 ---
-title: "# 3.3 Differentiation rules {.unnumbered}"
+title: "# 2.3 Differentiation rules {.unnumbered}"
 description: "Power, product, and quotient rules, their applications, higher-order derivatives, and tangent lines."
 ---
 
@@ -22,7 +22,7 @@ $$
 The limit laws let us build a limit from simpler limits. We want rules that
 let us build a derivative from simpler derivatives.
 
-### Section 3.3: the rules we will use
+### Section 2.3: the rules we will use {#section-3.3-the-rules-we-will-use}
 
 ::: {.statement .statement-theorem}
 
@@ -305,7 +305,7 @@ $$
 The inputs are $x=-1,3$. Evaluating the original function gives the points
 $(-1,-2)$ and $(3,2)$. A slope condition specifies $f'$, while coordinates require $f$.
 
-### Section 3.3 recap
+### Section 2.3 recap {#section-3.3-recap}
 
 Choose the form, apply the rule, then simplify. For tangent lines, find
 both the point and the slope.

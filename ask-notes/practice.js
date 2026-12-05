@@ -1094,7 +1094,7 @@
       if (ref && ref.candidates.length !== 1) {
         const choices = ref.candidates;
         answer.append(element("p", choices.length ? "Which reading do you mean?" :
-          "That numbered problem isn’t in §4.1. Use an Example or Practice heading from this page."));
+          "That numbered problem isn’t in §3.1. Use an Example or Practice heading from this page."));
         for (const k of choices) {
           const name = topics.get(k).title;
           action(name, () => show(q.replace(ref.match[0], name.split(".")[0] + (ref.part || "")), k, requestHint));

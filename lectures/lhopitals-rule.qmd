@@ -1,5 +1,5 @@
 ---
-title: "# 4.7 l’Hospital’s Rule {.unnumbered}"
+title: "# 3.7 l’Hospital’s Rule {.unnumbered}"
 description: "L’Hôpital’s rule and indeterminate forms, with the lecture examples and collapsed solutions."
 ---
 

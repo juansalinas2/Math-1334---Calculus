@@ -1,5 +1,5 @@
 ---
-title: "# 3.5 Trigonometric derivatives {.unnumbered}"
+title: "# 2.5 Trigonometric derivatives {.unnumbered}"
 description: "Spring motion, trigonometric derivative formulas, worked examples, and trigonometric practice."
 ---
 

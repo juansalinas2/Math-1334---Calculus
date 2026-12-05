@@ -1,5 +1,5 @@
 ---
-title: "# 3.6 The chain rule {.unnumbered}"
+title: "# 2.6 The chain rule {.unnumbered}"
 css: ../assets/chain-rule.css
 description: "Composite functions, the chain rule, powers of functions, and worked examples with colored derivative factors."
 ---

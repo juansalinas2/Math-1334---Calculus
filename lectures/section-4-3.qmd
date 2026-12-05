@@ -1,5 +1,5 @@
 ---
-title: "# 4.3 Finding Local Extrema: The First and Second Derivative Tests {.unnumbered}"
+title: "# 3.3 Finding Local Extrema: The First and Second Derivative Tests {.unnumbered}"
 description: "Classify critical numbers with the first and second derivative tests, and use concavity to locate inflection points."
 ---
 

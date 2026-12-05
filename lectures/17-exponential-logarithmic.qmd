@@ -1,5 +1,5 @@
 ---
-title: "# 3.9 Exponential and logarithmic derivatives {.unnumbered}"
+title: "# 2.9 Exponential and logarithmic derivatives {.unnumbered}"
 css: ../assets/chain-rule.css
 description: "Exponential and logarithmic derivatives, Euler's number, logarithmic differentiation, and worked practice."
 ---

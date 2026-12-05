@@ -1,5 +1,5 @@
 ---
-title: "# 3.4 Rates of change {.unnumbered}"
+title: "# 2.4 Rates of change {.unnumbered}"
 description: "Velocity, acceleration, sign graphs, impact and position conditions."
 ---
 

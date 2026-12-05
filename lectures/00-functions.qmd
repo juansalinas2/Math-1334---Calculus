@@ -10,7 +10,7 @@ description: "A review of functions, domains, graphs, trigonometry, and logarith
 [Precalculus worksheet PDF · 12 problems](../downloads/precalculus-review-worksheet.pdf)
 :::
 
-These notes follow the Chapter 1 review worksheet in order. Each numbered topic corresponds to the same numbered worksheet problem. The examples use different values and are intended for discussion.
+These notes follow the precalculus review worksheet in order. Each numbered topic corresponds to the same numbered worksheet problem. The examples use different values and are intended for discussion.
 
 **Functions and representations**
 

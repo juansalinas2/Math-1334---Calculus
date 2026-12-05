@@ -1,6 +1,6 @@
 # Ask the Notes · MATH 1334
 
-On a course notes page, open **Ask**, start typing and use Tab to accept a matching suggestion, then press Enter. Enter the class code on first use. On a shared computer, uncheck **Remember on this browser for 90 days**. The answer links back to the worked example. Continue in the follow-up field or select **New question** for a fresh conversation about the example on screen. **Options → Read this passage** opens the current reading locally. §4.1 also has worked hints. Drag the header to move the panel or minimize it to keep your place.
+On a course notes page, open **Ask**, start typing and use Tab to accept a matching suggestion, then press Enter. Enter the class code on first use. On a shared computer, uncheck **Remember on this browser for 90 days**. The answer links back to the worked example. Continue in the follow-up field or select **New question** for a fresh conversation about the example on screen. **Options → Read this passage** opens the current reading locally. §3.1 also has worked hints. Drag the header to move the panel or minimize it to keep your place.
 
 ## Build
 
@@ -87,4 +87,4 @@ Run the ordinary unit tests to check the offline benchmark floor. The benchmark 
 
 Run `python3 evaluate.py --endpoint https://YOUR-API/ask --class-code-file ~/.math1334-class-code`. This spends up to 20 short replies from the same allowance. Read both turns in pilot-evaluation.json against each mathematical rubric. A citation alone does not establish that the explanation was correct.
 
-For a 403 check the class code. For a 429 use the linked reading or the §4.1 worked hints and distinguish API throttling from the monthly budget message. For a 503 inspect the Lambda log for the AWS error category and check the inference profile. To update a reading, render the lecture, rebuild the passage bundle and redeploy.
+For a 403 check the class code. For a 429 use the linked reading or the §3.1 worked hints and distinguish API throttling from the monthly budget message. For a 503 inspect the Lambda log for the AWS error category and check the inference profile. To update a reading, render the lecture, rebuild the passage bundle and redeploy.

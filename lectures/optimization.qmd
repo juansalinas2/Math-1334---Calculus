@@ -1,5 +1,5 @@
 ---
-title: "# 4.6 Optimization {.unnumbered}"
+title: "# 3.6 Optimization {.unnumbered}"
 description: "Use constraints and derivatives to find the best possible value of an objective function."
 ---
 

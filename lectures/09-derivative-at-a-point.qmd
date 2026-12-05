@@ -1,5 +1,5 @@
 ---
-title: "# 3.1 The derivative at a point {.unnumbered}"
+title: "# 2.1 The derivative at a point {.unnumbered}"
 description: "Instantaneous velocity, tangent lines, and derivatives from the limit definition."
 ---
 

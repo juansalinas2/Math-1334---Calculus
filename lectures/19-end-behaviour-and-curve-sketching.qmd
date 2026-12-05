@@ -1,10 +1,10 @@
 ---
-title: "# 4.4 End behavior and limits at infinity {.unnumbered}"
+title: "# 3.4 End behavior and limits at infinity {.unnumbered}"
 description: "Limits at infinity and horizontal and slant asymptotes."
 ---
 
 ::: {.source-note}
-Monday, November 9, 2026 · [Lecture PDF (textbook §4.6)](../downloads/november-9-end-behavior-and-curve-sketching.pdf) · [§4.5 Curve sketching](curve-sketching.qmd)
+Monday, November 9, 2026 · [Lecture PDF (textbook §4.6)](../downloads/november-9-end-behavior-and-curve-sketching.pdf) · [§3.5 Curve sketching](curve-sketching.qmd)
 :::
 
 <style>
@@ -182,7 +182,7 @@ Thus $\dfrac{x^2}{x-1}=x+1+\dfrac{1}{x-1}$. The last term tends to zero at both 
 Thus $\dfrac{x^3}{x^2+1}=x-\dfrac{x}{x^2+1}$. The remainder term tends to zero at both ends, giving the slant asymptote $y=x$.
 
 
-[Continue to §4.5 Curve sketching](curve-sketching.qmd){#curve-sketching}
+[Continue to §3.5 Curve sketching](curve-sketching.qmd){#curve-sketching}
 
 <script>
 (() => {

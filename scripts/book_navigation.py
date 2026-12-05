@@ -47,7 +47,8 @@ def rebuild_sidebar(html, page_name):
         active = ' current-group' if page_name in children or page_name == parent else ''
         items = ''.join(leaves[name] for name in children)
         if parent:
-            overview = re.sub(r'(<a\b[^>]*>)[\s\S]*?(</a>)', r'\1Chapter overview\2', leaves[parent], count=1)
+            overview_title = 'Read the introduction' if parent == intro else 'Chapter overview'
+            overview = re.sub(r'(<a\b[^>]*>)[\s\S]*?(</a>)', lambda m: m[1] + overview_title + m[2], leaves[parent], count=1)
             items = overview + items
         expanded = ' open' if active else ''
         return (f'<li class="sidebar-item sidebar-item-section{active}">'
@@ -74,10 +75,10 @@ def rebuild_sidebar(html, page_name):
     )
     menu = (
         leaves['index.html']
-        + group('Chapter 1', intro_children, intro)
-        + group('Chapter 2', SECTIONS, 'limits-and-continuity.html')
-        + group('Chapter 3', DERIVATIVE_SECTIONS, 'derivatives.html')
-        + group('Chapter 4', APPLICATION_SECTIONS, 'applications-of-derivatives.html')
+        + group('Introduction', intro_children, intro)
+        + group('Chapter 1', SECTIONS, 'limits-and-continuity.html')
+        + group('Chapter 2', DERIVATIVE_SECTIONS, 'derivatives.html')
+        + group('Chapter 3', APPLICATION_SECTIONS, 'applications-of-derivatives.html')
         + leaves['final-review.html']
         + '<li class="book-nav-label">LOOK UP</li>'
         + map_link
@@ -88,12 +89,12 @@ def rebuild_sidebar(html, page_name):
     )
     html = html[:match.start()] + '<div class="sidebar-menu-container"><ul class="list-unstyled mt-1">' + menu + '</ul></div></nav>' + html[match.end():]
     if page_name in SECTIONS:
-        context = '<p class="chapter-context"><a href="' + hrefs['limits-and-continuity.html'] + '">Chapter 2 · Limits and continuity</a></p>'
+        context = '<p class="chapter-context"><a href="' + hrefs['limits-and-continuity.html'] + '">Chapter 1 · Limits and continuity</a></p>'
         html = html.replace('<div class="quarto-title">', context + '<div class="quarto-title">', 1)
     if page_name in DERIVATIVE_SECTIONS:
-        context = '<p class="chapter-context"><a href="' + hrefs['derivatives.html'] + '">Chapter 3 · Derivatives</a></p>'
+        context = '<p class="chapter-context"><a href="' + hrefs['derivatives.html'] + '">Chapter 2 · Derivatives</a></p>'
         html = html.replace('<div class="quarto-title">', context + '<div class="quarto-title">', 1)
     if page_name in APPLICATION_SECTIONS:
-        context = '<p class="chapter-context"><a href="' + hrefs['applications-of-derivatives.html'] + '">Chapter 4 · Applications of derivatives</a></p>'
+        context = '<p class="chapter-context"><a href="' + hrefs['applications-of-derivatives.html'] + '">Chapter 3 · Applications of derivatives</a></p>'
         html = html.replace('<div class="quarto-title">', context + '<div class="quarto-title">', 1)
     return html

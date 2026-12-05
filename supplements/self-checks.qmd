@@ -4,9 +4,9 @@
 Supplement · New, optional questions for reviewing each chapter. These are separate from the lecture PDFs and assigned homework. Try each question before opening its hint or answer.
 :::
 
-## Chapter 1 · An introduction to calculus
+## Introduction {#chapter-1-an-introduction-to-calculus}
 
-[Return to the chapter](../lectures/01-introduction.qmd)
+[Return to the introduction](../lectures/01-introduction.qmd)
 
 **Check 1.** A trip covers 12 miles in half an hour. What is the average speed? Does this tell you the speed at every instant?
 
@@ -34,7 +34,7 @@ It represents the derivative $f'(a)$, the instantaneous rate of change at $a$.
 
 </details>
 
-## Section 2.1 · Limits {#chapter-2-limits}
+## Section 1.1 · Limits {#chapter-2-limits}
 
 [Return to the section](../lectures/02-limits.qmd)
 
@@ -64,7 +64,7 @@ No. The one-sided limits are unequal, regardless of $g(0)$.
 
 </details>
 
-## Section 2.2 · Infinite limits {#chapter-3-infinite-limits}
+## Section 1.2 · Infinite limits {#chapter-3-infinite-limits}
 
 [Return to the section](../lectures/03-infinite-limits.qmd)
 
@@ -94,7 +94,7 @@ Yes. Set $g(x)=-1$ for $x<0$ and $g(x)=1$ for $x\ge0$. It stays between $-1$ and
 
 </details>
 
-## Section 2.3 · Limit laws {#chapter-4-limit-laws}
+## Section 1.3 · Limit laws {#chapter-4-limit-laws}
 
 [Return to the section](../lectures/04-limit-laws.qmd)
 
@@ -124,7 +124,7 @@ The limit is $3(2)+(-1)^2=7$.
 
 </details>
 
-## Section 2.4 · Squeeze theorem and trigonometric limits {#chapter-5-squeeze-theorem-and-trigonometric-limits}
+## Section 1.4 · Squeeze theorem and trigonometric limits {#chapter-5-squeeze-theorem-and-trigonometric-limits}
 
 [Return to the section](../lectures/05-squeeze-theorem.qmd)
 
@@ -154,7 +154,7 @@ Since $\sin(3x)/(2x)=\frac32\,\sin(3x)/(3x)$ for $x\ne0$, the limit is $\frac32$
 
 </details>
 
-## Section 2.5 · Continuity {#chapter-6-continuity}
+## Section 1.5 · Continuity {#chapter-6-continuity}
 
 [Return to the section](../lectures/06-continuity.qmd)
 
@@ -184,7 +184,7 @@ It is a removable discontinuity. Redefine $f(a)=5$ to make the function continuo
 
 </details>
 
-## Section 2.6 · Intermediate Value Theorem {#chapter-7-intermediate-value-theorem}
+## Section 1.6 · Intermediate Value Theorem {#chapter-7-intermediate-value-theorem}
 
 [Return to the section](../lectures/07-intermediate-value.qmd)
 

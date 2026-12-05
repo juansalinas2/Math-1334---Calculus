@@ -1,5 +1,5 @@
 ---
-title: "# 2.7 Exam practice {.unnumbered}"
+title: "# 1.7 Exam practice {.unnumbered}"
 description: "Ten practice problems on limits and continuity, from the October 5 in-class handout."
 ---
 

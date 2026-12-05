@@ -24,7 +24,7 @@ Math 1334 · Seattle University · Fall 2026
 | September 30, 2026 | [Limit Laws and the Squeeze Theorem](downloads/september-30-revised-class-notes.pdf) | [Limit laws](lectures/04-limit-laws.qmd) · [Squeeze theorem and trigonometric limits](lectures/05-squeeze-theorem.qmd) |
 | September 28, 2026 | [Limits](downloads/september-28-limits-class-notes.pdf) | [Limits](lectures/02-limits.qmd) · [Infinite limits](lectures/03-infinite-limits.qmd) |
 | September 25, 2026 | [Functions and Graphs — Precalculus Review](downloads/september-25-chapter-1-review.pdf) | [Appendix: Precalculus review](lectures/00-functions.qmd) |
-| September 23, 2026 | [An Introduction to Calculus](downloads/september-23-course-introduction.pdf) | [An introduction to calculus](lectures/01-introduction.qmd) |
+| September 23, 2026 | [An Introduction to Calculus](downloads/september-23-course-introduction.pdf) | [Introduction](lectures/01-introduction.qmd) |
 
 ## Exam reviews
 
@@ -36,6 +36,6 @@ Math 1334 · Seattle University · Fall 2026
 
 ## Worksheets
 
-The October 5 [exam-practice handout](downloads/october-5-exam-practice.pdf) is also available [online at the end of Chapter 2](lectures/08-exam-practice.qmd). It contains questions only, with no answers.
+The October 5 [exam-practice handout](downloads/october-5-exam-practice.pdf) is also available [online at the end of Chapter 1](lectures/08-exam-practice.qmd). It contains questions only, with no answers.
 
 The [worksheets page](supplements/worksheets.qmd) collects the class handouts and links to the corresponding notes.

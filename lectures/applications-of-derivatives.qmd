@@ -1,19 +1,19 @@
 ---
 title: "Applications of derivatives"
-description: "Chapter 4: related rates, extrema, end behaviour, curve sketching, optimization, and L’Hôpital’s rule."
+description: "Chapter 3: related rates, extrema, end behaviour, curve sketching, optimization, and L’Hôpital’s rule."
 ---
 
 Sections follow our lecture order. The section numbers in the textbook may differ.
 
-- [**4.1 Related rates**](related-rates.qmd) · Monday, November 2. Set up a diagram, relate the rates, and evaluate at the specified instant.
-- [**4.2 Maxima and minima**](18-maxima-and-minima.qmd) · Wednesday, November 4. Global and local extrema, critical numbers, and the closed-interval method.
-- [**4.3 Finding Local Extrema: The First and Second Derivative Tests**](section-4-3.qmd) · Friday, November 6. Classify critical numbers using both derivative tests and locate changes in concavity.
-- [**4.4 End behavior and limits at infinity**](19-end-behaviour-and-curve-sketching.qmd) · Monday, November 9. Horizontal and slant asymptotes.
-- [**4.5 Curve sketching**](curve-sketching.qmd) · Monday, November 9. Use derivative sign graphs to sketch each branch.
-- [**4.6 Optimization**](optimization.qmd) · Friday, November 13. Choose an objective, impose the constraints, and find a global maximum or minimum.
+- [**3.1 Related rates**](related-rates.qmd) · Monday, November 2. Set up a diagram, relate the rates, and evaluate at the specified instant.
+- [**3.2 Maxima and minima**](18-maxima-and-minima.qmd) · Wednesday, November 4. Global and local extrema, critical numbers, and the closed-interval method.
+- [**3.3 Finding Local Extrema: The First and Second Derivative Tests**](section-4-3.qmd) · Friday, November 6. Classify critical numbers using both derivative tests and locate changes in concavity.
+- [**3.4 End behavior and limits at infinity**](19-end-behaviour-and-curve-sketching.qmd) · Monday, November 9. Horizontal and slant asymptotes.
+- [**3.5 Curve sketching**](curve-sketching.qmd) · Monday, November 9. Use derivative sign graphs to sketch each branch.
+- [**3.6 Optimization**](optimization.qmd) · Friday, November 13. Choose an objective, impose the constraints, and find a global maximum or minimum.
 
-- [**4.7 l’Hospital’s Rule**](lhopitals-rule.qmd) · Wednesday, November 18. Indeterminate forms and limits using derivatives. Textbook §4.8.
+- [**3.7 l’Hospital’s Rule**](lhopitals-rule.qmd) · Wednesday, November 18. Indeterminate forms and limits using derivatives. Textbook §4.8.
 
 - [**Exam 3 review**](exam-3-review.qmd) · Original practice questions and printable worksheet.
 
-[Start Section 4.1](related-rates.qmd){.start-link}
+[Start Section 3.1](related-rates.qmd){.start-link}

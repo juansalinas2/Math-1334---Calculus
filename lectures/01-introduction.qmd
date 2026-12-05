@@ -1,5 +1,5 @@
 ---
-title: "An introduction to calculus"
+title: "# Introduction {.unnumbered}"
 description: "Local change, the origins of calculus, and applications from motion to machine learning."
 ---
 

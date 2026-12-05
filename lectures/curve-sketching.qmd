@@ -1,5 +1,5 @@
 ---
-title: "# 4.5 Curve sketching {.unnumbered}"
+title: "# 3.5 Curve sketching {.unnumbered}"
 description: "Use limits, sign graphs, and derivative tests to sketch a curve."
 ---
 

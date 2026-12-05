@@ -1,5 +1,5 @@
 ---
-title: "# 4.2 Maxima and minima {.unnumbered}"
+title: "# 3.2 Maxima and minima {.unnumbered}"
 description: "Global and local extrema, Fermat’s theorem, and the closed-interval method."
 ---
 

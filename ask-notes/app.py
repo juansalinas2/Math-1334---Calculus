@@ -207,7 +207,7 @@ def route_question(question, section):
         match, keys, part = ref
         if len(keys) != 1:
             choices = " or ".join(book[k]["title"] for k in keys)
-            answer = ("Which one do you mean? " + choices + "?") if choices else "I couldn’t find that numbered problem in §4.1. Check its heading."
+            answer = ("Which one do you mean? " + choices + "?") if choices else "I couldn’t find that numbered problem in §3.1. Check its heading."
             return section, {"answer": answer, "sources": []}
         section = keys[0]
         remainder = question[:match.start()] + " " + question[match.end():]

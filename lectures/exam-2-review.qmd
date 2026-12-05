@@ -4,7 +4,7 @@ description: "Derivative definitions, rules, graphs, motion, inverse functions, 
 ---
 
 ::: {.source-note}
-Chapter 3 review · [Download the original 6-page worksheet](../downloads/exam-2-review-worksheet.pdf).
+Chapter 2 review · [Download the original 6-page worksheet](../downloads/exam-2-review-worksheet.pdf).
 :::
 
 ## 1. Derivative definition

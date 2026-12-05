@@ -44,14 +44,14 @@ def read_passages(site):
                 raise ValueError(f"Split the passage at {key} into smaller complete examples before exporting.")
             result[key] = {"title": record["title"], "text": record["text"]}
     if not {"the-three-steps", "ladder", "cone", "shadow"} <= result.keys():
-        raise ValueError("The expected §4.1 example anchors are missing from the rendered lecture.")
+        raise ValueError("The expected §3.1 example anchors are missing from the rendered lecture.")
     return result
 
 
 def export(site):
     book = read_passages(site)
     if set(checks()) != set(book):
-        raise ValueError("Match each §4.1 self-check to its published lecture section.")
+        raise ValueError("Match each §3.1 self-check to its published lecture section.")
     function = BUILD / "function"
     function.mkdir(parents=True, exist_ok=True)
     # Older bundles embedded a copy of the whole lecture. The live page is canonical.

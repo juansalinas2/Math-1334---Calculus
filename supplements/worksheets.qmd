@@ -42,8 +42,8 @@ Related notes: [Limits](../lectures/02-limits.qmd), [Infinite limits](../lecture
 
 Four pages with two investigations:
 
-- **Problem 1. A tangent line and a limiting area** — Monday, Sections 3.1–3.2. Use the derivative definition for $f(x)=1/x$, find tangent-line intercepts, and investigate the triangle's area and perimeter as $a\to0^+$.
-- **Problem 2. Is the fish population recovering?** — Wednesday, Sections 3.3–3.4. Interpret the graph of a population's rate of change, sketch the population, and consider possible future fishing restrictions.
+- **Problem 1. A tangent line and a limiting area** — Monday, Sections 2.1–2.2. Use the derivative definition for $f(x)=1/x$, find tangent-line intercepts, and investigate the triangle's area and perimeter as $a\to0^+$.
+- **Problem 2. Is the fish population recovering?** — Wednesday, Sections 2.3–2.4. Interpret the graph of a population's rate of change, sketch the population, and consider possible future fishing restrictions.
 
 Related notes: [The derivative at a point](../lectures/09-derivative-at-a-point.qmd) and [The derivative function](../lectures/10-derivative-function.qmd).
 
@@ -51,4 +51,4 @@ Related notes: [The derivative at a point](../lectures/09-derivative-at-a-point.
 
 [Download the optimization worksheet](../downloads/optimization-worksheet.pdf){.start-link}
 
-[Section 4.6](../lectures/optimization.qmd) includes the six worked examples and seven practice problems with expandable solutions.
+[Section 3.6](../lectures/optimization.qmd) includes the six worked examples and seven practice problems with expandable solutions.
