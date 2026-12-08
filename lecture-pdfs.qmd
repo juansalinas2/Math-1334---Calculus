@@ -2,7 +2,11 @@
 
 Math 1334 · Seattle University · Fall 2026
 
-[Download the lecture notes (PDF)](downloads/math-1334-calculus-lecture-notes.pdf) or browse the original notes by date below.
+::: {.lecture-note-downloads}
+[Download the lecture notes (PDF)](downloads/math-1334-calculus-lecture-notes.pdf)
+
+[Phone edition (PDF)](downloads/math-1334-calculus-lecture-notes-phone.pdf)
+:::
 
 | Lecture | PDF | Read online |
 |:--|:--|:--|

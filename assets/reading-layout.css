@@ -167,3 +167,24 @@ html.reading-layout[data-homepage="true"] body.docked #quarto-content {grid-temp
 .course-search-hit > span, .course-search-hit > small { display: block; }
 .course-search-hit small { color: var(--reading-muted); margin-top: .15rem; font-size: .79em; }
 #course-matches > button:last-child:not(.course-search-suggestion) { margin-top: .6rem; }
+
+.lecture-note-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem 1.3rem;
+  margin-block: .65rem 1rem;
+}
+.lecture-note-downloads > p { margin: 0; }
+@media (max-width: 40rem) {
+  .lecture-note-downloads {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  .lecture-note-downloads a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

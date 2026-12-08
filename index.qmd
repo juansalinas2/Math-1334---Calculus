@@ -6,7 +6,13 @@ css: assets/homepage.css
 ---
 
 ::: {.course-home}
-[Begin with the introduction](lectures/01-introduction.qmd){.home-start-link} · [Download the lecture notes (PDF)](downloads/math-1334-calculus-lecture-notes.pdf)
+[Begin with the introduction](lectures/01-introduction.qmd){.home-start-link}
+
+::: {.lecture-note-downloads}
+[Download the lecture notes (PDF)](downloads/math-1334-calculus-lecture-notes.pdf)
+
+[Phone edition (PDF)](downloads/math-1334-calculus-lecture-notes-phone.pdf)
+:::
 
 ## Latest class {.unnumbered}
 
