@@ -36,7 +36,6 @@
           "reasoning": "The nearby line stays fixed, so the limit remains $4$. The filled point currently gives $g(2)=7$, and moving it changes that value."
         },
         "mark": "g(2)",
-        "reasoning": "The nearby graph follows $y=x+2$, so its limit at $2$ is $4$. The filled point gives $g(2)=7$.",
         "theorems": [
           "limits-two-sided"
         ]
@@ -86,7 +85,6 @@
         "idea": "Every interval about $0$ contains inputs giving $1$ and inputs giving $-1$.",
         "symbol": "$\\sin(1/x)$",
         "mark": "\\sin",
-        "reasoning": "Arbitrarily close to $0$, some inputs give $\\sin(1/x)=1$ and others give $\\sin(1/x)=-1$. There is no single limiting height.",
         "figure": {
           "file": "oscillating-limit.png",
           "alt": "The graph of sine of one over x makes increasingly frequent oscillations between −1 and 1 on approach to zero.",
@@ -282,7 +280,6 @@
           "reasoning": "Since $-1\\le\\sin(1/x)\\le1$ and $x^2\\ge0$, the graph stays between $-x^2$ and $x^2$. Both bounds tend to zero."
         },
         "mark": "x^2",
-        "reasoning": "For $x\\ne0$, $-x^2\\le x^2\\sin(1/x)\\le x^2$. Both bounds tend to $0$, so the middle function tends to $0$.",
         "theorems": [
           "limits-squeeze"
         ]
@@ -724,7 +721,6 @@
         "example": "The simplified quotient is $\\frac{1}{\\sqrt{x+5}+3}$, so $f'(4)=\\frac16$.",
         "symbol": "$f'(4)=\\frac16$",
         "mark": "f'(4)",
-        "reasoning": "For $f(x)=\\sqrt{x+5}$, the quotient becomes $\\frac{1}{\\sqrt{x+5}+3}$ for $x\\ne4$. Thus $f'(4)=\\frac16$.",
         "figure": {
           "file": "derivatives-square-root.png",
           "alt": "A tangent of slope one sixth meets the square-root graph at (4,3).",
@@ -906,7 +902,6 @@
         ],
         "symbol": "$y-f(a)=f'(a)(x-a)$",
         "mark": "L_{f,a}",
-        "reasoning": "Zoom in at $(a,f(a))$. The curve looks almost straight, and the slope of that line is the derivative.",
         "theorems": [
           "d-tangent"
         ],
@@ -964,7 +959,6 @@
           "reasoning": "Velocity is $v(t)=3-2t$. It is positive before $t=\\frac32$ and negative afterward, so the particle reverses at $t=\\frac32$."
         },
         "mark": "\\lvert v\\rvert",
-        "reasoning": "For $s(t)=3t-t^2$ on $[0,3]$, velocity changes from positive to negative at $t=\\frac32$, where the particle turns around.",
         "theorems": [
           "d-motion"
         ]
@@ -1261,8 +1255,7 @@
           "placement": "solution",
           "reasoning": "Set $\\frac{dx}{dy}=-\\frac{x+2y}{2x+y}=0$. Substituting $x=-2y$ into the ellipse gives $3y^2=3$. Both $(-2,1)$ and $(2,-1)$ have $2x+y\\ne0$."
         },
-        "mark": "\\frac{dx}{dy}",
-        "reasoning": "On $x^2+xy+y^2=3$, set $x=-2y$ in the original equation. The points are $(-2,1)$ and $(2,-1)$, with $2x+y\\ne0$ at both."
+        "mark": "\\frac{dx}{dy}"
       }
     ],
     "kind": "Method",
@@ -1335,7 +1328,6 @@
         "formula": "$\\frac{a}{A}=\\frac{b}{B}=\\frac{c}{C}=k$",
         "idea": "In the conical tank, water radius divided by water depth equals tank radius divided by tank height.",
         "mark": "\\frac aA",
-        "reasoning": "The tank is 6 m tall with radius 2 m, so $r/h=2/6$ and $r=h/3$.",
         "theorems": [
           "d-similar"
         ],
@@ -1695,7 +1687,6 @@
         ],
         "symbol": "$f''=(f')'$",
         "mark": "f''",
-        "reasoning": "For $f(x)=3x-x^2$, $f'(x)=3-2x$. The change in slope over a step $h$ is $-2h$, so $f''(x)=-2$.",
         "figure": {
           "file": "derivatives-second.png",
           "alt": "A horizontal line below the horizontal axis represents the constant second derivative of the parabola.",
@@ -1765,7 +1756,6 @@
         "idea": "For $12(x-1)(x+1)$, the factors have opposite signs only between $-1$ and $1$.",
         "symbol": "$f'=12(x-1)(x+1)$",
         "mark": "\\pm",
-        "reasoning": "For $f'(x)=12(x-1)(x+1)$ on $(-2,3)$, the signs are $+,-,+$ on the intervals cut by $-1$ and $1$.",
         "theorems": [
           "increasing-decreasing",
           "first-derivative"
@@ -1919,7 +1909,6 @@
         },
         "symbol": "$f'(0)=0$",
         "mark": "f'(0)",
-        "reasoning": "For $f(x)=x^3$, $f'(0)=0$ and $f'(x)=3x^2>0$ on both sides of zero. There is no local extremum at $0$.",
         "theorems": [
           "fermat",
           "first-derivative"
@@ -2110,7 +2099,6 @@
         },
         "symbol": "$V=x(12-2x)^2$",
         "mark": "V(x)",
-        "reasoning": "For $0<x<6$, $V'(x)=12(x-2)(x-6)$ changes from positive to negative at $2$. The $8\\times8\\times2$-inch box holds $128$ cubic inches.",
         "theorems": [
           "increasing-decreasing",
           "fermat"
@@ -2128,7 +2116,6 @@
         ],
         "symbol": "$E(m)=5(m-1)^2+9$",
         "mark": "E(m)",
-        "reasoning": "$E(m)=5(m-1)^2+9$ is smallest at $m=1$. The fitted line is $y=x+2$ and the minimum sum of squared errors is $9$.",
         "figure": {
           "file": "optimization/fit.png",
           "alt": "The three points (0,0), (1,1), and (2,5) on coordinate axes.",
@@ -2249,7 +2236,6 @@
         },
         "symbol": "$(0,0)$",
         "mark": "(0,0)",
-        "reasoning": "In $f(x)=1-\\frac1{x+1}$, the left branch lies above $y=1$. The right branch passes through $(0,0)$ and rises toward $y=1$ from below.",
         "theorems": [
           "increasing-decreasing",
           "concavity-test"
@@ -2821,7 +2807,6 @@
         ],
         "symbol": "$y=mx+b$",
         "mark": "mx+b",
-        "reasoning": "Dividing $x^2$ by $x-1$ gives $x+1+\\frac1{x-1}$. The slant asymptote is $y=x+1$ at both ends.",
         "theorems": [
           "polynomial-division",
           "slant-by-division"

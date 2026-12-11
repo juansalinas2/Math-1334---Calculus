@@ -2,42 +2,30 @@
 
 ## After a lecture
 
-1. Finish the student-facing PDF. Identify the approved version by its contents and revision history. Copy it to [downloads/](../downloads/) and check that the copy matches the original.
-2. Update the relevant [lecture pages](../lectures/). Keep the teaching sequence, wording, hypotheses, examples, numbers, solution steps, proofs, recaps, and diagrams. Retain worksheet numbering and lettered subparts. Flag mathematical corrections for the instructor.
-3. Add the class date, PDF, and topic links to the [lecture archive](../lecture-pdfs.qmd). Update the [homepage](../index.qmd) to the latest class by meeting date, including a review or practice session.
-4. For a new page, register its path in the [book configuration](../_quarto.yml) and its group in the [sidebar builder](../scripts/book_navigation.py). Keep existing public URLs and heading anchors. Check the corresponding [definitions](../supplements/definitions.qmd), [theorems](../supplements/theorems.qmd), and [concept map](../assets/course-map/).
-5. Run a full render. Open the affected lecture, follow its PDF link, and look up one of its headings in search. Check the archive, latest-class link, and sidebar.
+1. Confirm the approved student PDF by its contents and revision history. Copy it to [downloads/](../downloads/) and check it against the original. Keep planning documents, grading materials, and drafts in the private workspace.
+2. Transcribe the PDF in teaching order. Preserve wording, hypotheses, notation, example and worksheet numbering, derivations, proofs, recaps, and diagrams. Flag mathematical corrections for the instructor. [Lecture pages](../lectures/) · [New lecture template](../_templates/lecture.qmd)
+3. Add the dated PDF and topic links to the [lecture archive](../lecture-pdfs.qmd). Set the [homepage](../index.qmd) to the latest class by meeting date, including reviews. Place a new lecture after its chapter overview in the [chapter list](../_quarto.yml). The [sidebar builder](../scripts/book_navigation.py) uses that order. Preserve public URLs and heading anchors.
+4. Update the corresponding [definitions](../supplements/definitions.qmd), [theorems](../supplements/theorems.qmd), and [concept map](../assets/course-map/). Keep reference entries in teaching order, collect differentiation rules together, and link each result to its proof or example.
 
-### Lecture conventions
+Keep formulas as text, describe figures with alt text, and replace print page references with section links. Show worked examples in full. For practice, show the complete question and collapse its solution and solution-only diagrams under **Show solution**. Put optional explorations and self-checks in [supplements/](../supplements/), with self-check hints and answers separate.
 
-- Keep formulas as text, give figures meaningful alternative text, and replace print page references with section links. Use a blank line between Markdown paragraphs and explicit row breaks in aligned calculations.
-- Leave worked teaching examples visible. Keep the full practice question visible and put its solution and solution-only diagrams inside a collapsed “Show solution” control. Optional self-checks have separate hints and answers.
-- Keep new explorations in [supplements/](../supplements/). Arrange reference entries by topic in teaching order. Preserve the lecture notation and complete hypotheses, collect differentiation rules together, and link to proofs and examples in the notes.
+## Build and publish
 
-## How the site is built
-
-[Quarto](../_quarto.yml) renders the listed chapters and copies public resources into `_site/`. Its [post-render script](../scripts/finish-site.py) then prepares the features shared across pages.
-
-| Feature | Sources and build behavior |
-| --- | --- |
-| Book navigation and appearance | [book_navigation.py](../scripts/book_navigation.py) groups Quarto’s sidebar links. [reading-preferences.html](../assets/reading-preferences.html) and [page-contents.html](../assets/page-contents.html) supply the reading controls. [reading-layout.css](../assets/reading-layout.css) and [custom.scss](../custom.scss) style the book. When changing themes, preserve the previous published Bootstrap stylesheet in [legacy-styles/](../assets/legacy-styles/) for readers with cached pages. |
-| Search | [course_search.py](../scripts/course_search.py) indexes rendered headings, PDF links, and map entries. The book and map use the resulting `_site/assets/course-search-index.js`. |
-| Map and game | [assets/course-map/](../assets/course-map/) holds the map, topic notes, and game questions. [render-map-math.js](../scripts/render-map-math.js) typesets formulas and assembles the question bank. [course_map.py](../scripts/course_map.py) prepares the files served under `_site/map/`. |
-| Ask the Notes | [site_assets.py](../ask-notes/site_assets.py) installs the panel and practice assets. The [Ask guide](../ask-notes/README.md) covers the backend, and the [benchmark guide](../ask-notes/benchmark/README.md) describes the evaluation. |
-
-The book serves its fonts and MathJax from [assets/](../assets/). The published glossary address redirects to the reference pages. Preserve the redirect when editing the reference section.
-
-## Build and check
-
-From the repository root, run the offline tests **after** rendering. They read the course index from the built site. The map build uses Node.js when available and otherwise invokes Quarto’s JavaScript runner.
+Run these checks from the repository root. Quarto builds the book into `_site/` before the tests read the course index.
 
 ```sh
 quarto render
 python3 -m unittest discover -s ask-notes -p 'test_*.py'
+node --test ask-notes/test_*.cjs
 ```
 
-[GitHub Actions](../.github/workflows/publish.yml) builds on pushes to `main` and publishes the rendered site to Pages. A local render only creates the website files. The original lecture PDFs are maintained separately.
+Open the revised page, follow its PDF link, and search for one of its headings. Check the latest-class link, archive, and sidebar. A push to `main` triggers the [GitHub Pages workflow](../.github/workflows/publish.yml).
 
-## Instructor workspace
+| To change | Source |
+| --- | --- |
+| Reading controls and layout | [Reading preferences](../assets/reading-preferences.html), [page contents](../assets/page-contents.html), [layout CSS](../assets/reading-layout.css), [theme](../custom.scss) |
+| Course search | [Index builder](../scripts/course_search.py) |
+| Concept map and game | [Map and question sources](../assets/course-map/), [math renderer](../scripts/render-map-math.js), [map builder](../scripts/course_map.py) |
+| Build steps shared by all pages | [Post-render script](../scripts/finish-site.py) |
 
-In the instructor’s checkout, `input/` holds source material, `output/` holds planning, grading, and publication records, `work/` holds experiments and previews, and `tmp/` holds scratch builds. These directories are excluded from Git. Only approved student-facing files belong in `downloads/`.
+After a theme change, add the previous published stylesheet to the [Bootstrap archive](../assets/legacy-styles.tar.xz) under its original filename. The build restores these files for cached pages. Preserve the [glossary redirect](../assets/glossary-redirect.html).

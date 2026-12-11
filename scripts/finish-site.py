@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 
 from book_navigation import rebuild_sidebar
 from course_map import build_course_map
@@ -16,8 +17,12 @@ from course_search import write_search_index
 
 def finish_book_pages(site):
     bootstrap = site / 'site_libs/bootstrap'
-    for css in Path('assets/legacy-styles').glob('*.css'):
-        shutil.copy2(css, bootstrap / css.name)
+    with tarfile.open('assets/legacy-styles.tar.xz', 'r:xz') as archive:
+        for member in archive:
+            if not member.isfile() or not re.fullmatch(r'bootstrap-[0-9a-f]{32}\.min\.css', member.name):
+                raise ValueError(f'Unexpected legacy stylesheet: {member.name}')
+            with archive.extractfile(member) as source, (bootstrap / member.name).open('wb') as target:
+                shutil.copyfileobj(source, target)
 
     # Cached pages use their original stylesheet. Newer pages also have a stable fallback.
     index = (site / 'index.html').read_text()
