@@ -8,38 +8,35 @@ Math 1334 · Seattle University · Fall 2026
 [Phone edition (PDF)](downloads/math-1334-calculus-lecture-notes-phone.pdf)
 :::
 
-| Lecture | PDF | Read online |
+| Date | Download PDF | Read online |
 |:--|:--|:--|
-| December 4, 2026 | [Final review (PDF)](downloads/math-1334-final-lecture.pdf) | [Final review](lectures/final-review.qmd) |
-| November 23, 2026 | [Exam 3 review worksheet](downloads/exam-3-review-worksheet.pdf) | [Exam 3 review](lectures/exam-3-review.qmd) |
-| November 18, 2026 | [l’Hospital’s Rule](downloads/lhopitals-rule.pdf) | [l’Hospital’s Rule](lectures/lhopitals-rule.qmd) |
-| November 13, 2026 | [Optimization worksheet](downloads/optimization-worksheet.pdf) | [Optimization](lectures/optimization.qmd) |
-| November 9, 2026 | [End behaviour and curve sketching](downloads/november-9-end-behavior-and-curve-sketching.pdf) | [End behavior and limits at infinity](lectures/19-end-behaviour-and-curve-sketching.qmd) · [Curve sketching](lectures/curve-sketching.qmd) |
-| November 6, 2026 | [Finding Local Extrema: The First and Second Derivative Tests](downloads/november-6-local-extrema-and-concavity.pdf) | [Finding Local Extrema: The First and Second Derivative Tests](lectures/section-4-3.qmd) |
-| November 4, 2026 | [Maxima and minima](downloads/november-4-maxima-and-minima.pdf) | [Maxima and minima](lectures/18-maxima-and-minima.qmd) |
-| November 2, 2026 | [Related rates problems](downloads/related-rates-examples-practice.pdf) · [Answer sheet](downloads/related-rates-answer-sheet.pdf) | [Related rates](lectures/related-rates.qmd) |
-| October 23, 2026 | [Exponential and logarithmic derivatives](downloads/october-23-exponential-logarithmic-class-notes.pdf) | [Exponential and logarithmic derivatives](lectures/17-exponential-logarithmic.qmd) |
-| October 21, 2026 | [Inverse functions and implicit differentiation](downloads/october-21-inverse-implicit-class-notes.pdf) | [Inverse functions](lectures/15-inverse-functions.qmd) · [Implicit differentiation](lectures/16-implicit-differentiation.qmd) |
-| October 19, 2026 | [The chain rule](downloads/october-19-chain-rule-class-notes.pdf) | [The chain rule](lectures/14-chain-rule.qmd) |
-| October 16, 2026 | [Rates of change and trigonometric derivatives](downloads/october-16-rates-and-trig-class-notes.pdf) | [Rates of change](lectures/12-rates-of-change.qmd) · [Trigonometric derivatives](lectures/13-trigonometric-derivatives.qmd) |
-| October 14, 2026 | [Differentiation rules](downloads/october-14-differentiation-rules.pdf) | [Differentiation rules](lectures/11-differentiation-rules.qmd) |
-| October 12, 2026 | [Derivatives](downloads/october-12-derivatives-class-notes.pdf) | [The derivative at a point](lectures/09-derivative-at-a-point.qmd) · [The derivative function](lectures/10-derivative-function.qmd) |
-| October 2, 2026 | [Continuity and the Intermediate Value Theorem](downloads/october-2-continuity-class-notes.pdf) | [Continuity](lectures/06-continuity.qmd) · [Intermediate Value Theorem](lectures/07-intermediate-value.qmd) |
-| September 30, 2026 | [Limit Laws and the Squeeze Theorem](downloads/september-30-revised-class-notes.pdf) | [Limit laws](lectures/04-limit-laws.qmd) · [Squeeze theorem and trigonometric limits](lectures/05-squeeze-theorem.qmd) |
-| September 28, 2026 | [Limits](downloads/september-28-limits-class-notes.pdf) | [Limits](lectures/02-limits.qmd) · [Infinite limits](lectures/03-infinite-limits.qmd) |
-| September 25, 2026 | [Functions and Graphs — Precalculus Review](downloads/september-25-chapter-1-review.pdf) | [Appendix: Precalculus review](lectures/00-functions.qmd) |
-| September 23, 2026 | [An Introduction to Calculus](downloads/september-23-course-introduction.pdf) | [Introduction](lectures/01-introduction.qmd) |
+| December 4 | [Final review (PDF)](downloads/math-1334-final-lecture.pdf) | [Final review](lectures/final-review.qmd) |
+| November 23 | [Exam 3 review worksheet](downloads/exam-3-review-worksheet.pdf) | [Exam 3 review](lectures/exam-3-review.qmd) |
+| November 18 | [l’Hospital’s Rule](downloads/lhopitals-rule.pdf) | [§3.7](lectures/lhopitals-rule.qmd) |
+| November 13 | [Optimization worksheet](downloads/optimization-worksheet.pdf) | [§3.6](lectures/optimization.qmd) |
+| November 9 | [End behaviour and curve sketching](downloads/november-9-end-behavior-and-curve-sketching.pdf) | [End behavior and limits at infinity](lectures/19-end-behaviour-and-curve-sketching.qmd) · [Curve sketching](lectures/curve-sketching.qmd) |
+| November 6 | [Finding Local Extrema: The First and Second Derivative Tests](downloads/november-6-local-extrema-and-concavity.pdf) | [§3.3](lectures/section-4-3.qmd) |
+| November 4 | [Maxima and minima](downloads/november-4-maxima-and-minima.pdf) | [§3.2](lectures/18-maxima-and-minima.qmd) |
+| November 2 | [Related rates problems](downloads/related-rates-examples-practice.pdf) · [Answer sheet](downloads/related-rates-answer-sheet.pdf) | [§3.1](lectures/related-rates.qmd) |
+| October 23 | [Exponential and logarithmic derivatives](downloads/october-23-exponential-logarithmic-class-notes.pdf) | [§2.9](lectures/17-exponential-logarithmic.qmd) |
+| October 21 | [Inverse functions and implicit differentiation](downloads/october-21-inverse-implicit-class-notes.pdf) | [Inverse functions](lectures/15-inverse-functions.qmd) · [Implicit differentiation](lectures/16-implicit-differentiation.qmd) |
+| October 19 | [The chain rule](downloads/october-19-chain-rule-class-notes.pdf) | [§2.6](lectures/14-chain-rule.qmd) |
+| October 16 | [Rates of change and trigonometric derivatives](downloads/october-16-rates-and-trig-class-notes.pdf) | [Rates of change](lectures/12-rates-of-change.qmd) · [Trigonometric derivatives](lectures/13-trigonometric-derivatives.qmd) |
+| October 14 | [Differentiation rules](downloads/october-14-differentiation-rules.pdf) | [§2.3](lectures/11-differentiation-rules.qmd) |
+| October 12 | [Derivatives](downloads/october-12-derivatives-class-notes.pdf) | [The derivative at a point](lectures/09-derivative-at-a-point.qmd) · [The derivative function](lectures/10-derivative-function.qmd) |
+| October 5 | [Exam 1 practice worksheet](downloads/october-5-exam-practice.pdf) | [§1.7](lectures/08-exam-practice.qmd) |
+| October 2 | [Continuity and the Intermediate Value Theorem](downloads/october-2-continuity-class-notes.pdf) | [Continuity](lectures/06-continuity.qmd) · [Intermediate Value Theorem](lectures/07-intermediate-value.qmd) |
+| September 30 | [Limit Laws and the Squeeze Theorem](downloads/september-30-revised-class-notes.pdf) | [Limit laws](lectures/04-limit-laws.qmd) · [Squeeze theorem and trigonometric limits](lectures/05-squeeze-theorem.qmd) |
+| September 28 | [Limits](downloads/september-28-limits-class-notes.pdf) | [Limits](lectures/02-limits.qmd) · [Infinite limits](lectures/03-infinite-limits.qmd) |
+| September 25 | [Functions and Graphs — Precalculus Review](downloads/september-25-chapter-1-review.pdf) | [Appendix A](lectures/00-functions.qmd) |
+| September 23 | [An Introduction to Calculus](downloads/september-23-course-introduction.pdf) | [Introduction](lectures/01-introduction.qmd) |
 
 ## Exam reviews
 
-[Final review (PDF)](downloads/math-1334-final-lecture.pdf) · [Read online](lectures/final-review.qmd).
+[Exam 2 review worksheet](downloads/exam-2-review-worksheet.pdf) · [Read online](lectures/exam-2-review.qmd)
 
-[Exam 2 review worksheet](downloads/exam-2-review-worksheet.pdf) · [Read online](lectures/exam-2-review.qmd).
-
-[Exam 3 review worksheet](downloads/exam-3-review-worksheet.pdf) · [Read online](lectures/exam-3-review.qmd).
+[All exam reviews by topic](supplements/worksheets.qmd#exam-reviews)
 
 ## Worksheets
 
-The October 5 [exam-practice handout](downloads/october-5-exam-practice.pdf) is also available [online at the end of Chapter 1](lectures/08-exam-practice.qmd). It contains questions only, with no answers.
-
-The [worksheets page](supplements/worksheets.qmd) collects the class handouts and links to the corresponding notes.
+[Class handouts and related lectures](supplements/worksheets.qmd)

@@ -7,16 +7,13 @@ import html as html_lib
 import re
 from urllib.parse import urlsplit
 
-SECTIONS = [
-    '02-limits.html', '03-infinite-limits.html', '04-limit-laws.html',
-    '05-squeeze-theorem.html', '06-continuity.html', '07-intermediate-value.html',
-    '08-exam-practice.html',
-]
+CHAPTERS = (
+    ('limits-and-continuity.html', 'Limits and continuity'),
+    ('derivatives.html', 'Derivatives'),
+    ('applications-of-derivatives.html', 'Applications of derivatives'),
+)
 SUPPLEMENTS = ['limits-map.html', 'worksheets.html', 'self-checks.html', 'explore.html']
 REFERENCE = ['definitions.html', 'theorems.html']
-DERIVATIVE_SECTIONS = ['09-derivative-at-a-point.html', '10-derivative-function.html', '11-differentiation-rules.html', '12-rates-of-change.html', '13-trigonometric-derivatives.html', '14-chain-rule.html', '15-inverse-functions.html', '16-implicit-differentiation.html', '17-exponential-logarithmic.html', 'exam-2-review.html']
-
-APPLICATION_SECTIONS = ['related-rates.html', '18-maxima-and-minima.html', 'section-4-3.html', '19-end-behaviour-and-curve-sketching.html', 'curve-sketching.html', 'optimization.html', 'lhopitals-rule.html', 'exam-3-review.html']
 
 
 def rebuild_sidebar(html, page_name):
@@ -73,12 +70,23 @@ def rebuild_sidebar(html, page_name):
         f'<a href="{map_href}" class="sidebar-item-text sidebar-link">'
         '<span class="menu-text">Calculus concept map</span></a></div></li>'
     )
+    # Quarto lists the lessons after their overview in the order set by _quarto.yml.
+    page_order = list(hrefs)
+    boundaries = [page_order.index(overview) for overview, _ in CHAPTERS]
+    boundaries.append(page_order.index('final-review.html'))
+    chapter_menu = []
+    chapter_context = ''
+    for index, (overview, title) in enumerate(CHAPTERS):
+        children = page_order[boundaries[index] + 1:boundaries[index + 1]]
+        label = f'Chapter {index + 1}'
+        chapter_menu.append(group(label, children, overview))
+        if page_name in children:
+            chapter_context = f'<p class="chapter-context"><a href="{hrefs[overview]}">{label} · {title}</a></p>'
+
     menu = (
         leaves['index.html']
         + group('Introduction', intro_children, intro)
-        + group('Chapter 1', SECTIONS, 'limits-and-continuity.html')
-        + group('Chapter 2', DERIVATIVE_SECTIONS, 'derivatives.html')
-        + group('Chapter 3', APPLICATION_SECTIONS, 'applications-of-derivatives.html')
+        + ''.join(chapter_menu)
         + leaves['final-review.html']
         + '<li class="book-nav-label">LOOK UP</li>'
         + map_link
@@ -88,13 +96,6 @@ def rebuild_sidebar(html, page_name):
         + group('Appendices', ['00-functions.html'])
     )
     html = html[:match.start()] + '<div class="sidebar-menu-container"><ul class="list-unstyled mt-1">' + menu + '</ul></div></nav>' + html[match.end():]
-    if page_name in SECTIONS:
-        context = '<p class="chapter-context"><a href="' + hrefs['limits-and-continuity.html'] + '">Chapter 1 · Limits and continuity</a></p>'
-        html = html.replace('<div class="quarto-title">', context + '<div class="quarto-title">', 1)
-    if page_name in DERIVATIVE_SECTIONS:
-        context = '<p class="chapter-context"><a href="' + hrefs['derivatives.html'] + '">Chapter 2 · Derivatives</a></p>'
-        html = html.replace('<div class="quarto-title">', context + '<div class="quarto-title">', 1)
-    if page_name in APPLICATION_SECTIONS:
-        context = '<p class="chapter-context"><a href="' + hrefs['applications-of-derivatives.html'] + '">Chapter 3 · Applications of derivatives</a></p>'
-        html = html.replace('<div class="quarto-title">', context + '<div class="quarto-title">', 1)
+    if chapter_context:
+        html = html.replace('<div class="quarto-title">', chapter_context + '<div class="quarto-title">', 1)
     return html

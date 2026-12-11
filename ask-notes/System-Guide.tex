@@ -26,7 +26,7 @@
 \newcommand{\book}{https://juansalinas2.github.io/Math-1334---Calculus}
 \begin{document}
 \pdfbookmark[0]{Try Ask}{mark-start}
-\topline{Instructor's practical guide \quad / \quad 30 November 2026}
+\topline{Instructor's practical guide \quad / \quad 11 December 2026}
 \titleline{Ask the Notes}
 {\large How a student’s question becomes a short, cited calculus explanation.\par}
 \hd{Try one conversation}
@@ -46,7 +46,7 @@ Teach with a diagram&\jump{teach}{A box made from a square sheet}\hfill\pageref*
 Check a computed sketch&\jump{sketch}{A straight line with a hole}\hfill\pageref*{pg:sketch}\\
 Update the notes or tutor&\jump{release}{Build, publish and verify}\hfill\pageref*{pg:release}\\
 Debug a student report&\jump{repair}{Find the first wrong step}\hfill\pageref*{pg:repair}\\
-Explain cost and quality&\jump{evidence}{A budget and an evaluation}\hfill\pageref*{pg:evidence}\\}
+Estimate costs and check quality&\jump{evidence}{Budget and evaluation}\hfill\pageref*{pg:evidence}\\}
 
 \partpage{path}{Architecture}{What happens when a student asks?}
 \textbf{Two copies of the reading.} Quarto turns lecture source into web pages. A post-render script collects headings, formulas, text and links into a public search index. The export script builds \file{course.json} from that index and packs it beside Lambda’s Python code. Updating a reading requires publishing the website and refreshing the backend copy.
@@ -72,7 +72,7 @@ Explain cost and quality&\jump{evidence}{A budget and an evaluation}\hfill\pager
 
 \textbf{2. Resolve the exercise.} Lambda verifies the code and checks the supplied page against its book. On Exam 3 review, a request for 12(a) selects the limit in that subpart even while problem 9 is on screen. \emph{What page am I on?} reports the current reading. A missing number prompts for the heading or first line. For a concept question, the search ranks passages using word rarity, titles and reading context.
 
-\textbf{3. Return the answer.} In one Bedrock call, the tutor gets the shared givens, requested part, teaching instructions and up to one supporting passage. It can work from the statement when the notes omit a solution. If the question identifies a course rule, Ask can trace it to \lnk{\book/supplements/theorems.html}{Theorems and rules}. Lambda returns the answer and links from the course index. The Oregon release bundles 497 public passages. A Chrome check from problem 9 returned the limit 1 and linked to 12(a). \emph{Exercise} labels the verified part even if the model omits [1]. Other uncited passages appear under \emph{Suggested reading}.
+\textbf{3. Return the answer.} In one Bedrock call, the tutor gets the shared givens, requested part, teaching instructions and up to one supporting passage. It can work from the statement when the notes omit a solution. If the question identifies a course rule, Ask can trace it to \lnk{\book/supplements/theorems.html}{Theorems and rules}. Lambda returns the answer and links from the course index. \emph{Exercise} labels the verified part even if the model omits [1]. Other uncited passages appear under \emph{Suggested reading}.
 
 \hd{Locate the diagram in AWS}
 In the AWS console, choose Oregon, open \emph{CloudFormation}, choose \file{math1334-ask-notes}, then open \emph{Resources}. \emph{Api} is the gateway, \emph{Answer} is the function that runs your Python code, and \emph{Quota} and \emph{Responses} are the two tables. \emph{Outputs} lists the public endpoint that the website calls.
@@ -210,34 +210,24 @@ A comment failed to save.&An expired or already-used receipt can produce a 409. 
 \hd{What the instructor can see}
 Each generated reply travels through AWS. The application’s feedback table initially stores an opaque receipt, a fingerprint and a two-hour expiration. Submitting \emph{Comment or report} saves the exchange and comment for review with a 90-day expiration. DynamoDB deletes expired records asynchronously. In CloudShell, \file{python3 ask-notes/review.py} writes a private HTML report. The browser can remember the class code locally for 90 days. Chat history stays in page memory and \emph{New question} clears it. \lnk{https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html}{DynamoDB expiration}.
 
-\partpage{evidence}{Cost and evaluation}{Costs, evidence and tradeoffs}
+\partpage{evidence}{Cost and evaluation}{Estimate cost and check answers}
 \hd{What does a month cost?}
 Before each Bedrock call, DynamoDB reserves part of the tutor’s \textbf{\$5 UTC-month model allowance}. Concurrent calls cannot claim the same funds. Reported usage releases the unused portion. An uncertain call keeps its reservation.
 
 Ask uses Nova 2 Lite with low reasoning effort in that one call. The output allowance is 1,536 tokens for an ordinary answer and 2,048 for an explicit walkthrough. Both include billed reasoning tokens. Students see only the final answer. \lnk{https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html}{AWS guide to Nova reasoning}.
 
-\textbf{Worked estimate.} At Oregon rates, the November 30 token counts imply \$0.01522202 for seven requests with the selected model. At 50 generated questions per week across the class and a similar mix,
-\[
-  \frac{\$0.01522202}{7}\cdot 50\cdot\frac{52}{12}
-  \approx \$0.47\quad\text{per month for inference.}
-\]
+\textbf{Worked estimate.} At 50 generated replies per week across the class, expect about \(50\cdot52/12\approx217\) per month. If your measured inference cost averages \$0.002 per reply, that is about \$0.43 per month for model usage.
+
 In \emph{Billing}, open \emph{Budgets} and select \file{math1334-ask-notes-five-dollars}. The \textbf{\$8 account target} excludes credits and refunds. Email alerts trigger when actual spend exceeds \$4 and \$8. Billing updates can lag. The \$3 above the inference allowance leaves room for the API, function, logs and storage. Total charges can exceed \$8. \lnk{https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html}{AWS Budgets}.
 
-\hd{What did the comparison show?}
-Two reviewers independently graded seven student-style questions with the configuration names hidden. A full pass required the intended exercise, correct math and the requested help.
+\hd{Did Ask select the right passage?}
+From the checkout root, score the retriever against the labeled questions in the saved course index. This runs locally. Each case specifies acceptable passages or calls for clarification.
+{\small\begin{verbatim}
+python3 ask-notes/benchmark/run.py score --split test \
+  --output /tmp/ask-retrieval.json
+\end{verbatim}}
+Inspect a missed case in the output. The open page matters when two reviews use the same problem number. For a conceptual question, compare the wording of the question with the title and text of the expected passage.
 
-{\small\renewcommand{\arraystretch}{1.14}
-\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
-\toprule
-\textbf{Configuration}&\textbf{Right exercise}&\textbf{Full passes}&\textbf{Median time}\\\midrule
-Earlier Nova 2 Lite&5/7&5/7&3.79 s\\
-Revised retrieval and prompt, Nova 2 Lite&7/7&7/7&4.61 s\\
-Same revision, gpt-oss-120b (medium)&7/7&5/7&5.86 s\\\bottomrule
-\end{tabularx}}
-
-Ask kept Nova 2 Lite and one call per generated reply. The alternative’s two misses involved a missing justification and an incorrect second derivative. The full trial cost an estimated 3.35 cents. Each configuration answered each question once. \lnk{\repo/blob/main/ask-notes/benchmark/worked-trial-nov30.md}{Worked-answer trial and grading}.
-\hd{Explain it in an interview}
-\emph{Why one index?} The page disambiguates repeated numbers. One small index travels with the function and avoids an always-on search bill. Conceptual paraphrases with little shared vocabulary are harder to match.
-
-\emph{Why start with prompting?} The same exercise can support a hint or a solution. Grade that choice on sample dialogues. Fine-tuning would require a representative teaching dataset and a fresh comparison.
+\hd{Did the reply teach the right thing?}
+Try the two turns on the first page. Check the selected exercise, the mathematics and the help requested on \emph{each} turn. A correct citation can accompany a wrong derivative. A complete solution can spoil a request for one hint. The \lnk{\repo/blob/main/ask-notes/benchmark/README.md}{evaluation guide} lists the exercises and commands for repeating these checks.
 \end{document}
