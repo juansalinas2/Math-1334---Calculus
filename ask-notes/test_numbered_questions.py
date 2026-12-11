@@ -13,7 +13,7 @@ import deploy
 class NumberedQuestions(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        corpus = Path(__file__).parent / "benchmark/results/course-nov29.json.gz"
+        corpus = Path(__file__).parent / "benchmark/course-nov29.json.gz"
         with gzip.open(corpus, "rt") as source:
             cls.book = json.load(source)
         cls.index = course_index.Index(cls.book)

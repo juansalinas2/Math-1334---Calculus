@@ -30,15 +30,14 @@ def bundle(site=ROOT / "_site"):
     files.extend(sorted(HERE.glob("test_*.cjs")))
     files.extend(sorted(HERE.glob("test_*.py")))
     benchmark = HERE / "benchmark"
-    files.extend(benchmark / name for name in ("README.md", "run.py", "cases.csv", "corpus.json.gz",
-                 "dialogues.json", "report.tex", "context_trial.py", "teaching_trial.py",
-                 "teaching-cases.json", "teaching-trial.md", "student_acceptance.py",
-                 "student-acceptance.json", "student-acceptance.md", "transfer-nov29.json", "validation-nov29.json",
-                 "justification-nov29.json", "worked-requests-nov30.json", "worked_trial.py",
-                 "worked-trial-nov30.md"))
-    files.extend(sorted((benchmark / "results").glob("*.json")))
-    files.extend(sorted((benchmark / "results").glob("*.csv")))
-    files.append(benchmark / "results" / "course-nov29.json.gz")
+    # Bundle named inputs so locally generated replies and grades stay out of the ZIP.
+    files.extend(benchmark / name for name in (
+        "README.md", "run.py", "cases.csv", "corpus.json.gz", "dialogues.json",
+        "context_trial.py", "teaching_trial.py", "teaching-cases.json",
+        "student_acceptance.py", "student-acceptance.json", "transfer-nov29.json",
+        "validation-nov29.json", "justification-nov29.json", "worked_trial.py",
+        "worked-requests-nov30.json", "course-nov29.json.gz",
+    ))
     files.append(build_guide())
     files.extend(BUILD / "function" / name for name in (*RUNTIME_FILES, "passages.json", "course.json"))
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
