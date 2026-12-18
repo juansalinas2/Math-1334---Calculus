@@ -1,12 +1,18 @@
 ### Defined near a point {.lookup-definition}
 
-We say $f$ is *defined near $a$* if it is defined on some open interval containing $a$, except possibly at $a$.
+A function $f$ is *defined near $a$* if there is an open interval $I$ containing $a$ such that $f(x)$ is defined for every $x\in I$ with $x\ne a$.
 
 [Lecture explanation](../lectures/02-limits.qmd)
 
 ### Limit (informal) {.lookup-definition}
 
-We write $\displaystyle\lim_{x\to a}f(x)=L$ if the values of $f(x)$ can be made arbitrarily close to $L$ by taking *all* $x$ sufficiently close to $a$, with $x\ne a$. We also write $f(x)\to L$ as $x\to a$. If no such real number $L$ exists, the finite limit does not exist (DNE).
+Let $f$ be defined near $a$. We say that $f(x)$ *approaches* $L$ as $x$ approaches $a$, written
+
+$$
+\lim_{x\to a}f(x)=L,
+$$
+
+if we can make $f(x)$ arbitrarily close to $L$ by requiring $x$ to be sufficiently close to, but distinct from, $a$. We also write $f(x)\to L$ as $x\to a$.
 
 [Lecture explanation](../lectures/02-limits.qmd) · [Examples](../lectures/02-limits.qmd#limits-and-function-values)
 
@@ -18,11 +24,11 @@ The *left-hand limit* $\displaystyle\lim_{x\to a^-}f(x)=L$ means $f(x)\to L$ as 
 
 ### Infinite limits {.lookup-definition}
 
-We write $\displaystyle\lim_{x\to a}f(x)=\infty$ if outputs exceed every positive bound for all sufficiently nearby $x\ne a$.
+We write $\displaystyle\lim_{x\to a}f(x)=\infty$ if, given any $M>0$, we have $f(x)>M$ whenever $x$ is sufficiently close to, but distinct from, $a$.
 
-We write $\displaystyle\lim_{x\to a}f(x)=-\infty$ if outputs fall below every negative bound for all sufficiently nearby $x\ne a$.
+We write $\displaystyle\lim_{x\to a}f(x)=-\infty$ if, given any $M>0$, we have $f(x)<-M$ whenever $x$ is sufficiently close to, but distinct from, $a$.
 
-Similarly for $x\to a^-$ and $x\to a^+$. Infinity describes unbounded behavior; it is not a real-number limit.
+For a left-hand limit we restrict $x$ to $x<a$, and for a right-hand limit to $x>a$.
 
 [Lecture explanation](../lectures/03-infinite-limits.qmd#infinite-limits-and-vertical-asymptotes)
 

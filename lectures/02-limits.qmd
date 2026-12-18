@@ -7,13 +7,9 @@ description: "Approaching a value, reading graphs and tables, and one-sided limi
 [Lecture PDF · September 28, 2026](../downloads/september-28-limits-class-notes.pdf)
 :::
 
-**Goal.** Compute slopes of tangent lines.
+Let $f$ be a function. The line through two distinct points on its graph is called a *secant line*. Its slope is the average rate of change of $f$ between the two points.
 
-::: {.statement .statement-definition}
-
-A *secant line* passes through two points on the graph. Its slope is the average rate of change. A *tangent line* gives the instantaneous rate of change at a point (instantaneous velocity for a position function).
-
-:::
+*Question.* How do we compute the slope of the tangent line at a single point?
 
 ![](assets/secant-tangent.png){fig-alt="A secant joins two points on a curve; the tangent touches the curve at the first point." width=502}
 
@@ -33,19 +29,29 @@ $$
 
 :::
 
-As $h\to0$, the second point approaches the first. We study limits to describe what the secant slope approaches.
+As $h\to0$, the two points on the curve above approach one another. What happens to the slope of the secant line? Substituting $h=0$ gives $0/0$. We must instead study the quotient for nonzero values of $h$ close to $0$.
 
 ::: {.statement .statement-definition}
 
-**Definition.** We say $f$ is *defined near $a$* if it is defined on some open interval containing $a$, except possibly at $a$. For example, $(x^2-1)/(x-1)$ is defined near $1$, although it is undefined at $1$.
+**Definition.** A function $f$ is *defined near $a$* if there is an open interval $I$ containing $a$ such that $f(x)$ is defined for every $x\in I$ with $x\ne a$.
 
 :::
+
+*Example.* The function $f(x)=(x^2-1)/(x-1)$ is defined near $1$, although $f(1)$ is undefined.
 
 ::: {.statement .statement-definition}
 
-**Definition (informal).** We write $\displaystyle\lim_{x\to a}f(x)=L$ if the values of $f(x)$ can be made arbitrarily close to $L$ by taking *all* $x$ sufficiently close to $a$, with $x\ne a$. We also write $f(x)\to L$ as $x\to a$. If no such real number $L$ exists, the finite limit does not exist (DNE).
+**Definition (informal).** Let $f$ be defined near $a$. We say that $f(x)$ *approaches* $L$ as $x$ approaches $a$, written
+
+$$
+\lim_{x\to a}f(x)=L,
+$$
+
+if we can make $f(x)$ arbitrarily close to $L$ by requiring $x$ to be sufficiently close to, but distinct from, $a$. We also write $f(x)\to L$ as $x\to a$.
 
 :::
+
+If no such real number $L$ exists, we say that the finite limit does not exist (DNE).
 
 ::: {.statement .statement-theorem}
 
@@ -73,7 +79,7 @@ The graph is the line $y=x+2$ with a hole at $(2,4)$. From either side of $2$, t
 
 ![](assets/limit-hole.png){fig-alt="The line y equals x plus 2 has an open circle at (2,4)." width=311}
 
-*Table method.* Choose inputs approaching $2$ from both sides; do not substitute $x=2$ into the original fraction.
+*Table method.* Let $x$ approach $2$ from either side.
 
 $$
 \begin{array}{c|cccc|ccc}
@@ -82,7 +88,7 @@ f(x)&3.9&3.99&3.999&f(x)&4.1&4.01&4.001
 \end{array}
 $$
 
-The table suggests the same limit. A table is evidence, not a proof; the identity $f(x)=x+2$ for $x\ne2$ justifies the conclusion:
+The table suggests that the limit is $4$. Indeed, $f(x)=x+2$ for $x\ne2$, so
 
 $$
 \lim_{x\to2}f(x)=4,\qquad f(2)\text{ is undefined}.
@@ -94,13 +100,13 @@ $$
 \displaystyle g(x)=\begin{cases}x+2,&x\ne2,\\7,&x=2.\end{cases}
 $$
 
-*Graph method.* The nearby graph is still the line $y=x+2$. The filled point at $(2,7)$ changes only the value at $2$:
+*Graph method.* For $x\ne2$, we still have $g(x)=x+2$. Thus
 
 $$
 \lim_{x\to2}g(x)=4,\qquad g(2)=7\ne4.
 $$
 
-A limit describes nearby values, not necessarily the value at the point.
+*Remark.* Changing the value of a function at $a$ does not change its limit as $x\to a$.
 
 ![](assets/limit-value.png){fig-alt="The line has a hole at (2,4) and a filled point at (2,7)." width=241}
 
@@ -135,7 +141,7 @@ $$
 \lim_{x\to0^-}f(x)=2,\qquad \lim_{x\to0^+}f(x)=-3.
 $$
 
-*Graph method.* The branches approach different heights. The one-sided limits differ, so $\displaystyle\lim_{x\to0}f(x)$ DNE.
+*Graph method.* The branches approach different heights. The one-sided limits differ, so $\displaystyle\lim_{x\to0}f(x)$ does not exist.
 
 ![](assets/different-sides.png){fig-alt="A line approaches height 2 from the left; a parabola approaches height negative 3 from the right." width=197}
 
@@ -157,7 +163,7 @@ $$
 
 **Example 3.** Find $\displaystyle\lim_{x\to2}h(x)$ for $\displaystyle h(x)=\frac{x^2-4}{|x-2|}$.
 
-*Table method.* This second table illustrates why checking both sides matters.
+*Table method.* The values of $h(x)$ appear to approach $-4$ from the left of $2$ and $4$ from the right.
 
 $$
 \begin{array}{c|cccc|ccc}
@@ -176,7 +182,7 @@ h(x)=\begin{cases}-(x+2),&x<2,\\x+2,&x>2,\end{cases}\\[0.6em]
 \end{gathered}
 $$
 
-Therefore $\displaystyle\lim_{x\to2}h(x)$ DNE.
+Therefore $\displaystyle\lim_{x\to2}h(x)$ does not exist.
 
 ## Practice
 
@@ -227,11 +233,11 @@ $$
 \lim_{x\to3^-}s(x)=-6,\qquad\lim_{x\to3^+}s(x)=6,
 $$
 
-and the two-sided limit DNE.
+and the two-sided limit does not exist.
 
 </details>
 
-**3. True or false.** If $f(a)$ is undefined, then $\displaystyle\lim_{x\to a}f(x)$ DNE.
+**3. True or false.** If $f(a)$ is undefined, then $\displaystyle\lim_{x\to a}f(x)$ does not exist.
 
 <details class="proof practice-solution">
 <summary>Show solution</summary>

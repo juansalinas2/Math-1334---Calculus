@@ -23,8 +23,6 @@ $$
 
 ![](assets/intermediate-value.png){fig-alt="A continuous graph reaches the intermediate height N at a point c between a and b." width=459}
 
-**Idea:** Continuous functions achieve their intermediate values.
-
 **Example 5.** Does the equation $4x^3-6x^2+3x-2=0$ have a solution?
 
 *Intermediate Value Theorem.* Let $f(x)=4x^3-6x^2+3x-2$. Since $f$ is a polynomial, it is continuous on $[0,2]$. Also,
@@ -39,6 +37,12 @@ $$
 
 Because $-2<0<12$, the IVT guarantees a number $c\in(0,2)$ with $f(c)=0$. Thus the equation has a solution.
 
-**Example 6.** You travel from home to campus from 7--8 a.m., then return home along the same path from 7--8 p.m. Must there be a clock time when you are at the same place during both trips?
+**Example 6.** You travel from home to campus between 7 and 8 a.m. That evening you return along the same path between 7 and 8 p.m. Must you pass through the same point at the same number of minutes after 7 on both trips?
 
-*Intermediate Value Theorem.* Yes. Imagine the two trips happening simultaneously: one traveler starts at home and the other at campus. Their positions along the path vary continuously, and their order reverses by the end of the hour. The difference of their positions therefore changes sign. By the IVT, that difference must be zero sometime: they meet. This gives the same place at the same number of minutes after 7 on both trips.
+*Intermediate Value Theorem.* Imagine both trips taking place simultaneously. Let $f(t)$ and $g(t)$ denote your distances from home measured along the path $t$ minutes after 7 in the morning and evening, respectively. Consider
+
+$$
+h(t)=f(t)-g(t).
+$$
+
+Then $h$ is continuous on $[0,60]$, with $h(0)<0$ and $h(60)>0$. By the Intermediate Value Theorem, there exists $c\in(0,60)$ such that $h(c)=0$. Thus $f(c)=g(c)$, so you are at the same point on both trips $c$ minutes after 7.

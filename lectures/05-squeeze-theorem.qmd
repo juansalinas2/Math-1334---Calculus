@@ -9,6 +9,14 @@ description: "Bounds, oscillation, and the fundamental trigonometric limit."
 
 ## The squeeze theorem
 
+Recall that $\sin(1/x)$ has no limit as $x\to0$. What happens if we multiply by $x^2$? Since $-1\le\sin(1/x)\le1$ and $x^2\ge0$, we have
+
+$$
+-x^2\le x^2\sin(1/x)\le x^2\qquad(x\ne0).
+$$
+
+Both bounds tend to $0$ as $x\to0$. This suggests the following theorem.
+
 ::: {.statement .statement-theorem}
 
 **Squeeze theorem**
@@ -41,23 +49,13 @@ $$
 
 The shaded region contains all permitted values of $f(x)$.
 
-**Example 2.** Find $\displaystyle\lim_{x\to0}x^2\sin(1/x)$.
-
-*Squeeze theorem.* Since $-1\le\sin(1/x)\le1$ and $x^2\ge0$,
-
-$$
--x^2\le x^2\sin(1/x)\le x^2\qquad(x\ne0).
-$$
-
-Both outer functions tend to $0$, so
+**Example 2.** Returning to our question, the squeeze theorem applied to the bounds $-x^2$ and $x^2$ gives
 
 $$
 \lim_{x\to0}x^2\sin(1/x)=0.
 $$
 
 ![](assets/squeeze-oscillation.png){fig-alt="The oscillating function x squared times sine of one over x lies between negative x squared and x squared." width=401}
-
-The oscillations remain between bounds that both approach $0$.
 
 ## Trigonometric limits
 
@@ -76,7 +74,7 @@ $$
 \end{aligned}
 $$
 
-## Difficult
+## A second trigonometric limit {#difficult}
 
 $$
 \lim_{x\to0}\frac{1-\cos x}{x}

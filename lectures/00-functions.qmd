@@ -10,13 +10,13 @@ description: "A review of functions, domains, graphs, trigonometry, and logarith
 [Precalculus worksheet PDF · 12 problems](../downloads/precalculus-review-worksheet.pdf)
 :::
 
-These notes follow the precalculus review worksheet in order. Each numbered topic corresponds to the same numbered worksheet problem. The examples use different values and are intended for discussion.
+The numbering follows the precalculus review worksheet. The examples use different values.
 
 **Functions and representations**
 
 ## 1. Functions, domain, and range
 
-A *function* assigns exactly one output to each input in its domain. The *domain* is the set of allowed inputs; the *range* is the set of outputs the function actually produces. The notation $f(x)$ means the output corresponding to input $x$. A point on its graph has coordinates $(x,f(x))$.
+A *function* $f$ assigns to each element $x$ of its *domain* exactly one value $f(x)$. The set of all such values is the *range* of $f$. The graph of $f$ consists of the points $(x,f(x))$ with $x$ in the domain.
 
 A function may be represented by a verbal description, table, formula, or graph. For a quantity changing at a constant rate,
 
@@ -24,7 +24,7 @@ $$
 \text{amount}=\text{initial amount}+(\text{rate})(\text{elapsed time}).
 $$
 
-Identify the input and output, label their units, and use the situation to decide which inputs are allowed. A formula alone may allow more inputs than the situation does.
+In an application the domain depends on the situation. A formula for the volume of water in a tank, for instance, may apply only while the tank is filling.
 
 **Example.** A tank contains 6 liters of water. Water enters at 3 liters per minute for 4 minutes. Let $W(t)$ be the volume after $t$ minutes.
 
@@ -36,7 +36,7 @@ Identify the input and output, label their units, and use the situation to decid
 
 ## 2. Evaluating functions and simplifying a difference quotient
 
-To evaluate a function, replace every occurrence of its input variable by the given number or expression. Use parentheses around the entire substituted input. In general, $f(a+h)$ is not equal to $f(a)+f(h)$.
+To find $f(a+h)$, substitute $a+h$ for each occurrence of $x$ in the formula for $f(x)$. In general $f(a+h)\ne f(a)+f(h)$.
 
 A *difference quotient* has the form
 
@@ -44,13 +44,13 @@ $$
 \frac{f(a+h)-f(a)}{h},\qquad h\ne0.
 $$
 
-Substitute first, expand, subtract all of $f(a)$, and then collect terms and factor. Remember $(a+h)^2=a^2+2ah+h^2$. Cancel common *factors*, not individual terms in a sum, and retain the restriction $h\ne0$.
+For a polynomial, expand $f(a+h)$ and subtract $f(a)$. The numerator then has a factor of $h$, which we can cancel since $h\ne0$.
 
 **Example.** Let $f(x)=x^2-4x$. Find $f(-3)$ and expand $f(a+h)$. Then simplify $[f(a+h)-f(a)]/h$ for $h\ne0$, showing the factoring and cancellation step.
 
 ## 3. Composition of functions
 
-The *composition* $(g\circ h)(x)=g(h(x))$ applies $h$ first and then applies $g$ to the result. Read from the inside out. The order generally matters.
+The *composition* $g\circ h$ is defined by $(g\circ h)(x)=g(h(x))$ whenever $x$ belongs to the domain of $h$ and $h(x)$ belongs to the domain of $g$. In general $g\circ h\ne h\circ g$.
 
 **Example.** Let $g(x)=x+3$ and $h(x)=x^2$. Find $g(h(x))$ and $h(g(x))$. Describe the order of operations in each.
 
@@ -60,9 +60,9 @@ The *composition* $(g\circ h)(x)=g(h(x))$ applies $h$ first and then applies $g$
 
 ## 4. Piecewise-defined functions
 
-A *piecewise-defined function* uses different formulas on different parts of its domain. To evaluate it, first determine which condition the input satisfies; then use the corresponding rule.
+A *piecewise-defined function* is given by different formulas on different parts of its domain. Use the formula whose condition the input satisfies.
 
-To graph it, draw each formula only for the inputs covered by its condition. An open endpoint means that branch excludes the point; a filled endpoint means the point belongs to the graph. An equality condition may specify a single point. When branches meet, check whether any rule includes that point in the whole function.
+Draw each branch over its stated interval. An open circle excludes the endpoint from that branch. A filled circle gives the value of the function there.
 
 **Example.** Consider
 
@@ -82,7 +82,7 @@ $$
 
 ## 5. Finding real domains
 
-When no domain is stated, seek all real inputs for which the formula gives a defined real output. The main restrictions are
+Unless otherwise specified, the domain consists of all real inputs for which the formula has a real value. In particular, check the following restrictions.
 
 $$
 \begin{array}{ll}
@@ -116,7 +116,7 @@ $$
 
 is useful for factoring a difference of squares. After cancellation, keep the original restrictions alongside the simplified formula.
 
-If a simplified formula is defined at an originally excluded input, its graph must have that point removed to represent the original function. Mark the missing point with an open circle; use the simplified formula to locate its height.
+If the simplified formula has a value at an excluded input, mark the corresponding point with an open circle.
 
 **Example.** A student claims that $(x^2-9)/(x-3)=x+3$ for every real $x$. Correct the statement, sketch the graph of the original function, and compare its domain with the domain of $y=x+3$.
 
@@ -132,7 +132,7 @@ $$
 m=\frac{y_2-y_1}{x_2-x_1},\qquad x_1\ne x_2.
 $$
 
-Subtract in the same order in the numerator and denominator. Slope has units of output units per input unit. For points on $y=f(x)$, this is the *average rate of change* over the interval between the inputs.
+For two points on $y=f(x)$, this slope is the *average rate of change* of $f$ between the two inputs. Its units are those of $y$ divided by those of $x$.
 
 A *secant line* passes through two distinct points on a graph. Use point-slope form to write its equation:
 
@@ -175,7 +175,7 @@ Cosine is the horizontal coordinate and sine is the vertical coordinate. Use the
 
 The graph of $y=\sin x$ records the vertical coordinate on the unit circle. The *amplitude* is the distance from the midline to a peak. The *period* is the length of one complete repeating cycle.
 
-For $y=A\sin x$ with $A\ne0$, the amplitude is $|A|$ and the period is $2\pi$. Multiplying the output changes vertical heights; it does not change the input needed for one cycle. To sketch a cycle, locate the values at $0,\pi/2,\pi,3\pi/2,2\pi$ and join them with a smooth curve.
+For $y=A\sin x$ with $A\ne0$, the amplitude is $|A|$ and the period is $2\pi$. Thus changing $A$ can change the amplitude while leaving the period fixed. To sketch one cycle, plot the points with inputs $0,\pi/2,\pi,3\pi/2,2\pi$ and join them with a smooth curve.
 
 **Example.** On the same axes, sketch $y=\sin x$ and $y=3\sin x$ for $0\le x\le2\pi$. Label the intercepts, maxima, and minima, and state each graph's amplitude and period.
 
@@ -185,13 +185,13 @@ For $y=A\sin x$ with $A\ne0$, the amplitude is $|A|$ and the period is $2\pi$. M
 
 ## 10. Inverse functions
 
-An *inverse function* reverses the input-output relationship: if $f(a)=b$, then $f^{-1}(b)=a$. Its domain is the range of $f$, and its range is the domain of $f$. On the appropriate domains,
+If $f$ is one-to-one, its *inverse* $f^{-1}$ assigns to each $b$ in the range of $f$ the unique $a$ satisfying $f(a)=b$. The domain and range of $f$ exchange roles. On the respective domains,
 
 $$
 f^{-1}(f(x))=x,\qquad f(f^{-1}(x))=x.
 $$
 
-To find an inverse formula, write $y=f(x)$, solve for $x$ in terms of $y$, and then use $x$ as the input variable in the inverse formula. Equivalently, interchange $x$ and $y$ and solve for $y$. Check the result by composition.
+To find the inverse, solve $y=f(x)$ for $x$ in terms of $y$. The resulting expression is $f^{-1}(y)$. Check it by composition.
 
 The superscript in $f^{-1}$ denotes an inverse function, not a reciprocal. The expression $1/f(x)$ means the reciprocal of the output and requires $f(x)\ne0$.
 
@@ -201,7 +201,7 @@ The superscript in $f^{-1}$ denotes an inverse function, not a reciprocal. The e
 
 A function is *one-to-one* if different inputs always have different outputs. It has an inverse function on its range exactly when it is one-to-one. Graphically, this means that every horizontal line intersects the graph at most once (the *horizontal line test*).
 
-If a function is not one-to-one, a suitable restriction of its domain may make it so. Choose a portion of the graph on which no output repeats. The inverse must return an input in that chosen domain; its own domain is the range of the restricted original function. Recall that $\sqrt{x}$ denotes the nonnegative square root.
+If $f$ fails the horizontal line test, we may restrict its domain to an interval on which it is one-to-one. The choice of interval determines which input the inverse returns. Recall that $\sqrt{x}$ denotes the nonnegative square root.
 
 **Example.** Consider $q(x)=x^2+1$ on all real numbers.
 
@@ -235,7 +235,7 @@ $$
 \end{aligned}
 $$
 
-The product rule applies to multiplication inside the logarithm. It does not give a rule for splitting the logarithm of a sum. One counterexample disproves a claim that an identity always holds.
+The product law gives a formula for $\ln(MN)$. Does the analogous identity hold for $\ln(M+N)$?
 
 **Example.** Work without a calculator.
 

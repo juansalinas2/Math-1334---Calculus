@@ -9,6 +9,8 @@ description: "Continuity at a point, discontinuities, and operations on continuo
 
 ## Continuity at a point
 
+We have seen that the limit of a function at a point need not agree with its value there. We now study functions for which these two quantities agree.
+
 ::: {.statement .statement-definition}
 
 **Definition**
@@ -19,15 +21,15 @@ $$
 \lim_{x\to a}f(x)=f(a).
 $$
 
-Check three things:
+:::
+
+To check continuity at $a$, verify the following three conditions.
 
 1.  $f(a)$ is defined.
 
 2.  $\displaystyle\lim_{x\to a}f(x)$ exists as a finite number.
 
 3.  $\displaystyle\lim_{x\to a}f(x)=f(a)$.
-
-:::
 
 Graphically: the graph has no break at $a$.
 
@@ -88,6 +90,8 @@ A *removable discontinuity* at $a$ occurs when the finite limit $\displaystyle\l
 
 :::
 
+*Remark.* We can remove the discontinuity by defining or redefining $f(a)$ to be $\displaystyle\lim_{x\to a}f(x)$.
+
 ::: {.statement .statement-definition}
 
 **Definition**
@@ -126,7 +130,7 @@ A function is *right-continuous at $a$* if $\displaystyle\lim_{x\to a^+}f(x)=f(a
 
 ::: {.statement .statement-definition}
 
-A function is continuous on an interval when it is continuous at every interior point (a point that is not an endpoint), with right-continuity at an included left endpoint and left-continuity at an included right endpoint.
+A function is *continuous on an interval* if it is continuous at each interior point, right-continuous at the left endpoint if included, and left-continuous at the right endpoint if included.
 
 :::
 
@@ -294,47 +298,14 @@ The functions $\sin x$, $\cos x$, and $\tan x$ are continuous on their domains.
 
 :::
 
-::: {.statement .statement-lemma}
-
-**Lemma**
-
-For angles measured in radians,
-
-$$
-\begin{gathered}
-\lim_{h\to0}\sin h=0,
-\\[0.4em]
-\lim_{h\to0}\cos h=1.
-\end{gathered}
-$$
-
-:::
-
-<details class="proof">
-<summary>Proof of the lemma</summary>
-
-Using the limit $\displaystyle\lim_{h\to0}\frac{\sin h}{h}=1$ established previously,
-
-$$
-\begin{aligned}
-\lim_{h\to0}\sin h
-&=\lim_{h\to0}\left(h\frac{\sin h}{h}\right)=0\cdot1=0.
-\end{aligned}
-$$
-
-Near $0$, cosine is positive. The identity $\cos^2h=1-\sin^2h$ and the root law give
-
-$$
-\begin{aligned}
-\lim_{h\to0}\cos h
-&=\lim_{h\to0}\sqrt{1-\sin^2h}=1.
-\end{aligned}
-$$
-
-</details>
-
 <details class="proof">
 <summary>Proof of the theorem</summary>
+
+Recall from [§1.4](05-squeeze-theorem.qmd) that, with angles measured in radians,
+
+$$
+\lim_{h\to0}\sin h=0,\qquad \lim_{h\to0}\cos h=1.
+$$
 
 **(i) Sine.** Fix $a\in\mathbb R$. Write $h=x-a$, so $h\to0$ as $x\to a$. By the angle-addition identity,
 

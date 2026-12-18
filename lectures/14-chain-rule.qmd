@@ -10,7 +10,7 @@ description: "Composite functions, the chain rule, powers of functions, and work
 
 ## Differentiating composite functions
 
-**Question.** How do we differentiate a composite function?
+*Question.* How do the derivatives of $f$ and $g$ determine the derivative of their composition?
 
 $$
 F(x)=(f\circ g)(x)=f(g(x)).
@@ -48,7 +48,6 @@ $$
 
 In particular, $\cos^4x$ means $(\cos x)^4$.
 
-
 ## The chain rule
 
 ::: {.statement .statement-theorem}
@@ -67,10 +66,9 @@ $$
 \frac{d}{dx}f(g(x))=\textcolor{#0072B2}{f'(g(x))}\,\textcolor{#B44D00}{g'(x)}.
 $$
 
-
 :::
 
-**Idea:** Differentiate the outer function, keeping its input unchanged; then multiply by the derivative of the inner function.
+Evaluate the derivative of the outer function at $g(x)$, then multiply by $g'(x)$.
 
 **Leibniz notation.** If $u=g(x)$ and $F=f(u)$, then
 
@@ -79,15 +77,10 @@ $$
 =\frac{df}{dg}\,\frac{dg}{dx}.
 $$
 
-Here the outer derivative is evaluated at $u=g(x)$. Trigonometric derivatives use radian measure.
-
-**Color key:** Factors are colored from the outside inward:
+The colors indicate the order of differentiation, from the outside in.
 <span class="chain-first">first layer</span>, <span class="chain-second">second</span>, <span class="chain-third">third</span>, <span class="chain-fourth">fourth</span>.
-Combined final results use the regular text color.
-
 
 ## Using the chain rule with a table
-
 
 **Example 1.** Use the following values to compute the derivatives below.
 
@@ -102,9 +95,7 @@ Combined final results use the regular text color.
 
 :::
 
-
 **(i)** Find $(f\circ g)'(0)$.
-
 
 *Evaluate the inner function first.* The table gives $g(0)=1$, so
 
@@ -117,9 +108,7 @@ $$
 \end{aligned}
 $$
 
-
 **(ii)** Find $(g\circ f)'(0)$.
-
 
 *Reverse the roles.* Now $f$ is the inner function. Since $f(0)=2$,
 
@@ -131,7 +120,6 @@ $$
  &=\textcolor{#0072B2}{4}\,\textcolor{#B44D00}{(3)}=12.
 \end{aligned}
 $$
-
 
 ## Practice
 
@@ -165,20 +153,15 @@ $$
 
 </details>
 
-The outer derivative is evaluated at the *output of the inner function*.
-
-
 ## Powers of functions
 
 **Question.** How do we differentiate $(g(x))^n$?
-
 
 **Example 0.** Recall the power rule:
 
 $$
 \frac{d}{dx}(x^4)=4x^3.
 $$
-
 
 **Example 1.** Differentiate $(x+10)^4$.
 
@@ -192,7 +175,6 @@ $$
 
 Here $f(u)=u^4$ and $g(x)=x+10$.
 
-
 **Example 2.** Differentiate $\cos^4x$.
 
 $$
@@ -201,14 +183,12 @@ $$
 =-4\cos^3x\sin x.
 $$
 
-
 **Example 3.** Differentiate $\sin^2x$.
 
 $$
 \frac{d}{dx}(\sin x)^2
 =\textcolor{#0072B2}{2\sin x}\,\textcolor{#B44D00}{\cos x}.
 $$
-
 
 **Example 4.** Differentiate $\sqrt{1+x^2}$.
 
@@ -219,7 +199,6 @@ $$
  &=\frac{x}{\sqrt{1+x^2}}.
 \end{aligned}
 $$
-
 
 ::: {.statement .statement-theorem}
 
@@ -239,7 +218,6 @@ wherever the power function is differentiable at $g(x)$.
 Apply the chain rule with outer function $f(u)=u^n$.
  $\square$
 
-
 **Practice.** Suppose $y=(g(x))^2$, $g'(2)=3$, and $y'(2)=24$. Find $g(2)$.
 
 <details class="proof practice-solution">
@@ -258,9 +236,7 @@ Therefore $g(2)=4$.
 
 ## Combining differentiation rules
 
-
 **Example 1.** Differentiate $y=x^3\cos^2x$.
-
 
 *Product rule, then chain rule.*
 
@@ -291,9 +267,7 @@ y'
 \end{aligned}
 $$
 
-
 **Example 2.** Differentiate $\displaystyle y=\left(\frac{x+1}{2x-1}\right)^2$.
-
 
 *Chain rule, then quotient rule.* The outer function squares its input, so
 
@@ -324,11 +298,9 @@ y'
 \end{aligned}
 $$
 
-
 ## Three or more layers
 
-**Question.** What happens when there are three or more layers?
-Apply the chain rule repeatedly, working from the outside inward.
+For a composition of three or more functions, apply the chain rule repeatedly.
 
 **1.** Differentiate $y=\sin^3(\cos(2x))$.
 
@@ -341,7 +313,6 @@ x\ \longmapsto\ 2x\ \longmapsto\ \cos(2x)
 \ \longmapsto\ \sin(\cos(2x))
 \ \longmapsto\ [\sin(\cos(2x))]^3.
 $$
-
 
 *Differentiate one layer at a time.*
 
@@ -366,7 +337,6 @@ $$
 
 Each layer contributes one factor, including the innermost derivative $\frac{d}{dx}(2x)=2$.
 
-
 **2.** Differentiate $y=\sin(\cos(\tan x))$.
 
 From outside inward: <span class="chain-first">sine</span>, <span class="chain-second">cosine</span>, <span class="chain-third">tangent</span>.
@@ -376,7 +346,6 @@ $$
 x\ \longmapsto\ \tan x\ \longmapsto\ \cos(\tan x)
 \ \longmapsto\ \sin(\cos(\tan x)).
 $$
-
 
 *Differentiate one layer at a time.*
 
@@ -395,7 +364,6 @@ y'
 $$
 
 The formula applies wherever $\tan x$ is defined.
-
 
 ## Practice
 

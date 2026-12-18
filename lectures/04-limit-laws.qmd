@@ -23,11 +23,9 @@ $$
 f(x)=\begin{cases}-(x+2),&x<2,\\x+2,&x>2.\end{cases}
 $$
 
-Thus $\displaystyle\lim_{x\to2^-}f(x)=-4$ and $\displaystyle\lim_{x\to2^+}f(x)=4$, so the two-sided limit DNE.
+Thus $\displaystyle\lim_{x\to2^-}f(x)=-4$ and $\displaystyle\lim_{x\to2^+}f(x)=4$, so the two-sided limit does not exist.
 
-*Issues.* These approaches can be slow; tables and sketches may be imprecise and do not by themselves prove a general limit.
-
-**Question.** How do we systematically compute limits?
+*Question.* Suppose we know the limits of $f$ and $g$ as $x\to a$. Can we determine the limit of $f+g$? What about $fg$ or $f/g$?
 
 ## The limit laws
 
@@ -165,15 +163,11 @@ x>-1\text{ near }-1:\quad &(x-1)(x+1)<0
 \end{aligned}
 $$
 
-The one-sided limits disagree, so the two-sided limit DNE.
+The one-sided limits disagree, so the two-sided limit does not exist.
 
 **Example 3.** Find $\displaystyle\lim_{x\to1}f(x)$.
 
-::: {.statement .statement-definition}
-
-Substitution gives the *indeterminate form* $0/0$: we need to simplify.
-
-:::
+Substitution gives $0/0$.
 
 *Factor and cancel.* For $x\ne1,-1$,
 
@@ -193,6 +187,16 @@ $$
 &=\lim_{x\to1}\frac{x-1}{x+1}=\frac02=0.
 \end{aligned}
 $$
+
+*Remark.* Compare the following limits.
+
+$$
+\lim_{x\to0}\frac{x^2}{x}=0,\qquad
+\lim_{x\to0}\frac{x}{x}=1,\qquad
+\lim_{x\to0}\frac{x}{x^2}\text{ does not exist}.
+$$
+
+In each case, both numerator and denominator tend to $0$. This alone does not determine the limit of the quotient. For this reason we call $0/0$ an *indeterminate form*.
 
 ## Recap
 
@@ -242,7 +246,7 @@ x\to-2^+:\quad &(x-2)(x+2)\to0^-
 \end{aligned}
 $$
 
-Therefore the two-sided limit DNE.
+Therefore the two-sided limit does not exist.
 
 </details>
 

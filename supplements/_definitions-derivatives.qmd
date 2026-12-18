@@ -12,14 +12,14 @@ Slope has units of output units per input unit.
 
 ### Derivative at a point and differentiability {.lookup-definition}
 
-The *derivative of $f$ at $a$*, read “$f$ prime at $a$,” is
+Let $f$ be defined at and near $a$. The *derivative of $f$ at $a$* is
 
 $$
 f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}
 =\lim_{h\to0}\frac{f(a+h)-f(a)}{h},
 $$
 
-provided the limit exists as a finite number. The two forms agree by setting $h=x-a$.
+provided the limit exists as a real number.
 We say $f$ is *differentiable at $a$* when $f'(a)$ exists.
 
 [Lecture explanation](../lectures/09-derivative-at-a-point.qmd#the-derivative-at-a-point) · [Examples](../lectures/09-derivative-at-a-point.qmd#computing-derivatives-from-the-definition)

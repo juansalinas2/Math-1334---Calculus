@@ -12,13 +12,13 @@ description: "Inverse functions, the inverse-function derivative, inverse trigon
 
 **Question.** How do we find $\dfrac{d}{dx}f^{-1}(x)$?
 
-An inverse function *undoes* the original function: 
+Let $f$ be one-to-one. Its *inverse* $f^{-1}$ sends each $y$ in the range of $f$ to the unique $x$ for which $f(x)=y$. Thus 
 
 $$
 f^{-1}(f(x))=x,\qquad f(f^{-1}(y))=y.
 $$
 
- Here $f$ must be one-to-one on the domain being used. The notation $f^{-1}$ means the inverse function, not the reciprocal $1/f$.
+ The reciprocal of $f(x)$ is written $1/f(x)$ or $[f(x)]^{-1}$.
 
 The graphs of $f$ and $f^{-1}$ are reflections across $y=x$. The domain and range exchange roles. The dashed line in each sketch is $y=x$.
 
@@ -71,21 +71,21 @@ $$
 
 :::
 
-**Proof.**
+**Derivation of the formula.**
 
-Let $b=f(a)$, so $a=f^{-1}(b)$. Apply the chain rule to 
+Let $b=f(a)$. Assuming $f^{-1}$ is differentiable at $b$, apply the chain rule at $x=a$ to the identity 
 
 $$
-f^{-1}(f(x))=x:
+f^{-1}(f(x))=x.
 $$
 
  
 
 $$
-(f^{-1})'(f(x))\,f'(x)=1.
+(f^{-1})'(f(a))\,f'(a)=1.
 $$
 
- At $x=a$, this gives $(f^{-1})'(b)\,f'(a)=1$. Since $f'(a)\ne0$, 
+ Since $f'(a)\ne0$, 
 
 $$
 (f^{-1})'(b)=\frac1{f'(a)}=\frac1{f'(f^{-1}(b))}.

@@ -15,7 +15,9 @@ Monday, November 9, 2026 · [Lecture PDF (textbook §4.6)](../downloads/november
 
 []{#curve-sketching}
 
-## Curve sketching steps {#curve-sketching-steps}
+## Sketching the graph of a function {#curve-sketching-steps}
+
+*Question.* How much of the graph of $f$ can we recover from its limits and the signs of $f'$ and $f''$?
 
 ::: {.sketch-steps}
 1. **Domain.** Give the domain in interval notation. Then give an equivalent description in set notation.
@@ -111,7 +113,7 @@ The graph approaches $y=2$ from above.
 - Concave up on $(-\infty,-1)$ and $(1,\infty)$, or equivalently, where $|x|>1$.
 - Concave down on $(-1,1)$, or equivalently, where $|x|<1$.
 
-Both changes of concavity occur at excluded inputs. There are no inflection points.
+The graph changes concavity across each vertical asymptote. Neither asymptote contains a point of the graph, so there are no inflection points.
 
 **8. Sketch.** Draw the middle branch through $(0,0)$ and the two outer branches above $y=2$.
 
@@ -146,7 +148,7 @@ The slant asymptote is $y=x$. The graph lies above it for $x<0$ and below it for
 
 ![](assets/november-9-cubic-first-signs.svg){fig-alt="The first derivative is zero at 0 and positive on both sides." width=440}
 
-$g'(x)>0$ on $(-\infty,0)\cup(0,\infty)$, and $g'(0)=0$. Thus $g$ increases on each of the two intervals. It is strictly increasing across $0$ as well. For $a<0<b$, we have $g(a)<g(0)=0<g(b)$.
+Since $g'(x)>0$ for $x\ne0$, $g$ increases on either side of $0$. For $a<0<b$, we have $g(a)<g(0)=0<g(b)$. Thus $g$ is strictly increasing on $\mathbb R$ even though $g'(0)=0$.
 
 **6. Local extrema.** The only critical number is $0$. The sign of $g'$ is positive on both sides, so the horizontal tangent at the origin gives no local extremum.
 
@@ -188,7 +190,7 @@ The horizontal asymptote is $y=0$. Since $f(x)>0$, the graph approaches it from 
 
 ![](assets/november-9-practice-one-signs.svg){fig-alt="The first derivative changes from + to − at 0. The second derivative changes from + to − at −1 and back to + at 1." width=285}
 
-**6. Local extrema.** At $x=0$, $f'$ changes from positive to negative. The point $(0,4/3)$ is a local maximum and also the global maximum. There is no local minimum.
+**6. Local extrema.** At $x=0$, $f'$ changes from positive to negative. The value $f(0)=4/3$ is both a local and a global maximum. There is no local minimum.
 
 **7. Concavity and inflection points.** $\displaystyle f''(x)=\frac{24(x^2-1)}{(x^2+3)^3}$. The graph is concave up on $(-\infty,-1)$ and $(1,\infty)$, and concave down on $(-1,1)$. Concavity changes at $x=\pm1$, where $f(\pm1)=1$. The inflection points are $(-1,1)$ and $(1,1)$.
 

@@ -11,8 +11,7 @@ description: "Instantaneous velocity, tangent lines, and derivatives from the li
 
 **Newton's question.** How do we compute instantaneous velocity from position?
 
-Suppose a ball's position is $f(x)=3x-x^2$. What is its velocity at $x=1$?
-We need the slope of the tangent line. Approximate it using secant lines.
+Suppose a ball's position at time $x$ is $f(x)=3x-x^2$. What is its velocity at $x=1$? The average velocity between times $1$ and $x$ is the slope of the secant line shown below.
 
 ![](assets/derivatives-secant-tangent.png){fig-alt="The parabola f(x)=3x−x² with a tangent at P=(1,2) and a secant through P and Q; Q approaches P as x approaches 1." width=390}
 
@@ -41,19 +40,19 @@ Thus the instantaneous velocity at $x=1$ is $1$.
 
 **Definition**
 
-The *derivative of $f$ at $a$*, read “$f$ prime at $a$,” is
+Let $f$ be defined at and near $a$. The *derivative of $f$ at $a$* is
 
 $$
 f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}
 =\lim_{h\to0}\frac{f(a+h)-f(a)}{h},
 $$
 
-provided the limit exists as a finite number. The two forms agree by setting $h=x-a$.
+provided the limit exists as a real number.
 We say $f$ is *differentiable at $a$* when $f'(a)$ exists.
 
 :::
 
-The number $f'(a)$ represents the slope of the tangent line to $f$ at $x=a$, or the instantaneous rate of change of $f$ there. The tangent line is the best linear approximation near that point.
+The substitution $h=x-a$ gives the second expression. We read $f'(a)$ as “$f$ prime at $a$.” Geometrically, $f'(a)$ is the slope of the tangent line at $(a,f(a))$. It measures the instantaneous rate of change of $f$ at $a$. Near $a$, the tangent line gives the best linear approximation to $f$.
 
 ## Computing derivatives from the definition
 
@@ -110,6 +109,6 @@ f'(2)
 \end{aligned}
 $$
 
-The choice $a=2$ does not matter: $f'(a)=m$ for every $a$. A line is its own tangent line.
+The same calculation gives $f'(a)=m$ for every $a$. A line is its own tangent line.
 
 ![](assets/derivatives-line.png){fig-alt="The line f(x)=2x coincides with its tangent line." width=240}

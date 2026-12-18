@@ -7,7 +7,7 @@ description: "Global and local extrema, Fermat’s theorem, and the closed-inter
 Wednesday, November 4, 2026 · [Lecture PDF (textbook §4.3)](../downloads/november-4-maxima-and-minima.pdf)
 :::
 
-**Question.** Where does a profit function attain its largest value? Where does a loss function attain its smallest value?
+*Question.* At what production level is profit greatest? Which choice of parameters minimizes the loss of a model?
 
 ![](assets/november-4-profit-loss.svg){fig-alt="Two graphs mark the input c and output f(c) at the highest profit and the lowest loss, respectively." width=495}
 
@@ -29,29 +29,28 @@ Either is a *global extreme value*, attained at $c$.
 <details class="proof">
 <summary>Optional note on the Extreme Value Theorem</summary>
 
-One can prove this using Bolzano–Weierstrass from analysis, or a result from [topology](https://en.wikipedia.org/wiki/Topology) that the continuous image of a compact set is compact. For this class, the conclusion is that continuous functions map closed intervals to closed intervals,
+One proof uses the Bolzano--Weierstrass theorem. Another uses the fact from [topology](https://en.wikipedia.org/wiki/Topology) that the continuous image of a compact set is compact. Together, the Extreme and Intermediate Value Theorems give
 
 $$
 f([a,b])=[m,M],
 $$
 
-where $m$ and $M$ are the minimum and maximum of $f$ on $[a,b]$, respectively. The Intermediate Value Theorem supplies every value between them.
+where $m$ and $M$ are the minimum and maximum of $f$ on $[a,b]$. The first theorem gives the endpoints of the image and the second gives every value between them.
 
 </details>
 
 ::: {.statement .statement-definition #local-extrema}
-**Definition (local extrema).** The number $f(c)$ is a
+**Definition (local extrema).** Let $D$ be the domain of $f$ and let $c\in D$. We say that $f(c)$ is a
 
-- *local maximum* of $f$ if $f(c)\ge f(x)$ when $x$ is near $c$,
-- *local minimum* of $f$ if $f(c)\le f(x)$ when $x$ is near $c$.
+- *local maximum* if $f(x)\le f(c)$ for all $x\in D$ sufficiently close to $c$,
+- *local minimum* if $f(x)\ge f(c)$ for all $x\in D$ sufficiently close to $c$.
 
-Here $x$ is *near* $c$ if we restrict $x$ to some open interval containing $c$, considering only points in the domain.
 :::
 
 <details class="proof">
-<summary>Optional: the precise meaning of “nearby”</summary>
+<summary>The precise meaning of “nearby”</summary>
 
-A local maximum means that some $\delta>0$ satisfies
+More precisely, $f(c)$ is a local maximum if there exists $\delta>0$ such that
 
 $$
 f(x)\le f(c)\qquad\text{for every }x\in D\cap(c-\delta,c+\delta).
@@ -72,10 +71,10 @@ The value $f(c)$ is a local maximum. Farther to the right, $f$ takes larger valu
 :::
 
 ::: {.statement .statement-theorem #fermat}
-**Fermat’s theorem (extrema $\implies$ critical).** If $f$ has a local maximum or minimum at $c$, then $c$ is at the boundary of the domain or is a critical number of $f$.
+**Fermat’s theorem.** If $f$ has a local maximum or minimum at an interior point $c$ of its domain, then $c$ is a critical number of $f$.
 :::
 
-**Proof.** It suffices to consider an interior point $c$. If $f'(c)$ does not exist, $c$ is critical by definition. Suppose $f'(c)$ exists and $f(c)$ is a local maximum. For all sufficiently small $h$, we have $f(c+h)\le f(c)$, so the numerator $f(c+h)-f(c)$ is nonpositive.
+**Proof.** If $f'(c)$ does not exist, $c$ is critical by definition. Suppose $f'(c)$ exists and $f(c)$ is a local maximum. For all sufficiently small $h$, we have $f(c+h)\le f(c)$, so the numerator $f(c+h)-f(c)$ is nonpositive.
 
 If $h>0$, dividing by $h$ preserves the inequality. If $h<0$, it reverses it. Thus
 
@@ -100,7 +99,7 @@ Hence $f'(c)=0$. At a local minimum, the inequalities reverse and give the same 
 
 ## Closed-interval method
 
-To find the global extrema of a continuous function $f$ on $[a,b]$,
+A continuous function $f$ on $[a,b]$ attains its global extrema. By Fermat's theorem each occurs at an endpoint or at an interior critical number. Thus we proceed as follows.
 
 1. List the endpoints $a$ and $b$.
 2. Find all critical numbers in $(a,b)$.

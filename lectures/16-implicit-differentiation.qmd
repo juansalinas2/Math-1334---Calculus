@@ -20,7 +20,7 @@ $$
 F(x,y)=0.
 $$
 
- For example, $x^2+y^2=1$ gives the two branches $y=\pm\sqrt{1-x^2}$, while $x\cos y=2$ gives a different relation between $x$ and $y$.
+ For example, $x^2+y^2=1$ gives two branches, $y=\pm\sqrt{1-x^2}$. For $x\cos y=2$, solving for $y$ requires a choice of branch of the inverse cosine.
 
 **Question.** How do we compute $y'$ without first solving for $y$?
 
@@ -60,7 +60,7 @@ $$
 
  At $P$, $y'=-(1/\sqrt2)/(1/\sqrt2)=-1$ again.
 
-**Implicit differentiation:** Differentiate the equation with respect to $x$, using the chain rule whenever $y$ appears, then solve for $y'$. The expression for $y'$ may involve both $x$ and $y$.
+*Remark.* In *implicit differentiation* we regard $y$ as a function of $x$ near the point in question. The chain rule accounts for the factor $y'$ in $\frac{d}{dx}(y^2)=2yy'$. We can solve for $y'$ even when the resulting expression involves both $x$ and $y$.
 
 ## Tangent slopes and vertical tangents
 

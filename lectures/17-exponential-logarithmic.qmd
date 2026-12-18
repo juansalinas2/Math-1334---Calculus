@@ -14,9 +14,9 @@ $$
 \frac{d}{dx} e^x,\qquad \frac{d}{dx}\ln x,\qquad \frac{d}{dx} x^x?
 $$
 
- Before answering, we review these functions and define the number $e$.
+ 
 
-## Review
+## Exponential functions and their inverses {#review}
 
 For $a>0$, let $f(x)=a^x$. The base $a=1$ gives the constant function $f(x)=1$. For a nonconstant exponential, the inverse is $f^{-1}(x)=\log_a x$. Thus $y=\log_a x$ means $a^y=x$, and 
 
@@ -43,7 +43,7 @@ The dashed line is $y=x$; each pair of graphs reflects across it.
 
 ## Algebraic laws
 
-For real $r,s$ and positive $M,N$, 
+Let $a>0$, $a\ne1$. For real $r,s$ and positive $M,N$, 
 
 $$
 a^{r+s}=a^ra^s,\qquad a^{r-s}=\frac{a^r}{a^s},\qquad (a^r)^s=a^{rs},
@@ -84,7 +84,7 @@ $$
 
 :::
 
-> *Sketch.* Think of $F(a)$ as the tangent slope of $y=a^x$ at $(0,1)$. The exponential graphs are smooth there, so each has a tangent slope. As the base $a$ changes, the tangent turns continuously; increasing $a$ increases its slope. The two graphs below illustrate this for two bases greater than $1$: the larger base gives the steeper tangent.
+> *Geometric interpretation.* The number $F(a)$ is the slope of the tangent to $y=a^x$ at $(0,1)$. As $a$ increases, the slope increases continuously. Compare the tangents for $a=2$ and $a=10$.
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -452,7 +452,7 @@ y'&=f(x)^{g(x)}
 \end{aligned}
 $$
 
- Taking logarithms turns a variable power into a product. Differentiate that product, solve for $y'$, and substitute the original expression for $y$.
+ 
 
 ## Examples of logarithmic differentiation
 

@@ -20,11 +20,10 @@ $$
 ![](assets/trig-spring-signs.png){fig-alt="A spring and mass at t=0, π/2, and π show positions 1, 0, and −1 relative to equilibrium. Alongside, s(t)=cos t and aligned sign graphs cover one cycle. Velocity has signs −, −, +, + on the four quarter cycles; acceleration has signs −, +, +, −." width=630}
 
 The mass moves left on $(0,\pi)$ and right on $(\pi,2\pi)$.
-Matching signs give speeding up on $(0,\pi/2)$ and $(\pi,3\pi/2)$;
-opposite signs give slowing down on $(\pi/2,\pi)$ and $(3\pi/2,2\pi)$.
+It speeds up on $(0,\pi/2)$ and $(\pi,3\pi/2)$ and slows down on $(\pi/2,\pi)$ and $(3\pi/2,2\pi)$.
 It is at rest at $t=0,\pi,2\pi$ and moves fastest as it passes equilibrium.
 
-## Trigonometric notation we will use
+## Radians and trigonometric notation {#trigonometric-notation-we-will-use}
 
 Angles are measured in **radians**; one full turn is $2\pi$ radians.
 On the unit circle, the point at angle $x$ has coordinates $(\cos x,\sin x)$.
@@ -75,9 +74,7 @@ G''(x)&=3(-\sin x)-2=-3\sin x-2.
 \end{aligned}
 $$
 
-The difference and scalar-multiple rules still apply. Note the minus sign in $(\cos x)'$.
-
-## Choose the rule from the structure
+## Sums, products, and quotients {#choose-the-rule-from-the-structure}
 
 **Example 5.** Differentiate $y=2x^2-\sec x$ and $z=2\csc x+3/x$.
 
@@ -89,7 +86,6 @@ z'&=-2\csc x\cot x-\frac3{x^2}.
 $$
 
 For $y$, require $\cos x\ne0$. For $z$, require $\sin x\ne0$ and $x\ne0$.
-The minus sign in $(\csc x)'$ is part of the formula.
 
 **Example 6.** Differentiate $y=x^3\cot x$.
 
@@ -101,16 +97,11 @@ y'&=\frac{d}{dx}(x^3)\cot x+x^3\frac{d}{dx}(\cot x)\\
 \end{aligned}
 $$
 
-The cotangent factor stays in the first term and is differentiated in the second.
-
 **Example 7.** Differentiate $z=\sin x\tan x$.
 
 $$
 z'=\cos x\tan x+\sin x\sec^2x,\qquad\cos x\ne0.
 $$
-
-This is a complete answer. The product rule does not require an identity to
-simplify the result.
 
 **Example 8.** Differentiate $y=\dfrac{\sec x}{x}$.
 
@@ -121,13 +112,9 @@ $$
 
 The original domain requires $x\ne0$ and $\cos x\ne0$.
 
-## Choose the structure before simplifying
+[]{#choose-the-structure-before-simplifying}
 
-For a sum, differentiate term by term. For a product, write both terms.
-For a quotient, preserve the numerator subtraction and square the denominator.
-Identify the structure first, then look up the basic derivative you need.
-
-## Using quotients to explain the new formulas
+## Derivatives of tangent, cotangent, and secant {#using-quotients-to-explain-the-new-formulas}
 
 We will use the identity $\sin^2x+\cos^2x=1$.
 
@@ -174,7 +161,7 @@ y'&=\frac{(2-\sec x)\sec^2x-(\tan x)(-\sec x\tan x)}{(2-\sec x)^2}\\
 \end{aligned}
 $$
 
-This form is already correct. To simplify, divide
+To simplify the numerator, divide
 $\sin^2x+\cos^2x=1$ by $\cos^2x$:
 
 $$
@@ -215,8 +202,6 @@ y''&=2\bigl[(-\sin x)\cos x+\cos x(-\sin x)\bigr]\\
 \end{aligned}
 $$
 
-Each product contributes two terms. We have not needed a double-angle formula.
-
 **Example 12.** Find the tangent to $f(x)=-2\sin x$ at $x=0$.
 
 Using $\sin0=0$ and $\cos0=1$,
@@ -237,10 +222,7 @@ f'(x)=1+4\sin x,\qquad
 1+4\sin x=3\quad\Longrightarrow\quad\sin x=\frac12.
 $$
 
-Use these trig facts: sine equals $1/2$ at $\pi/6$ and $5\pi/6$,
-and these are its only two such inputs between $0$ and $2\pi$.
-Thus $x=\pi/6,5\pi/6$. Both satisfy the stated interval. The method is:
-write $f'(x)=m$, solve the resulting equation, and keep every admissible solution.
+On the unit circle the two points with height $1/2$ correspond to $x=\pi/6$ and $x=5\pi/6$ in $(0,2\pi)$.
 
 ## Practice
 

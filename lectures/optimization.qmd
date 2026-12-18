@@ -3,7 +3,7 @@ title: "# 3.6 Optimization {.unnumbered}"
 description: "Use constraints and derivatives to find the best possible value of an objective function."
 ---
 
-We’ve learned enough calculus to put it to work. In an optimization problem, the **objective function** is the quantity we want to maximize or minimize. The **constraints** tell us which choices are allowed.
+In an *optimization problem* we seek the largest or smallest value of a function $F$, called the *objective function*. The *constraints* specify which inputs are allowed.
 
 $$
 \left\{
@@ -14,13 +14,13 @@ $$
 \right.
 $$
 
-Here $S$ is the set of all choices that satisfy the constraints. When a constraint lets us express one variable in terms of another, we can use derivatives to find the best value and check any included endpoints.
+Here $S$ is the set of pairs satisfying the constraints. If we can write $y=g(x)$, we need only find the global extrema of $F(x,g(x))$ on the resulting domain.
 
 ::: {.source-note}
 Friday, November 13, 2026 · [Download the worksheet (PDF)](../downloads/optimization-worksheet.pdf) · Textbook §4.7
 :::
 
-## Part 1. Primer {#primer}
+## Part 1. Eliminating a variable {#primer}
 
 **Example 1.** Among all pairs $x,y\ge 0$ with $x+y=6$, which pair maximizes $xy$? Give the maximum value and justify why it is global.
 
@@ -68,7 +68,7 @@ The derivative changes from positive to negative at $x=6$. Then $y=4$, giving a 
 
 </details>
 
-## Part 2. Optimization problems {#optimization-problems}
+## Part 2. Volume, error, and fence length {#optimization-problems}
 
 **Example 3.** Cut equal squares from the corners of a $12$-inch square of cardboard. Fold up the sides to make a box without a lid. What size cut gives the greatest volume? Give the box’s dimensions and volume.
 
@@ -161,7 +161,7 @@ For $x>0$, the derivative changes from negative to positive at $x=2\sqrt6$. Ther
 
 </details>
 
-## Part 3. Harder optimization problems {#harder-problems}
+## Part 3. Minimizing travel time {#harder-problems}
 
 **Example 6.** A lifeguard starts at $A$. A swimmer is $40$ m directly offshore from $B$, which is $80$ m down the beach from $A$. The lifeguard runs at $100$ m/min and swims at $60$ m/min in still water. Where along $\overline{AB}$ should the lifeguard enter the water, and what is the minimum time?
 

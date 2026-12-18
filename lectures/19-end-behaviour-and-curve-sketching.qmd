@@ -33,7 +33,7 @@ $\displaystyle\lim_{x\to-\infty} f(x)=M$
 ::: {.statement .statement-definition #limit-at-infinity}
 **Definition (limits at infinity).** We write $\lim_{x\to+\infty}f(x)=L$ when $f(x)$ approaches $L$ as $x$ increases without bound. Similarly, $\lim_{x\to-\infty}f(x)=L$ when $f(x)$ approaches $L$ as $x$ decreases without bound.
 
-[In either case, the line $y=L$ is a **horizontal asymptote** of $f$.]{#horizontal-asymptote}
+[If either limit equals a real number $L$, the line $y=L$ is a *horizontal asymptote* of the graph of $f$.]{#horizontal-asymptote}
 :::
 
 <details class="proof">
@@ -41,7 +41,7 @@ $\displaystyle\lim_{x\to-\infty} f(x)=M$
 
 Suppose the domain of $f$ is unbounded above. We write $\displaystyle\lim_{x\to+\infty}f(x)=L$ if for every $\varepsilon>0$ there exists a real number $M$ such that $|f(x)-L|<\varepsilon$ for every $x$ in the domain with $x>M$.
 
-Similarly for $x\to-\infty$, using $x<M$.
+For $x\to-\infty$, assume the domain is unbounded below and replace $x>M$ by $x<M$.
 
 </details>
 
@@ -132,10 +132,11 @@ Both ends approach $y=2$.
 $$
 f(x)-(mx+b)
 $$
-tends to zero as $x\to+\infty$ or as $x\to-\infty$. Its absolute value is the vertical distance shown above.
+
+ tends to zero as $x\to+\infty$ or as $x\to-\infty$.
 :::
 
-**Example 1.** Find the slant asymptote of $\displaystyle f(x)=\frac{x^2-1}{x}$.
+*Remark.* The vertical distance in the figure is $\lvert f(x)-(mx+b)\rvert$.
 
 Since $f(x)=x-1/x$, the difference $f(x)-x=-1/x$ tends to zero at both ends. The slant asymptote is $y=x$.
 
@@ -180,7 +181,6 @@ Thus $\dfrac{x^2}{x-1}=x+1+\dfrac{1}{x-1}$. The last term tends to zero at both 
 ![](assets/slant-division-2.svg){fig-alt="Long division of x cubed by x squared plus one. The quotient is x. Subtracting x cubed plus x leaves minus x." width=250}
 
 Thus $\dfrac{x^3}{x^2+1}=x-\dfrac{x}{x^2+1}$. The remainder term tends to zero at both ends, giving the slant asymptote $y=x$.
-
 
 [Continue to §3.5 Curve sketching](curve-sketching.qmd){#curve-sketching}
 

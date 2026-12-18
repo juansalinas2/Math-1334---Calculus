@@ -11,7 +11,7 @@ Select a topic to open the corresponding course notes.
 
 ## [What is calculus?](01-introduction.qmd#what-is-calculus)
 
-- Differential calculus studies how a function behaves near a point.
+- How well does the tangent line approximate the graph of $f$ near $a$?
 - **[Linearization.](01-introduction.qmd#what-is-calculus)** Near $(a,f(a))$, a smooth curve is approximated by its tangent line:
 
     $$
@@ -36,7 +36,7 @@ Select a topic to open the corresponding course notes.
 
 - **[Computing limits](02-limits.qmd#limits-and-function-values)**
 
-    - [Limit laws.](04-limit-laws.qmd#the-limit-laws) A table of nearby values can suggest a limit. Use the laws to justify it.
+    - [Limit laws.](04-limit-laws.qmd#the-limit-laws) A table suggests a limit. The limit laws allow us to compute it from simpler limits when their hypotheses hold.
     - [Choosing a method.](exam-3-review.qmd#choosing-a-limit-method) Substitute first. For $0/0$, try factoring, a conjugate, or a standard trigonometric limit. For $0/0$ or $\infty/\infty$, check whether [l'Hospital's rule](lhopitals-rule.qmd#check-the-form) applies.
     - [Indeterminate powers.](lhopitals-rule.qmd#indeterminate-powers) For $y=u(x)^{v(x)}$ with $u(x)>0$, take logs. If $v(x)\ln u(x)\to L$, then $y\to e^L$.
     - [Squeeze Theorem.](05-squeeze-theorem.qmd#the-squeeze-theorem) If $g(x)\le f(x)\le h(x)$ near $a$ (except possibly at $a$) and both outer functions tend to $L$, then $f(x)\to L$.
@@ -60,9 +60,9 @@ Select a topic to open the corresponding course notes.
 - **[Differentiation rules](11-differentiation-rules.qmd#section-3.3-the-rules-we-will-use)**
 
     - [Basic rules](11-differentiation-rules.qmd#section-3.3-the-rules-we-will-use): powers, constant multiples, sums, [products](11-differentiation-rules.qmd#products-one-derivative-at-a-time), [quotients](11-differentiation-rules.qmd#quotients-and-negative-powers), and the [chain rule.](14-chain-rule.qmd#the-chain-rule)
-    - [Trigonometric functions.](13-trigonometric-derivatives.qmd#derivatives-of-trigonometric-functions)
-    - [Inverse functions.](15-inverse-functions.qmd#the-inverse-function-derivative) To find $(f^{-1})'(b)$, first find $a=f^{-1}(b)$ by solving $f(a)=b$. Then $(f^{-1})'(b)=1/f'(a)$, provided $f'(a)\ne0$.
-    - [Exponential and logarithmic functions.](17-exponential-logarithmic.qmd#the-natural-exponential-and-logarithm)
+    - [Trigonometric functions.](13-trigonometric-derivatives.qmd#derivatives-of-trigonometric-functions) In radians, $(\sin x)'=\cos x$ and $(\cos x)'=-\sin x$.
+    - [Inverse functions.](15-inverse-functions.qmd#the-inverse-function-derivative) Under the hypotheses of §2.7, solve $f(a)=b$. Then $(f^{-1})'(b)=1/f'(a)$.
+    - [Exponential and logarithmic functions.](17-exponential-logarithmic.qmd#the-natural-exponential-and-logarithm) $(e^x)'=e^x$ and $(\ln x)'=1/x$ for $x>0$.
 
 - **[Implicit differentiation.](16-implicit-differentiation.qmd)** Differentiate both sides with respect to $x$. Apply the chain rule to terms involving $y=y(x)$ and solve for $dy/dx$.
 
@@ -115,4 +115,4 @@ Select a topic to open the corresponding course notes.
     - Where $f'$ increases, $f$ is concave up. Where $f'$ decreases, $f$ is concave down. On an interval, $f'$ determines $f$ up to a vertical shift. One value of $f$ fixes that shift.
     - Use a sign chart for $f''$ to find [concavity and inflection points.](section-4-3.qmd#concavity-and-inflection-points) Combine these features in one sketch.
 
-**[A note on disconnected domains.](exam-3-review.qmd#a-missing-point)** For a general function $f$, mark where $f$ is undefined. An excluded input cannot be the location of an extremum. Analyze each interval of the domain and check the one-sided limits at its breaks. If only $f'$ is undefined and $f$ has a value there, keep that input among the critical numbers.
+**[A note on disconnected domains.](exam-3-review.qmd#a-missing-point)** Analyze each interval separately and check the one-sided limits at its endpoints. A point outside the domain cannot be a critical number. If $f(c)$ exists but $f'(c)$ does not, then $c$ is a critical number.
